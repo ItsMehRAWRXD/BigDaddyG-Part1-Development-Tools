@@ -1,0 +1,58 @@
+{
+  "Features": {
+    "Security": true,
+    "ErrorHandling": true,
+    "Configuration": true,
+    "SyntaxHighlighting": {
+      "IsPresent": false
+    },
+    "Logging": true,
+    "PerformanceOptimization": true,
+    "CodeCompletion": true
+  },
+  "SourceFile": "D:\\MyCopilot-IDE\\native-cpp-ide\\src\\main.cpp",
+  "OutputFile": "build\\main.exe",
+  "Statistics": {
+    "SourceCharacters": 896,
+    "KeywordsFound": 33,
+    "SourceLines": 31,
+    "TokensGenerated": 141
+  },
+  "Timestamp": "2025-10-18 11:44:34",
+  "Configuration": {
+    "Security": {
+      "MaxFileSize": 10485760,
+      "SanitizeInputs": true,
+      "AllowedExtensions": [
+        ".cpp",
+        ".c",
+        ".h",
+        ".hpp"
+      ]
+    },
+    "Theme": "Dark",
+    "WindowSize": {
+      "Height": 900,
+      "Width": 1400
+    },
+    "Compiler": {
+      "OptimizeLevel": 2,
+      "GenerateDebugInfo": false,
+      "EnableWarnings": true
+    },
+    "Font": {
+      "Size": 10,
+      "Name": "Consolas"
+    },
+    "Performance": {
+      "EnableLazyLoading": true,
+      "MaxConcurrentTasks": 4,
+      "BackgroundProcessing": true
+    }
+  },
+  "Performance": {
+    "LinesPerSecond": 226.88,
+    "CompilationTimeSeconds": 0.1366359,
+    "TokensPerSecond": 1031.94
+  }
+}

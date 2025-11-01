@@ -1,0 +1,229 @@
+{
+  "timestamp": "2025-10-04 08:07:15",
+  "test_directory": "D:\\real_ide_test_workspace",
+  "summary": {
+    "total_tests": 12,
+    "passed": 11,
+    "failed": 1,
+    "errors": 0,
+    "success_rate": 91.66666666666666
+  },
+  "test_results": [
+    {
+      "name": "Real File Creation",
+      "result": "TestResult.PASSED",
+      "duration": 0.0010335445404052734,
+      "output": "File created and verified successfully",
+      "error": null,
+      "details": {
+        "file_size": 35
+      }
+    },
+    {
+      "name": "Real File Reading",
+      "result": "TestResult.PASSED",
+      "duration": 0.0071337223052978516,
+      "output": "File read successfully: 14 lines",
+      "error": null,
+      "details": {
+        "line_count": 14
+      }
+    },
+    {
+      "name": "Real File Modification",
+      "result": "TestResult.PASSED",
+      "duration": 0.006300449371337891,
+      "output": "File modified and verified successfully",
+      "error": null,
+      "details": {
+        "original_size": 246,
+        "new_size": 37
+      }
+    },
+    {
+      "name": "Real Python Execution",
+      "result": "TestResult.PASSED",
+      "duration": 0.024662494659423828,
+      "output": "Python execution successful: Python test script running...\nTest function executed successfully!\nTest result: True",
+      "error": null,
+      "details": {
+        "return_code": 0,
+        "stdout": "Python test script running...\nTest function executed successfully!\nTest result: True\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "Real JavaScript Execution",
+      "result": "TestResult.PASSED",
+      "duration": 0.03524494171142578,
+      "output": "JavaScript execution successful: Hello, World!\n5 + 3 = 8",
+      "error": null,
+      "details": {
+        "return_code": 0,
+        "stdout": "Hello, World!\n5 + 3 = 8\n",
+        "stderr": ""
+      }
+    },
+    {
+      "name": "Real C Compilation",
+      "result": "TestResult.FAILED",
+      "duration": 0.0011420249938964844,
+      "output": "GCC not found - cannot test C compilation",
+      "error": null,
+      "details": {}
+    },
+    {
+      "name": "Real Error Detection",
+      "result": "TestResult.PASSED",
+      "duration": 0.04540538787841797,
+      "output": "Error detection successful: File \"D:\\real_ide_test_workspace\\error_test.py\", line 4\n    print(\"This should cause a syntax error\"\n         ^\nSyntaxError: invalid syntax",
+      "error": null,
+      "details": {
+        "error_detected": true,
+        "error_message": "  File \"D:\\real_ide_test_workspace\\error_test.py\", line 4\n    print(\"This should cause a syntax error\"\n         ^\nSyntaxError: invalid syntax\n"
+      }
+    },
+    {
+      "name": "Real Package Management",
+      "result": "TestResult.PASSED",
+      "duration": 0.23848581314086914,
+      "output": "Package management successful: 54 packages found",
+      "error": null,
+      "details": {
+        "package_count": 54,
+        "packages": [
+          "Package            Version",
+          "------------------ -----------",
+          "annotated-types    0.7.0",
+          "anyio              4.11.0",
+          "bcrypt             5.0.0",
+          "black              25.9.0",
+          "blinker            1.9.0",
+          "boto3              1.40.43",
+          "botocore           1.40.43",
+          "certifi            2025.8.3"
+        ]
+      }
+    },
+    {
+      "name": "Real Git Operations",
+      "result": "TestResult.PASSED",
+      "duration": 0.22664594650268555,
+      "output": "Git operations successful: repository initialized and committed",
+      "error": null,
+      "details": {
+        "init_success": true,
+        "add_success": true,
+        "commit_success": true,
+        "status": ""
+      }
+    },
+    {
+      "name": "Real Directory Operations",
+      "result": "TestResult.PASSED",
+      "duration": 0.0006575584411621094,
+      "output": "Directory operations successful: created, populated, and removed",
+      "error": null,
+      "details": {
+        "subdir_contents": [
+          "subdir_file.txt"
+        ]
+      }
+    },
+    {
+      "name": "Real Environment Detection",
+      "result": "TestResult.PASSED",
+      "duration": 0.21615242958068848,
+      "output": "Environment detection successful: 4 tools available",
+      "error": null,
+      "details": {
+        "python_version": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+        "platform": "win32",
+        "working_directory": "D:\\",
+        "environment_variables": {
+          "ACSETUPSVCPORT": "23210",
+          "ALLUSERSPROFILE": "C:\\ProgramData",
+          "APPDATA": "C:\\Users\\HiH8e\\AppData\\Roaming",
+          "CHROME_CRASHPAD_PIPE_NAME": "\\\\.\\pipe\\crashpad_14564_UBGWUTXPWRTREBNQ",
+          "COMMONPROGRAMFILES": "C:\\Program Files\\Common Files",
+          "COMMONPROGRAMFILES(X86)": "C:\\Program Files (x86)\\Common Files",
+          "COMMONPROGRAMW6432": "C:\\Program Files\\Common Files",
+          "COMPOSER_NO_INTERACTION": "1",
+          "COMPUTERNAME": "GARRETT",
+          "COMSPEC": "C:\\WINDOWS\\system32\\cmd.exe",
+          "CURSOR_AGENT": "1",
+          "CURSOR_TRACE_ID": "2855539a8d494b65b059edec58ba3401",
+          "DRIVERDATA": "C:\\Windows\\System32\\Drivers\\DriverData",
+          "EFC_16760_1592913036": "1",
+          "EXPERIMENTAL_HTTP_PROXY_SUPPORT": "true",
+          "FORCE_COLOR": "0",
+          "FPS_BROWSER_APP_PROFILE_STRING": "Internet Explorer",
+          "FPS_BROWSER_USER_PROFILE_STRING": "Default",
+          "GOPATH": "C:\\Users\\HiH8e\\go",
+          "HOMEDRIVE": "C:",
+          "HOMEPATH": "\\Users\\HiH8e",
+          "LOCALAPPDATA": "C:\\Users\\HiH8e\\AppData\\Local",
+          "LOGONSERVER": "\\\\GARRETT",
+          "NO_COLOR": "1",
+          "NUMBER_OF_PROCESSORS": "16",
+          "ONEDRIVE": "C:\\Users\\HiH8e\\OneDrive",
+          "ONEDRIVECONSUMER": "C:\\Users\\HiH8e\\OneDrive",
+          "ORIGINAL_XDG_CURRENT_DESKTOP": "undefined",
+          "OS": "Windows_NT",
+          "PATH": "C:\\Program Files\\ImageMagick-7.1.2-Q16-HDRI;C:\\WINDOWS\\system32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem;C:\\WINDOWS\\System32\\WindowsPowerShell\\v1.0\\;C:\\WINDOWS\\System32\\OpenSSH\\;C:\\Program Files\\dotnet\\;C:\\Program Files\\Git\\cmd;C:\\Program Files\\nodejs\\;C:\\Program Files\\Go\\bin;C:\\Users\\HiH8e\\.cargo\\bin;D:\\RawrXD\\downloads\\Scripts\\;D:\\RawrXD\\downloads\\;C:\\Users\\HiH8e\\AppData\\Local\\Microsoft\\WindowsApps;C:\\Users\\HiH8e\\AppData\\Local\\Programs\\Microsoft VS Code\\bin;C:\\Users\\HiH8e\\AppData\\Roaming\\npm;C:\\Users\\HiH8e\\go\\bin;C:\\Users\\HiH8e\\AppData\\Local\\Microsoft\\dotnet",
+          "PATHEXT": ".COM;.EXE;.BAT;.CMD;.VBS;.VBE;.JS;.JSE;.WSF;.WSH;.MSC;.CPL",
+          "PROCESSOR_ARCHITECTURE": "AMD64",
+          "PROCESSOR_IDENTIFIER": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+          "PROCESSOR_LEVEL": "25",
+          "PROCESSOR_REVISION": "6102",
+          "PROGRAMDATA": "C:\\ProgramData",
+          "PROGRAMFILES": "C:\\Program Files",
+          "PROGRAMFILES(X86)": "C:\\Program Files (x86)",
+          "PROGRAMW6432": "C:\\Program Files",
+          "PSEXECUTIONPOLICYPREFERENCE": "Bypass",
+          "PSMODULEPATH": "C:\\Users\\HiH8e\\OneDrive\\Documents\\WindowsPowerShell\\Modules;C:\\Program Files\\WindowsPowerShell\\Modules;C:\\WINDOWS\\system32\\WindowsPowerShell\\v1.0\\Modules",
+          "PUBLIC": "C:\\Users\\Public",
+          "RLSSVCPORT": "22112",
+          "SESSIONNAME": "Console",
+          "SYSTEMDRIVE": "C:",
+          "SYSTEMROOT": "C:\\WINDOWS",
+          "TEMP": "C:\\Users\\HiH8e\\AppData\\Local\\Temp",
+          "TERM": "dumb",
+          "TMP": "C:\\Users\\HiH8e\\AppData\\Local\\Temp",
+          "USERDOMAIN": "GARRETT",
+          "USERDOMAIN_ROAMINGPROFILE": "GARRETT",
+          "USERNAME": "HiH8e",
+          "USERPROFILE": "C:\\Users\\HiH8e",
+          "VSCODE_CODE_CACHE_PATH": "C:\\Users\\HiH8e\\AppData\\Roaming\\Cursor\\CachedData\\adb0f9e3e4f184bba7f3fa6dbfd72ad0ebb8cfd0",
+          "VSCODE_CRASH_REPORTER_PROCESS_TYPE": "extensionHost",
+          "VSCODE_CWD": "D:\\cursor",
+          "VSCODE_ESM_ENTRYPOINT": "vs/workbench/api/node/extensionHostProcess",
+          "VSCODE_HANDLES_UNCAUGHT_ERRORS": "true",
+          "VSCODE_IPC_HOOK": "\\\\.\\pipe\\a452bc2b-1.7.28-main-sock",
+          "VSCODE_NLS_CONFIG": "{\"userLocale\":\"en-us\",\"osLocale\":\"en-us\",\"resolvedLanguage\":\"en\",\"defaultMessagesFile\":\"D:\\\\cursor\\\\resources\\\\app\\\\out\\\\nls.messages.json\",\"locale\":\"en-us\",\"availableLanguages\":{}}",
+          "VSCODE_PID": "14564",
+          "VSCODE_PROCESS_TITLE": "extension-host  [1-2]",
+          "WINDIR": "C:\\WINDOWS",
+          "__TELEMETRY_CLIENT_ID": "ae3ab5a4-3709-471a-85dc-253802d317a6"
+        },
+        "available_tools": {
+          "python": true,
+          "node": true,
+          "git": true,
+          "gcc": false,
+          "g++": false,
+          "npm": false,
+          "pip": true
+        }
+      }
+    },
+    {
+      "name": "Real File Deletion",
+      "result": "TestResult.PASSED",
+      "duration": 0.00017881393432617188,
+      "output": "File deleted successfully",
+      "error": null,
+      "details": {}
+    }
+  ]
+}

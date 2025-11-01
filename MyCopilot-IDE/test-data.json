@@ -1,0 +1,88 @@
+﻿{
+    "codeSamples":  [
+                        "function calculateSum(a, b) { return a + b; }",
+                        "class Calculator { add(x, y) { return x + y; } }",
+                        "const result = numbers.map(n =\u003e n * 2);",
+                        "if (condition) { doSomething(); } else { doSomethingElse(); }"
+                    ],
+    "modelSpecs":  {
+                       "coding":  {
+                                      "attention":  true,
+                                      "type":  "transformer",
+                                      "convolutional":  false,
+                                      "name":  "CodingModel200GB",
+                                      "outputSize":  4096,
+                                      "compression":  true,
+                                      "spaceRequirement":  214748364800,
+                                      "layers":  100,
+                                      "parameters":  50000000000,
+                                      "optimizer":  "adam",
+                                      "learningRate":  0.0001,
+                                      "caching":  true,
+                                      "inputSize":  4096,
+                                      "preprocessing":  [
+                                                            "tokenize",
+                                                            "normalize",
+                                                            "encode"
+                                                        ],
+                                      "baseLayerSize":  2048,
+                                      "epochs":  1000,
+                                      "batchSize":  16,
+                                      "augmentation":  [
+                                                           "syntax_variation",
+                                                           "comment_removal",
+                                                           "variable_rename"
+                                                       ],
+                                      "lossFunction":  "crossentropy",
+                                      "location":  "D:\\Models\\Coding",
+                                      "purpose":  "code generation and analysis",
+                                      "recurrent":  true
+                                  },
+                       "language":  {
+                                        "attention":  true,
+                                        "type":  "transformer",
+                                        "convolutional":  false,
+                                        "name":  "LanguageModel100GB",
+                                        "outputSize":  2048,
+                                        "compression":  true,
+                                        "spaceRequirement":  107374182400,
+                                        "layers":  50,
+                                        "parameters":  25000000000,
+                                        "optimizer":  "adam",
+                                        "learningRate":  0.001,
+                                        "caching":  true,
+                                        "inputSize":  2048,
+                                        "preprocessing":  [
+                                                              "tokenize",
+                                                              "normalize",
+                                                              "embed"
+                                                          ],
+                                        "baseLayerSize":  1536,
+                                        "epochs":  500,
+                                        "batchSize":  32,
+                                        "augmentation":  [
+                                                             "paraphrase",
+                                                             "translation",
+                                                             "summarization"
+                                                         ],
+                                        "lossFunction":  "crossentropy",
+                                        "location":  "D:\\Models\\Language",
+                                        "purpose":  "natural language processing",
+                                        "recurrent":  false
+                                    }
+                   },
+    "trainingData":  {
+                         "inputs":  [
+                                        "Calculate sum",
+                                        "Create calculator",
+                                        "Map numbers",
+                                        "Conditional logic"
+                                    ],
+                         "outputs":  [
+                                         "function calculateSum(a, b) { return a + b; }",
+                                         "class Calculator { add(x, y) { return x + y; } }",
+                                         "const result = numbers.map(n =\u003e n * 2);",
+                                         "if (condition) { doSomething(); } else { doSomethingElse(); }"
+                                     ]
+                     }
+}

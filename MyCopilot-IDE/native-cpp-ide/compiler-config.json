@@ -1,0 +1,31 @@
+{
+  "Security": {
+    "MaxFileSize": 10485760,
+    "SanitizeInputs": true,
+    "AllowedExtensions": [
+      ".cpp",
+      ".c",
+      ".h",
+      ".hpp"
+    ]
+  },
+  "Theme": "Dark",
+  "WindowSize": {
+    "Height": 900,
+    "Width": 1400
+  },
+  "Compiler": {
+    "OptimizeLevel": 2,
+    "GenerateDebugInfo": false,
+    "EnableWarnings": true
+  },
+  "Font": {
+    "Size": 10,
+    "Name": "Consolas"
+  },
+  "Performance": {
+    "EnableLazyLoading": true,
+    "MaxConcurrentTasks": 4,
+    "BackgroundProcessing": true
+  }
+}

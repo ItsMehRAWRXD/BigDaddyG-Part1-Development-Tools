@@ -1,0 +1,31 @@
+{
+  "name": "C# Console Application",
+  "description": "A basic C# console application template",
+  "version": "1.0.0",
+  "language": "csharp",
+  "type": "console",
+  "files": [
+    {
+      "name": "Program.cs",
+      "template": "program_cs_template.cs"
+    },
+    {
+      "name": "{PROJECT_NAME}.csproj",
+      "template": "csproj_template.csproj"
+    },
+    {
+      "name": "README.md",
+      "template": "readme_template.md"
+    }
+  ],
+  "buildSystem": "dotnet",
+  "dependencies": [
+    "Newtonsoft.Json",
+    "System.Text.Json"
+  ],
+  "settings": {
+    "targetFramework": "net6.0",
+    "nullable": "enable",
+    "implicitUsings": "enable"
+  }
+}

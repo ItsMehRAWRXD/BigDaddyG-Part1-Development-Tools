@@ -1,0 +1,176 @@
+/* Output Console Panel */
+
+.output-console-panel {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 250px;
+    background: var(--panel-bg, #1e1e1e);
+    border-top: 1px solid var(--border-color, #333);
+    flex-direction: column;
+    z-index: 1000;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+}
+
+.output-console-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 4px 8px;
+    background: var(--header-bg, #252526);
+    border-bottom: 1px solid var(--border-color, #333);
+}
+
+.output-console-tabs {
+    display: flex;
+    gap: 2px;
+}
+
+.output-tab {
+    background: transparent;
+    border: none;
+    color: var(--text-muted, #969696);
+    padding: 4px 12px;
+    font-size: 11px;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+}
+
+.output-tab:hover {
+    color: var(--text-color, #cccccc);
+    background: rgba(255,255,255,0.05);
+}
+
+.output-tab.active {
+    color: var(--text-color, #ffffff);
+    border-bottom-color: var(--accent-color, #007acc);
+}
+
+.output-console-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.output-action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted, #969696);
+    padding: 4px;
+    cursor: pointer;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.output-action-btn:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--text-color, #cccccc);
+}
+
+.output-action-btn.active {
+    background: var(--accent-color, #007acc);
+    color: white;
+}
+
+.output-console-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px;
+    background: var(--editor-bg, #1e1e1e);
+    color: var(--text-color, #cccccc);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.output-log {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 2px 4px;
+    margin: 1px 0;
+    border-left: 2px solid transparent;
+}
+
+.output-log:hover {
+    background: rgba(255,255,255,0.03);
+}
+
+.output-log-info {
+    border-left-color: #3794ff;
+}
+
+.output-log-success {
+    border-left-color: #89d185;
+    color: #89d185;
+}
+
+.output-log-error {
+    border-left-color: #f48771;
+    color: #f48771;
+}
+
+.output-log-warning {
+    border-left-color: #cca700;
+    color: #cca700;
+}
+
+.output-log-build {
+    border-left-color: #c586c0;
+    color: #c586c0;
+}
+
+.output-timestamp {
+    color: var(--text-muted, #6a6a6a);
+    font-size: 10px;
+    min-width: 80px;
+}
+
+.output-icon {
+    font-size: 14px;
+    min-width: 20px;
+}
+
+.output-message {
+    flex: 1;
+    word-break: break-word;
+}
+
+/* Scrollbar styling */
+.output-console-content::-webkit-scrollbar {
+    width: 10px;
+}
+
+.output-console-content::-webkit-scrollbar-track {
+    background: var(--scrollbar-track, #1e1e1e);
+}
+
+.output-console-content::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb, #424242);
+    border-radius: 5px;
+}
+
+.output-console-content::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover, #4e4e4e);
+}
+
+/* Animation for panel showing */
+@keyframes slideUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.output-console-panel[style*="display: flex"] {
+    animation: slideUp 0.2s ease-out;
+}
+

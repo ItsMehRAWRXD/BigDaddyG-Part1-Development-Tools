@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings Integration Test</title>
+    <link rel="stylesheet" href="settings-panel.css">
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            margin: 0;
+            padding: 20px;
+        }
+        .test-button {
+            padding: 10px 20px;
+            background: #0e639c;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        .test-button:hover {
+            background: #1177bb;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 10px;
+            background: #2d2d30;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Settings Integration Test</h1>
+    
+    <div class="status" id="status">
+        <strong>Status:</strong> <span id="statusText">Loading...</span>
+    </div>
+    
+    <button class="test-button" onclick="testSettingsPanel()">Open Settings Panel</button>
+    <button class="test-button" onclick="testSettingsManager()">Test Settings Manager</button>
+    <button class="test-button" onclick="testIntegration()">Test Integration</button>
+    
+    <div id="results"></div>
+
+    <script src="settings-manager.js"></script>
+    <script src="app-settings-adapter.js"></script>
+    <script src="settings-panel.js"></script>
+    <script src="ide-integration.js"></script>
+    
+    <script>
+        function updateStatus(message, isError = false) {
+            const statusText = document.getElementById('statusText');
+            statusText.textContent = message;
+            statusText.style.color = isError ? '#f48771' : '#4ec9b0';
+        }
+        
+        function testSettingsPanel() {
+            console.log('Testing Settings Panel...');
+            
+            if (typeof SettingsPanel !== 'undefined') {
+                if (!window.settingsPanel) {
+                    window.settingsPanel = new SettingsPanel();
+                }
+                window.settingsPanel.open();
+                updateStatus('Settings Panel opened successfully');
+            } else {
+                updateStatus('SettingsPanel class not found', true);
+            }
+        }
+        
+        function testSettingsManager() {
+            console.log('Testing Settings Manager...');
+            
+            if (window.settingsManager) {
+                const theme = window.settingsManager.get('theme.mode');
+                updateStatus(`Settings Manager working - Theme: ${theme}`);
+            } else {
+                updateStatus('Settings Manager not found', true);
+            }
+        }
+        
+        function testIntegration() {
+            console.log('Testing Integration...');
+            
+            const results = [];
+            
+            // Check if both systems are loaded
+            if (typeof SettingsPanel !== 'undefined') {
+                results.push('✅ SettingsPanel class loaded');
+            } else {
+                results.push('❌ SettingsPanel class missing');
+            }
+            
+            if (window.settingsManager) {
+                results.push('✅ SettingsManager instance loaded');
+            } else {
+                results.push('❌ SettingsManager instance missing');
+            }
+            
+            if (window.settingsPanel) {
+                results.push('✅ SettingsPanel instance exists');
+            } else {
+                results.push('❌ SettingsPanel instance missing');
+            }
+            
+            // Check CSS
+            const cssLoaded = document.querySelector('link[href="settings-panel.css"]');
+            if (cssLoaded) {
+                results.push('✅ Settings Panel CSS loaded');
+            } else {
+                results.push('❌ Settings Panel CSS missing');
+            }
+            
+            document.getElementById('results').innerHTML = `
+                <div class="status">
+                    <h3>Integration Test Results:</h3>
+                    ${results.map(r => `<div>${r}</div>`).join('')}
+                </div>
+            `;
+            
+            updateStatus('Integration test completed');
+        }
+        
+        // Auto-run tests on load
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                testIntegration();
+                updateStatus('Ready - All components loaded');
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
+</html>

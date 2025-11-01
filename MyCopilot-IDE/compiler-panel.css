@@ -1,0 +1,298 @@
+/* Compiler Panel Styles */
+
+.compiler-panel {
+    position: fixed;
+    top: 60px;
+    right: 20px;
+    width: 500px;
+    max-height: calc(100vh - 100px);
+    background: var(--bg-secondary, #252525);
+    border: 1px solid var(--border-color, #3c3c3c);
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.compiler-header {
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #0e639c 0%, #1177bb 100%);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-color, #3c3c3c);
+}
+
+.compiler-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.compiler-header .close-btn {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 8px;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.compiler-header .close-btn:hover {
+    opacity: 1;
+}
+
+.compiler-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.compiler-tier-selector {
+    margin-bottom: 20px;
+}
+
+.compiler-tier-selector label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text-primary, #d4d4d4);
+    font-weight: 500;
+    font-size: 13px;
+}
+
+.compiler-tier-selector select {
+    width: 100%;
+    padding: 10px;
+    background: var(--bg-tertiary, #2d2d2d);
+    border: 1px solid var(--border-color, #3c3c3c);
+    border-radius: 4px;
+    color: var(--text-primary, #d4d4d4);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.compiler-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.option-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.option-group label {
+    color: var(--text-secondary, #aaa);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.option-group select,
+.option-group input[type="text"] {
+    padding: 8px;
+    background: var(--bg-tertiary, #2d2d2d);
+    border: 1px solid var(--border-color, #3c3c3c);
+    border-radius: 4px;
+    color: var(--text-primary, #d4d4d4);
+    font-size: 13px;
+}
+
+.option-group select:focus,
+.option-group input:focus {
+    outline: none;
+    border-color: var(--accent-color, #007acc);
+}
+
+.option-group button {
+    margin-top: 4px;
+    padding: 8px 12px;
+    background: var(--bg-tertiary, #2d2d2d);
+    border: 1px solid var(--border-color, #3c3c3c);
+    border-radius: 4px;
+    color: var(--text-primary, #d4d4d4);
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.option-group button:hover {
+    background: var(--bg-primary, #1e1e1e);
+    border-color: var(--accent-color, #007acc);
+}
+
+.compiler-advanced {
+    margin: 20px 0;
+    padding: 15px;
+    background: var(--bg-tertiary, #2d2d2d);
+    border-radius: 6px;
+}
+
+.toggle-advanced {
+    width: 100%;
+    padding: 10px;
+    background: transparent;
+    border: none;
+    color: var(--text-primary, #d4d4d4);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.advanced-options {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s;
+    margin-top: 10px;
+}
+
+.advanced-options.show {
+    max-height: 300px;
+}
+
+.advanced-options label {
+    display: block;
+    padding: 8px 0;
+    color: var(--text-secondary, #aaa);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.advanced-options label:hover {
+    color: var(--text-primary, #d4d4d4);
+}
+
+.advanced-options input[type="checkbox"] {
+    margin-right: 8px;
+    cursor: pointer;
+}
+
+.compiler-actions {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.compiler-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.compile-btn {
+    background: linear-gradient(135deg, #0e639c 0%, #1177bb 100%);
+    color: white;
+}
+
+.compile-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(14, 99, 156, 0.4);
+}
+
+.compile-run-btn {
+    background: linear-gradient(135deg, #16c60c 0%, #13a10e 100%);
+    color: white;
+}
+
+.compile-run-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(22, 198, 12, 0.4);
+}
+
+.benchmark-btn {
+    background: linear-gradient(135deg, #ff9500 0%, #ff6a00 100%);
+    color: white;
+}
+
+.benchmark-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(255, 149, 0, 0.4);
+}
+
+.compiler-output {
+    margin: 20px 0;
+}
+
+.compiler-output h4 {
+    margin: 0 0 10px 0;
+    color: var(--text-primary, #d4d4d4);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.compiler-output pre {
+    background: var(--bg-primary, #1e1e1e);
+    border: 1px solid var(--border-color, #3c3c3c);
+    border-radius: 4px;
+    padding: 12px;
+    color: var(--text-primary, #d4d4d4);
+    font-family: 'Consolas', 'Courier New', monospace;
+    font-size: 12px;
+    max-height: 200px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+}
+
+.compiler-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--bg-tertiary, #2d2d2d);
+    border-radius: 6px;
+}
+
+.compiler-stats .stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.compiler-stats .label {
+    font-size: 11px;
+    color: var(--text-secondary, #888);
+    text-transform: uppercase;
+    font-weight: 600;
+}
+
+.compiler-stats .stat span:not(.label) {
+    font-size: 14px;
+    color: var(--accent-color, #007acc);
+    font-weight: 600;
+}
+
+/* Scrollbar */
+.compiler-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.compiler-content::-webkit-scrollbar-track {
+    background: var(--bg-primary, #1e1e1e);
+}
+
+.compiler-content::-webkit-scrollbar-thumb {
+    background: var(--border-color, #3c3c3c);
+    border-radius: 4px;
+}
+
+.compiler-content::-webkit-scrollbar-thumb:hover {
+    background: var(--text-secondary, #888);
+}
+

@@ -1,0 +1,272 @@
+/* Universal Menu System - Professional IDE Style */
+
+.universal-menu {
+    position: fixed;
+    background: var(--menu-bg, #2d2d30);
+    border: 1px solid var(--menu-border, #454545);
+    border-radius: 4px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+    min-width: 220px;
+    max-width: 400px;
+    padding: 4px 0;
+    z-index: 100000;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 12px;
+    color: var(--menu-text, #cccccc);
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 6px 12px;
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    transition: background 0.15s ease;
+}
+
+.menu-item:hover:not(.disabled) {
+    background: var(--menu-hover, #094771);
+    color: var(--menu-hover-text, #ffffff);
+}
+
+.menu-item.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    color: var(--menu-disabled, #858585);
+}
+
+.menu-icon {
+    font-size: 14px;
+    margin-right: 8px;
+    width: 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.menu-label {
+    flex: 1;
+    white-space: nowrap;
+}
+
+.menu-shortcut {
+    margin-left: 24px;
+    font-size: 10px;
+    color: var(--menu-shortcut, #858585);
+    opacity: 0.8;
+}
+
+.menu-arrow {
+    margin-left: 12px;
+    font-size: 10px;
+    color: var(--menu-arrow, #858585);
+}
+
+.menu-separator {
+    height: 1px;
+    background: var(--menu-separator, #454545);
+    margin: 4px 8px;
+}
+
+/* Checkbox Menu Items */
+.menu-checkbox {
+    padding-left: 8px;
+}
+
+.menu-checkbox input[type="checkbox"] {
+    margin-right: 8px;
+    cursor: pointer;
+    width: 14px;
+    height: 14px;
+}
+
+/* Submenu */
+.submenu {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    margin-left: 4px;
+}
+
+/* Animations */
+@keyframes menuSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.universal-menu {
+    animation: menuSlideIn 0.12s ease-out;
+}
+
+/* Context Menu Indicators */
+[data-context-menu] {
+    cursor: context-menu;
+}
+
+/* Pinned Tab Style */
+.tab.pinned {
+    background: rgba(255, 255, 255, 0.05);
+    border-left: 2px solid var(--accent-color, #007acc);
+}
+
+.tab.pinned .tab-label {
+    font-weight: 600;
+}
+
+/* Dark Theme Overrides */
+:root {
+    --menu-bg: #2d2d30;
+    --menu-border: #454545;
+    --menu-text: #cccccc;
+    --menu-hover: #094771;
+    --menu-hover-text: #ffffff;
+    --menu-disabled: #858585;
+    --menu-shortcut: #858585;
+    --menu-arrow: #858585;
+    --menu-separator: #454545;
+}
+
+/* Light Theme Support */
+[data-theme="light"] {
+    --menu-bg: #f3f3f3;
+    --menu-border: #d4d4d4;
+    --menu-text: #333333;
+    --menu-hover: #e8e8e8;
+    --menu-hover-text: #000000;
+    --menu-disabled: #b0b0b0;
+    --menu-shortcut: #717171;
+    --menu-arrow: #717171;
+    --menu-separator: #d4d4d4;
+}
+
+/* High Contrast Support */
+[data-theme="high-contrast"] {
+    --menu-bg: #000000;
+    --menu-border: #ffffff;
+    --menu-text: #ffffff;
+    --menu-hover: #1aebff;
+    --menu-hover-text: #000000;
+    --menu-disabled: #6fc3df;
+    --menu-shortcut: #ffffff;
+    --menu-arrow: #ffffff;
+    --menu-separator: #6fc3df;
+}
+
+/* VS Code-style Menu Indicator */
+.menu-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: var(--accent-color, #007acc);
+}
+
+/* Keyboard Navigation Highlight */
+.menu-item.keyboard-focused {
+    outline: 1px solid var(--accent-color, #007acc);
+    outline-offset: -1px;
+}
+
+/* Menu Item Icons (Material Design style) */
+.menu-item .icon-material {
+    font-family: 'Material Icons';
+    font-size: 18px;
+    margin-right: 8px;
+}
+
+/* Nested Submenu Arrow */
+.menu-item:has(.submenu) {
+    padding-right: 20px;
+}
+
+/* Submenu Hover State */
+.menu-item:has(.submenu):hover .submenu {
+    display: block !important;
+}
+
+/* Menu Divider with Label */
+.menu-divider-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    color: var(--menu-disabled, #858585);
+    padding: 8px 12px 4px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+/* Scrollable Menu (for long lists) */
+.universal-menu.scrollable {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.universal-menu.scrollable::-webkit-scrollbar {
+    width: 10px;
+}
+
+.universal-menu.scrollable::-webkit-scrollbar-track {
+    background: var(--scrollbar-track, #1e1e1e);
+}
+
+.universal-menu.scrollable::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb, #424242);
+    border-radius: 5px;
+}
+
+.universal-menu.scrollable::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover, #4e4e4e);
+}
+
+/* Menu with Search */
+.menu-search {
+    padding: 8px;
+    border-bottom: 1px solid var(--menu-separator, #454545);
+}
+
+.menu-search input {
+    width: 100%;
+    background: var(--input-bg, #3c3c3c);
+    border: 1px solid var(--input-border, #454545);
+    color: var(--menu-text, #cccccc);
+    padding: 6px 8px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.menu-search input:focus {
+    outline: 1px solid var(--accent-color, #007acc);
+    border-color: var(--accent-color, #007acc);
+}
+
+/* Compact Menu Style */
+.universal-menu.compact .menu-item {
+    padding: 4px 12px;
+}
+
+.universal-menu.compact {
+    padding: 2px 0;
+}
+
+/* Menu Footer (for actions like "More options") */
+.menu-footer {
+    border-top: 1px solid var(--menu-separator, #454545);
+    padding: 4px 12px;
+    margin-top: 4px;
+    font-size: 10px;
+    color: var(--menu-shortcut, #858585);
+}
+
+.menu-footer:hover {
+    background: var(--menu-hover, #094771);
+    cursor: pointer;
+}
+

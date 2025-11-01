@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>GlassQuill - Transparent Text Editor</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: transparent;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+        
+        .glassquill-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .editor {
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: white;
+            font-size: 14px;
+            padding: 20px;
+            resize: none;
+            font-family: 'Courier New', monospace;
+        }
+        
+        .controls {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .opacity-slider {
+            width: 200px;
+            margin: 10px 0;
+        }
+        
+        .title {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="glassquill-container">
+        <div class="title">GlassQuill - Transparent Text Editor</div>
+        
+        <div class="controls">
+            <label for="opacity">Opacity:</label>
+            <input type="range" id="opacity" class="opacity-slider" min="0" max="100" value="30">
+            <span id="opacity-value">30%</span>
+        </div>
+        
+        <textarea class="editor" id="editor" placeholder="Start typing...">
+// GlassQuill - Transparent Text Editor
+// This is a web-based version of the OpenGL GlassQuill
+
+#include <windows.h>
+#include <GL/gl.h>
+
+// Your C++ code here...
+int main() {
+    // OpenGL transparent window
+    return 0;
+}
+        </textarea>
+    </div>
+    
+    <script>
+        const container = document.querySelector('.glassquill-container');
+        const opacitySlider = document.getElementById('opacity');
+        const opacityValue = document.getElementById('opacity-value');
+        const editor = document.getElementById('editor');
+        
+        // Update opacity
+        opacitySlider.addEventListener('input', function() {
+            const opacity = this.value / 100;
+            container.style.background = `rgba(0, 0, 0, ${opacity})`;
+            opacityValue.textContent = this.value + '%';
+        });
+        
+        // Make window draggable
+        let isDragging = false;
+        let currentX;
+        let currentY;
+        let initialX;
+        let initialY;
+        let xOffset = 0;
+        let yOffset = 0;
+        
+        container.addEventListener('mousedown', dragStart);
+        document.addEventListener('mousemove', drag);
+        document.addEventListener('mouseup', dragEnd);
+        
+        function dragStart(e) {
+            if (e.target === editor) return;
+            
+            initialX = e.clientX - xOffset;
+            initialY = e.clientY - yOffset;
+            
+            if (e.target === container || e.target.classList.contains('title')) {
+                isDragging = true;
+            }
+        }
+        
+        function drag(e) {
+            if (isDragging) {
+                e.preventDefault();
+                currentX = e.clientX - initialX;
+                currentY = e.clientY - initialY;
+                
+                xOffset = currentX;
+                yOffset = currentY;
+                
+                container.style.transform = `translate(${currentX}px, ${currentY}px)`;
+            }
+        }
+        
+        function dragEnd(e) {
+            initialX = currentX;
+            initialY = currentY;
+            isDragging = false;
+        }
+        
+        // Auto-resize
+        editor.addEventListener('input', function() {
+            this.style.height = 'auto';
+            this.style.height = this.scrollHeight + 'px';
+        });
+        
+        // Focus editor
+        editor.focus();
+    </script>
+</body>
+</html>

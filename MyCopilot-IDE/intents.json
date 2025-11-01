@@ -1,0 +1,54 @@
+{
+    "intents": [
+        {
+            "tag": "greeting",
+            "patterns": ["Hi", "Hey", "Hello", "Good morning", "Good afternoon", "Good evening", "Greetings"],
+            "responses": ["Hi, how are you?", "Hey, what's up?", "Hello! I'm your offline AI agent.", "Greetings! How can I help you today?"]
+        },
+        {
+            "tag": "goodbye",
+            "patterns": ["Bye", "See you later", "Goodbye", "Farewell", "Take care", "Quit", "Exit"],
+            "responses": ["See you later!", "Bye for now!", "Goodbye! Have a great day!", "Take care!"]
+        },
+        {
+            "tag": "code_generation",
+            "patterns": ["Generate code", "Create function", "Write program", "Make class", "Build application", "Code generation"],
+            "responses": ["I can generate code in multiple languages!", "What language would you like me to use?", "I'll create that code for you.", "Let me generate that code."]
+        },
+        {
+            "tag": "programming_help",
+            "patterns": ["How to code", "Programming help", "Code problem", "Debug code", "Fix error", "Programming question"],
+            "responses": ["I can help with programming questions!", "What programming language are you using?", "I'll help you solve that coding problem.", "Let me analyze your code."]
+        },
+        {
+            "tag": "ai_questions",
+            "patterns": ["What is AI", "Artificial intelligence", "Machine learning", "Neural network", "AI concepts", "How does AI work"],
+            "responses": ["AI is artificial intelligence that mimics human thinking.", "I can explain AI concepts and techniques.", "Let me help you understand AI better.", "AI involves machine learning and neural networks."]
+        },
+        {
+            "tag": "reverse_engineering",
+            "patterns": ["Reverse stem", "Unstem words", "Reverse process", "Undo stemming", "Word analysis", "Lancaster stemmer"],
+            "responses": ["I can reverse Lancaster stemming!", "Let me analyze those words for you.", "I'll reverse the stemming process.", "I can help with word analysis."]
+        },
+        {
+            "tag": "analysis",
+            "patterns": ["Analyze text", "Text analysis", "Sentiment analysis", "Word count", "Language analysis", "Parse text"],
+            "responses": ["I'll analyze that text for you.", "Let me perform text analysis.", "I can analyze sentiment and patterns.", "I'll break down that text."]
+        },
+        {
+            "tag": "general_questions",
+            "patterns": ["What is", "How does", "Why", "When", "Where", "Who", "Explain", "Tell me about"],
+            "responses": ["I can help explain that concept.", "Let me provide information about that.", "I'll explain that for you.", "I can help with that question."]
+        },
+        {
+            "tag": "thanks",
+            "patterns": ["Thank you", "Thanks", "Appreciate", "Grateful", "Much obliged"],
+            "responses": ["You're welcome!", "Happy to help!", "Glad I could assist!", "My pleasure!"]
+        },
+        {
+            "tag": "capabilities",
+            "patterns": ["What can you do", "Your capabilities", "What are you", "Help me", "What do you know"],
+            "responses": ["I can generate code, analyze text, reverse stem words, and answer questions!", "I'm an offline AI agent with full capabilities.", "I can help with programming, AI, and technical tasks.", "I have knowledge in programming, AI, and general topics."]
+        }
+    ]
+}

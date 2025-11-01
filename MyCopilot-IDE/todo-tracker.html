@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>4000 Todos Tracker</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .todo-item { padding: 5px; border-bottom: 1px solid #eee; }
+        .completed { text-decoration: line-through; color: #888; }
+        #stats { background: #f0f0f0; padding: 10px; margin-bottom: 20px; }
+        button { margin: 5px; padding: 5px 10px; }
+        input[type="text"] { width: 300px; padding: 5px; }
+    </style>
+</head>
+<body>
+    <h1>4000 Todos Tracker</h1>
+    
+    <div id="stats">
+        <span id="total">0</span> total | 
+        <span id="completed">0</span> completed | 
+        <span id="remaining">0</span> remaining
+    </div>
+    
+    <div>
+        <input type="text" id="newTodo" placeholder="Add new todo...">
+        <button onclick="addTodo()">Add</button>
+        <button onclick="loadSample()">Load Sample Todos</button>
+        <button onclick="clearAll()">Clear All</button>
+    </div>
+    
+    <div id="todoList"></div>
+
+    <script>
+        let todos = [];
+        
+        function addTodo() {
+            const input = document.getElementById('newTodo');
+            if (input.value.trim()) {
+                todos.push({ text: input.value.trim(), completed: false });
+                input.value = '';
+                render();
+            }
+        }
+        
+        function toggleTodo(index) {
+            todos[index].completed = !todos[index].completed;
+            render();
+        }
+        
+        function deleteTodo(index) {
+            todos.splice(index, 1);
+            render();
+        }
+        
+        function render() {
+            const list = document.getElementById('todoList');
+            const completed = todos.filter(t => t.completed).length;
+            
+            document.getElementById('total').textContent = todos.length;
+            document.getElementById('completed').textContent = completed;
+            document.getElementById('remaining').textContent = todos.length - completed;
+            
+            list.innerHTML = '';
+            todos.forEach((todo, i) => {
+                const div = document.createElement('div');
+                div.className = 'todo-item' + (todo.completed ? ' completed' : '');
+                
+                const checkbox = document.createElement('input');
+                checkbox.type = 'checkbox';
+                checkbox.checked = todo.completed;
+                checkbox.addEventListener('change', () => toggleTodo(i));
+                
+                const text = document.createTextNode(' ' + todo.text + ' ');
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.textContent = 'Delete';
+                deleteBtn.addEventListener('click', () => deleteTodo(i));
+                
+                div.appendChild(checkbox);
+                div.appendChild(text);
+                div.appendChild(deleteBtn);
+                list.appendChild(div);
+            });
+        }
+        
+        function loadSample() {
+            todos = [
+                { text: "Fix compiler error handling", completed: false },
+                { text: "Implement AI chat integration", completed: false },
+                { text: "Add syntax highlighting", completed: false },
+                { text: "Create portable build system", completed: false },
+                { text: "Test all 36 language compilers", completed: false }
+            ];
+            render();
+        }
+        
+        function clearAll() {
+            if (confirm('Clear all todos?')) {
+                todos = [];
+                render();
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('newTodo').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') addTodo();
+            });
+            render();
+        });
+    </script>
+</body>
+</html>

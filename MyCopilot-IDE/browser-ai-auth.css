@@ -1,0 +1,510 @@
+/**
+ * Browser AI Authentication Panel CSS
+ * Styling for AI service login management
+ */
+
+.browser-auth-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    max-width: 90vw;
+    max-height: 80vh;
+    background: #252526;
+    border: 1px solid #454545;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+    z-index: 10000;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.browser-auth-panel.show {
+    display: flex;
+    animation: authPanelSlideIn 0.3s ease;
+}
+
+@keyframes authPanelSlideIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -45%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+/* ============ HEADER ============ */
+
+.auth-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: #2d2d30;
+    border-bottom: 1px solid #3c3c3c;
+}
+
+.auth-panel-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.auth-panel-close {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #ccc;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.auth-panel-close:hover {
+    background: #444;
+    color: #fff;
+}
+
+/* ============ CONTENT ============ */
+
+.auth-panel-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+.auth-instruction {
+    margin: 0 0 20px 0;
+    padding: 16px;
+    background: #094771;
+    border-left: 3px solid #007acc;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #9cdcfe;
+    line-height: 1.5;
+}
+
+/* ============ PROVIDERS GRID ============ */
+
+.auth-providers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.auth-provider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: #1e1e1e;
+    border: 2px solid #3c3c3c;
+    border-radius: 8px;
+    transition: all 0.2s;
+}
+
+.auth-provider:hover {
+    border-color: #555;
+    background: #2a2d2e;
+}
+
+.auth-provider.logged-in {
+    border-color: #4ec9b0;
+    background: #0d3d34;
+}
+
+.auth-provider.logged-in:hover {
+    border-color: #4ec9b0;
+    box-shadow: 0 0 0 2px rgba(78, 201, 176, 0.2);
+}
+
+.provider-icon {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.provider-info {
+    flex: 1;
+}
+
+.provider-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.provider-status {
+    font-size: 11px;
+    color: #888;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.auth-provider.logged-in .provider-status {
+    color: #4ec9b0;
+}
+
+.provider-login-btn {
+    padding: 8px 16px;
+    background: #0e639c;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.provider-login-btn:hover {
+    background: #1177bb;
+    transform: translateY(-1px);
+}
+
+.auth-provider.logged-in .provider-login-btn {
+    background: #3c3c3c;
+}
+
+.auth-provider.logged-in .provider-login-btn:hover {
+    background: #505050;
+}
+
+/* ============ SESSIONS LIST ============ */
+
+.auth-sessions {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #3c3c3c;
+}
+
+.auth-sessions h4 {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #ccc;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.session-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.no-sessions {
+    padding: 20px;
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+    background: #1e1e1e;
+    border: 1px dashed #3c3c3c;
+    border-radius: 6px;
+}
+
+.session-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    background: #1e1e1e;
+    border: 1px solid #3c3c3c;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.session-item:hover {
+    background: #2a2d2e;
+}
+
+.session-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.session-name {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 500;
+    color: #fff;
+}
+
+.session-status {
+    padding: 4px 8px;
+    background: rgba(78, 201, 176, 0.2);
+    border: 1px solid #4ec9b0;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 600;
+    color: #4ec9b0;
+    text-transform: uppercase;
+}
+
+.session-time {
+    font-size: 11px;
+    color: #888;
+}
+
+.session-revoke {
+    padding: 6px 12px;
+    background: #3c3c3c;
+    border: 1px solid #555;
+    border-radius: 4px;
+    color: #ccc;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.session-revoke:hover {
+    background: #e81123;
+    border-color: #e81123;
+    color: #fff;
+}
+
+/* ============ ACTIONS ============ */
+
+.auth-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #3c3c3c;
+}
+
+.auth-actions .btn-secondary {
+    flex: 1;
+    padding: 10px 16px;
+    background: #3c3c3c;
+    border: 1px solid #555;
+    border-radius: 6px;
+    color: #ccc;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.auth-actions .btn-secondary:hover {
+    background: #505050;
+    color: #fff;
+}
+
+/* ============ TOAST NOTIFICATIONS ============ */
+
+.auth-toast {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    padding: 16px 24px;
+    background: #0e639c;
+    color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+    font-size: 13px;
+    z-index: 10001;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.auth-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============ LOGIN STATUS INDICATOR (for toolbar) ============ */
+
+.ai-login-status {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 10px;
+    background: #2d2d30;
+    border: 1px solid #3c3c3c;
+    border-radius: 12px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.ai-login-status:hover {
+    background: #37373d;
+    border-color: #007acc;
+}
+
+.ai-login-status .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #888;
+}
+
+.ai-login-status.has-sessions .status-dot {
+    background: #4ec9b0;
+    box-shadow: 0 0 8px rgba(78, 201, 176, 0.6);
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+.ai-login-status .status-text {
+    color: #ccc;
+}
+
+.ai-login-status.has-sessions .status-text {
+    color: #4ec9b0;
+}
+
+.ai-login-status .status-count {
+    padding: 2px 6px;
+    background: #007acc;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+/* ============ PROVIDER SELECTION IN AI PANE ============ */
+
+.ai-provider-auth-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    background: rgba(78, 201, 176, 0.2);
+    border-radius: 4px;
+    font-size: 10px;
+    color: #4ec9b0;
+}
+
+.ai-provider-auth-indicator.not-logged-in {
+    background: rgba(232, 17, 35, 0.2);
+    color: #f48771;
+}
+
+/* ============ SCROLLBAR ============ */
+
+.auth-panel-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.auth-panel-content::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+.auth-panel-content::-webkit-scrollbar-thumb {
+    background: #424242;
+    border-radius: 4px;
+}
+
+.auth-panel-content::-webkit-scrollbar-thumb:hover {
+    background: #4e4e4e;
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 768px) {
+    .browser-auth-panel {
+        width: 95vw;
+        max-height: 90vh;
+    }
+    
+    .auth-providers {
+        grid-template-columns: 1fr;
+    }
+    
+    .auth-actions {
+        flex-direction: column;
+    }
+}
+
+/* ============ ACCESSIBILITY ============ */
+
+.auth-panel-close:focus,
+.provider-login-btn:focus,
+.session-revoke:focus {
+    outline: 2px solid #007acc;
+    outline-offset: 2px;
+}
+
+/* ============ LOADING STATE ============ */
+
+.provider-login-btn.loading {
+    position: relative;
+    color: transparent;
+}
+
+.provider-login-btn.loading::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    top: 50%;
+    left: 50%;
+    margin-left: -6px;
+    margin-top: -6px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+/* ============ SUCCESS ANIMATION ============ */
+
+@keyframes successPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 0 0 rgba(78, 201, 176, 0.7);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 0 0 10px rgba(78, 201, 176, 0);
+    }
+}
+
+.auth-provider.just-logged-in {
+    animation: successPulse 0.6s ease;
+}
+
+/* ============ BACKDROP ============ */
+
+.browser-auth-panel.show::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+

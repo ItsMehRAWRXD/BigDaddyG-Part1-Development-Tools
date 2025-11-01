@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Water-like Color Slider</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            background: #1a1a1a;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .slider-container {
+            width: 400px;
+            margin: 20px 0;
+        }
+
+        .slider {
+            width: 100%;
+            height: 20px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, 
+                #ff0000 0%, 
+                #ff8000 16.66%, 
+                #ffff00 33.33%, 
+                #80ff00 50%, 
+                #00ff80 66.66%, 
+                #00ffff 83.33%, 
+                #0080ff 100%);
+            outline: none;
+            -webkit-appearance: none;
+            cursor: pointer;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #333;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .slider::-moz-range-thumb {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: white;
+            border: 3px solid #333;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+        }
+
+        .color-display {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 20px auto;
+            border: 4px solid rgba(255,255,255,0.3);
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+            transition: all 0.3s ease;
+        }
+
+        .color-info {
+            text-align: center;
+            margin: 20px 0;
+            font-size: 18px;
+        }
+
+        .water-effect {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), 
+                rgba(255,255,255,0.1) 0%, 
+                transparent 50%);
+            pointer-events: none;
+            transition: all 0.1s ease;
+        }
+
+        .container {
+            position: relative;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="water-effect"></div>
+        <h1 style="text-align: center; margin-bottom: 30px;">Water Color Slider</h1>
+        
+        <div class="slider-container">
+            <input type="range" class="slider" id="colorSlider" min="0" max="360" value="0">
+        </div>
+        
+        <div class="color-display" id="colorDisplay"></div>
+        
+        <div class="color-info">
+            <div id="colorValue">Color: #ff0000</div>
+            <div id="hueValue">Hue: 0°</div>
+        </div>
+    </div>
+
+    <script>
+        const slider = document.getElementById('colorSlider');
+        const colorDisplay = document.getElementById('colorDisplay');
+        const colorValue = document.getElementById('colorValue');
+        const hueValue = document.getElementById('hueValue');
+        const waterEffect = document.querySelector('.water-effect');
+
+        function updateColor() {
+            const hue = slider.value;
+            const saturation = 100; // Always full saturation for vibrant colors
+            const lightness = 50; // Keep it steady, never fully dark or light
+            
+            // Create water-like color with slight variations
+            const baseHue = parseInt(hue);
+            const ripple1 = Math.sin(Date.now() * 0.001) * 10;
+            const ripple2 = Math.cos(Date.now() * 0.002) * 5;
+            
+            const finalHue = (baseHue + ripple1 + ripple2) % 360;
+            
+            const color = `hsl(${finalHue}, ${saturation}%, ${lightness}%)`;
+            
+            colorDisplay.style.backgroundColor = color;
+            colorDisplay.style.boxShadow = `0 0 50px ${color}40`;
+            
+            colorValue.textContent = `Color: ${color}`;
+            hueValue.textContent = `Hue: ${Math.round(finalHue)}°`;
+        }
+
+        // Add water ripple effect on mouse move
+        document.addEventListener('mousemove', (e) => {
+            const x = (e.clientX / window.innerWidth) * 100;
+            const y = (e.clientY / window.innerHeight) * 100;
+            waterEffect.style.setProperty('--mouse-x', x + '%');
+            waterEffect.style.setProperty('--mouse-y', y + '%');
+        });
+
+        slider.addEventListener('input', updateColor);
+        
+        // Continuous water-like animation
+        setInterval(updateColor, 50);
+        
+        // Initial color
+        updateColor();
+    </script>
+</body>
+</html>

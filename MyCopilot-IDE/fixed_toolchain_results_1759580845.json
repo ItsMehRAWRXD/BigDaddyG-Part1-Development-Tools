@@ -1,0 +1,47 @@
+{
+  "timestamp": "2025-10-04 08:27:25",
+  "base_directory": "D:\\fixed_portable_toolchains",
+  "summary": {
+    "total_toolchains": 4,
+    "successful_toolchains": 0,
+    "success_rate": 0.0
+  },
+  "toolchains": [
+    {
+      "name": "gcc",
+      "toolchain_type": "ToolchainType.GCC",
+      "version": "Generated",
+      "build_status": "BuildStatus.FAILED",
+      "executable_path": "D:\\fixed_portable_toolchains\\builds\\gcc\\gcc.bat",
+      "size_mb": 0.0025653839111328125,
+      "test_output": ""
+    },
+    {
+      "name": "clang",
+      "toolchain_type": "ToolchainType.CLANG",
+      "version": "Generated",
+      "build_status": "BuildStatus.FAILED",
+      "executable_path": "D:\\fixed_portable_toolchains\\builds\\clang\\clang.bat",
+      "size_mb": 0.0029287338256835938,
+      "test_output": ""
+    },
+    {
+      "name": "python",
+      "toolchain_type": "ToolchainType.PYTHON",
+      "version": "Generated",
+      "build_status": "BuildStatus.FAILED",
+      "executable_path": "D:\\fixed_portable_toolchains\\builds\\python\\python.bat",
+      "size_mb": 0.0012407302856445312,
+      "test_output": ""
+    },
+    {
+      "name": "node",
+      "toolchain_type": "ToolchainType.NODE",
+      "version": "Generated",
+      "build_status": "BuildStatus.FAILED",
+      "executable_path": "D:\\fixed_portable_toolchains\\builds\\node\\node.bat",
+      "size_mb": 0.0026998519897460938,
+      "test_output": ""
+    }
+  ]
+}

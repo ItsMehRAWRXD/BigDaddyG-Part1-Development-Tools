@@ -1,0 +1,101 @@
+﻿{
+    "Features":  {
+                     "Logging":  true,
+                     "Configuration":  true,
+                     "Security":  true,
+                     "ErrorHandling":  true,
+                     "PerformanceOptimization":  true,
+                     "SyntaxHighlighting":  {
+                                                "IsPresent":  true
+                                            },
+                     "CodeCompletion":  true
+                 },
+    "Performance":  {
+                        "CompilationTimeSeconds":  0.24988,
+                        "LinesPerSecond":  120.06,
+                        "TokensPerSecond":  488.23
+                    },
+    "Timestamp":  "2025-10-18 11:54:22",
+    "Statistics":  {
+                       "SourceLines":  30,
+                       "KeywordsFound":  30,
+                       "SourceCharacters":  781,
+                       "TokensGenerated":  122
+                   },
+    "OutputFile":  "output.exe",
+    "SourceFile":  "test-enhanced.cpp",
+    "Configuration":  {
+                          "WindowSize":  {
+                                             "Width":  1400,
+                                             "Height":  900
+                                         },
+                          "Font":  {
+                                       "Name":  "Consolas",
+                                       "Size":  10
+                                   },
+                          "Theme":  "Dark",
+                          "Compiler":  {
+                                           "OptimizeLevel":  2,
+                                           "EnableWarnings":  true,
+                                           "GenerateDebugInfo":  false,
+                                           "TargetArchitecture":  "x64",
+                                           "EnableExtensions":  true
+                                       },
+                          "Security":  {
+                                           "SanitizeInputs":  true,
+                                           "MaxFileSize":  "10MB",
+                                           "AllowedExtensions":  [
+                                                                     ".cpp",
+                                                                     ".c",
+                                                                     ".h",
+                                                                     ".hpp",
+                                                                     ".cc",
+                                                                     ".cxx"
+                                                                 ],
+                                           "ValidateFilePaths":  true,
+                                           "EnableSandboxing":  false
+                                       },
+                          "Performance":  {
+                                              "EnableLazyLoading":  true,
+                                              "BackgroundProcessing":  true,
+                                              "MaxConcurrentTasks":  4,
+                                              "CacheSize":  "100MB",
+                                              "EnableOptimizations":  true
+                                          },
+                          "Features":  {
+                                           "SyntaxHighlighting":  true,
+                                           "CodeCompletion":  true,
+                                           "ErrorHighlighting":  true,
+                                           "AutoFormatting":  true,
+                                           "IntelliSense":  true,
+                                           "Debugging":  true
+                                       },
+                          "Logging":  {
+                                          "Level":  "INFO",
+                                          "MaxLogSize":  "10MB",
+                                          "LogRotation":  true,
+                                          "EnableConsoleOutput":  true,
+                                          "EnableFileOutput":  true
+                                      },
+                          "AI":  {
+                                     "EnableAIAssistance":  true,
+                                     "ModelPath":  "CPU-Only-Model-Inference-Simple.ps1",
+                                     "ContextLength":  256000,
+                                     "TargetTPS":  100,
+                                     "EnableAgenticCoding":  true,
+                                     "AutoComplete":  true
+                                 },
+                          "Extensions":  {
+                                             "EnablePluginSystem":  true,
+                                             "PluginDirectory":  "extensions",
+                                             "AutoLoadPlugins":  true,
+                                             "PluginSecurity":  "strict"
+                                         },
+                          "Terminal":  {
+                                           "DefaultShell":  "PowerShell",
+                                           "EnableSyntaxHighlighting":  true,
+                                           "HistorySize":  1000,
+                                           "AutoComplete":  true
+                                       }
+                      }
+}

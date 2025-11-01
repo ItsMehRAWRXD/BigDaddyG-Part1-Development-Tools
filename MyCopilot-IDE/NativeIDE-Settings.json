@@ -1,0 +1,15 @@
+{
+  "FontFamily": "Consolas",
+  "FontSize": 14,
+  "TabSize": 4,
+  "WordWrap": false,
+  "ShowLineNumbers": true,
+  "EnableIntelliSense": true,
+  "EnableStickyScroll": true,
+  "EnableMultiCursor": true,
+  "EnableCodeLens": true,
+  "Theme": "Dark",
+  "CursorBlinkRate": 500,
+  "CursorStyle": "Line",
+  "CursorColor": "Cyan"
+}

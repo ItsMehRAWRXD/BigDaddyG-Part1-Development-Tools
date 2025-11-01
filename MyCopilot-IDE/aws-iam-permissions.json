@@ -1,0 +1,57 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AmazonQDeveloperProAccess",
+      "Effect": "Allow",
+      "Action": [
+        "q:GetIdentityMetaData",
+        "sts:SetContext"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "AmazonQConversationAccess",
+      "Effect": "Allow",
+      "Action": [
+        "q:StartConversation",
+        "q:SendMessage",
+        "q:GetConversation",
+        "q:ListConversations",
+        "q:UpdateConversation",
+        "q:DeleteConversation",
+        "q:PassRequest"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CodeWhispererAccess",
+      "Effect": "Allow",
+      "Action": [
+        "codewhisperer:GenerateRecommendations",
+        "codewhisperer:ListCustomizations"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "QDeveloperAgentAccess",
+      "Effect": "Allow",
+      "Action": [
+        "qdeveloper:StartAgentSession",
+        "qdeveloper:ImportArtifact",
+        "qdeveloper:ExportArtifact",
+        "qdeveloper:TransformCode"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Sid": "CloudFormationAccess",
+      "Effect": "Allow",
+      "Action": [
+        "cloudformation:GetResource",
+        "cloudformation:ListResources"
+      ],
+      "Resource": "*"
+    }
+  ]
+}

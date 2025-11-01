@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Electron API Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+        }
+        .test-section {
+            background: #252526;
+            border: 1px solid #3c3c3c;
+            border-radius: 4px;
+            padding: 15px;
+            margin: 10px 0;
+        }
+        .test-title {
+            color: #4ec9b0;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .success {
+            color: #4ec9b0;
+        }
+        .error {
+            color: #f48771;
+        }
+        .info {
+            color: #9cdcfe;
+        }
+        button {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #1177bb;
+        }
+        pre {
+            background: #1e1e1e;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>[TEST] Electron API Connectivity</h1>
+    
+    <div class="test-section">
+        <div class="test-title">[INFO] electronAPI Availability</div>
+        <div id="api-check"></div>
+    </div>
+    
+    <div class="test-section">
+        <div class="test-title">[TEST 1] Get User Profile</div>
+        <button onclick="testGetUserProfile()">Run Test</button>
+        <div id="test1-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <div class="test-title">[TEST 2] Read Directory (D:\)</div>
+        <button onclick="testReadDirectory()">Run Test</button>
+        <div id="test2-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <div class="test-title">[TEST 3] Get Drive Info (C:\)</div>
+        <button onclick="testGetDriveInfo()">Run Test</button>
+        <div id="test3-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <div class="test-title">[TEST 4] Create & Delete File</div>
+        <button onclick="testFileOperations()">Run Test</button>
+        <div id="test4-result"></div>
+    </div>
+    
+    <div class="test-section">
+        <div class="test-title">[TEST 5] Backend Connectivity</div>
+        <button onclick="testBackends()">Run Test</button>
+        <div id="test5-result"></div>
+    </div>
+    
+    <script>
+        // Check if electronAPI is available
+        window.addEventListener('DOMContentLoaded', () => {
+            const apiCheck = document.getElementById('api-check');
+            if (window.electronAPI) {
+                apiCheck.innerHTML = '<span class="success">[SUCCESS] window.electronAPI is available</span><br><pre>' + 
+                    JSON.stringify(Object.keys(window.electronAPI), null, 2) + '</pre>';
+            } else {
+                apiCheck.innerHTML = '<span class="error">[ERROR] window.electronAPI is NOT available!</span>';
+            }
+        });
+        
+        async function testGetUserProfile() {
+            const result = document.getElementById('test1-result');
+            result.innerHTML = '<span class="info">[RUNNING...]</span>';
+            try {
+                const userProfile = await window.electronAPI.getUserProfile();
+                result.innerHTML = `<span class="success">[SUCCESS]</span> User Profile: <code>${userProfile}</code>`;
+            } catch (error) {
+                result.innerHTML = `<span class="error">[ERROR]</span> ${error.message}`;
+            }
+        }
+        
+        async function testReadDirectory() {
+            const result = document.getElementById('test2-result');
+            result.innerHTML = '<span class="info">[RUNNING...]</span>';
+            try {
+                const items = await window.electronAPI.readDirectory('D:\\');
+                result.innerHTML = `<span class="success">[SUCCESS]</span> Found ${items.length} items:<br><pre>` +
+                    JSON.stringify(items.slice(0, 5), null, 2) + '...</pre>';
+            } catch (error) {
+                result.innerHTML = `<span class="error">[ERROR]</span> ${error.message}`;
+            }
+        }
+        
+        async function testGetDriveInfo() {
+            const result = document.getElementById('test3-result');
+            result.innerHTML = '<span class="info">[RUNNING...]</span>';
+            try {
+                const driveInfo = await window.electronAPI.getDriveInfo('C:\\');
+                result.innerHTML = `<span class="success">[SUCCESS]</span> Drive Info:<br><pre>` +
+                    JSON.stringify(driveInfo, null, 2) + '</pre>';
+            } catch (error) {
+                result.innerHTML = `<span class="error">[ERROR]</span> ${error.message}`;
+            }
+        }
+        
+        async function testFileOperations() {
+            const result = document.getElementById('test4-result');
+            result.innerHTML = '<span class="info">[RUNNING...]</span>';
+            const testFile = 'D:\\MyCopilot-IDE\\test-api-file.txt';
+            const testContent = 'Electron API Test - ' + new Date().toISOString();
+            
+            try {
+                // Write file
+                await window.electronAPI.writeFile(testFile, testContent);
+                result.innerHTML = '<span class="success">[SUCCESS]</span> File written<br>';
+                
+                // Read file
+                const readContent = await window.electronAPI.readFile(testFile);
+                result.innerHTML += `<span class="success">[SUCCESS]</span> File read: <code>${readContent}</code><br>`;
+                
+                // Delete file
+                await window.electronAPI.deleteFile(testFile);
+                result.innerHTML += '<span class="success">[SUCCESS]</span> File deleted';
+            } catch (error) {
+                result.innerHTML = `<span class="error">[ERROR]</span> ${error.message}`;
+            }
+        }
+        
+        async function testBackends() {
+            const result = document.getElementById('test5-result');
+            result.innerHTML = '<span class="info">[RUNNING...]</span><br>';
+            
+            const backends = [
+                { name: 'Git Backend', url: 'http://localhost:3001' },
+                { name: 'Search Backend', url: 'http://localhost:3002' },
+                { name: 'Debugger Backend', url: 'http://localhost:3003' }
+            ];
+            
+            let html = '';
+            for (const backend of backends) {
+                try {
+                    const response = await fetch(backend.url);
+                    if (response.ok) {
+                        html += `<span class="success">[SUCCESS]</span> ${backend.name} is running<br>`;
+                    } else {
+                        html += `<span class="error">[ERROR]</span> ${backend.name} returned status ${response.status}<br>`;
+                    }
+                } catch (error) {
+                    html += `<span class="error">[ERROR]</span> ${backend.name} is not reachable: ${error.message}<br>`;
+                }
+            }
+            result.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
+

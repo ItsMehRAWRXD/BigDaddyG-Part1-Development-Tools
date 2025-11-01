@@ -1,0 +1,9 @@
+﻿{
+  "name": "bigdaddyg-lambda",
+  "version": "1.0.0",
+  "description": "BigDaddyG Lambda Function",
+  "main": "index.js",
+  "dependencies": {
+    "aws-sdk": "^2.1400.0"
+  }
+}

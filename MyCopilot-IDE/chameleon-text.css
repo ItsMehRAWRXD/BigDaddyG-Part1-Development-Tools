@@ -1,0 +1,339 @@
+/**
+ * Chameleon Text Effects
+ * Animated rainbow/color-changing text for ultimate vibe coding
+ */
+
+/* Rainbow gradient animation */
+@keyframes rainbow-text {
+    0% { color: #ff0000; } /* Red */
+    14% { color: #ff7f00; } /* Orange */
+    28% { color: #ffff00; } /* Yellow */
+    42% { color: #00ff00; } /* Green */
+    57% { color: #0000ff; } /* Blue */
+    71% { color: #4b0082; } /* Indigo */
+    85% { color: #9400d3; } /* Violet */
+    100% { color: #ff0000; } /* Back to Red */
+}
+
+/* Smooth gradient shift */
+@keyframes gradient-shift {
+    0% { 
+        background: linear-gradient(45deg, #ff0000, #ff7f00);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+    14% { 
+        background: linear-gradient(45deg, #ff7f00, #ffff00);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+    28% { 
+        background: linear-gradient(45deg, #ffff00, #00ff00);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+    42% { 
+        background: linear-gradient(45deg, #00ff00, #0000ff);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+    57% { 
+        background: linear-gradient(45deg, #0000ff, #4b0082);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+    71% { 
+        background: linear-gradient(45deg, #4b0082, #9400d3);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+    85% { 
+        background: linear-gradient(45deg, #9400d3, #ff0000);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+    100% { 
+        background: linear-gradient(45deg, #ff0000, #ff7f00);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+}
+
+/* Hue rotation for smooth color cycling */
+@keyframes hue-rotate {
+    0% { filter: hue-rotate(0deg); }
+    100% { filter: hue-rotate(360deg); }
+}
+
+/* Neon glow effect */
+@keyframes neon-glow {
+    0%, 100% {
+        text-shadow: 
+            0 0 5px currentColor,
+            0 0 10px currentColor,
+            0 0 20px currentColor;
+    }
+    50% {
+        text-shadow: 
+            0 0 10px currentColor,
+            0 0 20px currentColor,
+            0 0 40px currentColor,
+            0 0 60px currentColor;
+    }
+}
+
+/* Plasma effect */
+@keyframes plasma {
+    0% {
+        background: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+    33% {
+        background: linear-gradient(90deg, #40e0d0, #ff0080, #ff8c00);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+    66% {
+        background: linear-gradient(90deg, #ff8c00, #40e0d0, #ff0080);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+    100% {
+        background: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0);
+        -webkit-background-clip: text;
+        background-clip: text;
+    }
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+    0% {
+        background-position: -100% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+/* ============ CHAMELEON TEXT CLASSES ============ */
+
+/* Simple rainbow text */
+.chameleon-simple {
+    animation: rainbow-text 3s linear infinite;
+}
+
+/* Gradient text with smooth transitions */
+.chameleon-gradient {
+    background: linear-gradient(45deg, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #9400d3);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 5s ease infinite;
+}
+
+/* Hue rotating text */
+.chameleon-hue {
+    color: #ff0080;
+    animation: hue-rotate 4s linear infinite;
+}
+
+/* Neon glow chameleon */
+.chameleon-neon {
+    animation: rainbow-text 3s linear infinite, neon-glow 1.5s ease-in-out infinite;
+    font-weight: 600;
+}
+
+/* Plasma effect */
+.chameleon-plasma {
+    background: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: plasma 4s ease infinite;
+}
+
+/* Shimmer effect */
+.chameleon-shimmer {
+    background: linear-gradient(
+        90deg,
+        #ff0080 0%,
+        #ff8c00 25%,
+        #40e0d0 50%,
+        #ff8c00 75%,
+        #ff0080 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+}
+
+/* Holographic effect */
+.chameleon-holographic {
+    background: linear-gradient(
+        45deg,
+        #ff0080,
+        #ff8c00,
+        #40e0d0,
+        #ff0080
+    );
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 3s ease infinite;
+    text-shadow: 0 0 20px rgba(255, 0, 128, 0.5);
+}
+
+/* Apply to menu items */
+.menu-item.chameleon {
+    font-weight: 600;
+}
+
+/* Each menu item gets a different starting color offset */
+.menu-item:nth-child(1).chameleon { animation-delay: 0s; }
+.menu-item:nth-child(2).chameleon { animation-delay: 0.5s; }
+.menu-item:nth-child(3).chameleon { animation-delay: 1s; }
+.menu-item:nth-child(4).chameleon { animation-delay: 1.5s; }
+.menu-item:nth-child(5).chameleon { animation-delay: 2s; }
+.menu-item:nth-child(6).chameleon { animation-delay: 2.5s; }
+.menu-item:nth-child(7).chameleon { animation-delay: 3s; }
+.menu-item:nth-child(8).chameleon { animation-delay: 3.5s; }
+
+/* Status bar chameleon */
+.status-bar.chameleon {
+    background: linear-gradient(90deg, #1a1a2e, #16213e, #0f3460);
+    animation: hue-rotate 8s linear infinite;
+}
+
+/* Sidebar title chameleon */
+.sidebar-header.chameleon {
+    animation: hue-rotate 6s linear infinite;
+}
+
+/* Terminal title chameleon */
+.terminal-title.chameleon {
+    animation: rainbow-text 4s linear infinite;
+}
+
+/* AI Pane title chameleon */
+.ai-pane-title.chameleon {
+    animation: chameleon-gradient 5s ease infinite;
+}
+
+/* Code editor chameleon cursor */
+.monaco-editor.chameleon-cursor .cursor {
+    animation: rainbow-text 2s linear infinite;
+}
+
+/* Chameleon scrollbar */
+::-webkit-scrollbar-thumb.chameleon {
+    background: linear-gradient(180deg, #ff0080, #ff8c00, #40e0d0);
+    animation: hue-rotate 5s linear infinite;
+}
+
+/* Chameleon selection */
+.chameleon-selection::selection {
+    background: linear-gradient(90deg, #ff008080, #ff8c0080, #40e0d080);
+    animation: hue-rotate 4s linear infinite;
+}
+
+/* Performance optimization - reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    .chameleon-simple,
+    .chameleon-gradient,
+    .chameleon-hue,
+    .chameleon-neon,
+    .chameleon-plasma,
+    .chameleon-shimmer,
+    .chameleon-holographic,
+    .menu-item.chameleon {
+        animation: none !important;
+        color: #007acc;
+    }
+}
+
+/* Ultra smooth mode (60fps) */
+.chameleon-smooth {
+    will-change: color, background-position, filter;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* Disco mode - faster animations */
+.chameleon-disco.chameleon-simple { animation-duration: 1s; }
+.chameleon-disco.chameleon-gradient { animation-duration: 2s; }
+.chameleon-disco.chameleon-hue { animation-duration: 1.5s; }
+.chameleon-disco.chameleon-neon { animation-duration: 1s; }
+.chameleon-disco.chameleon-plasma { animation-duration: 1.5s; }
+.chameleon-disco.chameleon-shimmer { animation-duration: 1s; }
+
+/* Chill mode - slower animations */
+.chameleon-chill.chameleon-simple { animation-duration: 8s; }
+.chameleon-chill.chameleon-gradient { animation-duration: 12s; }
+.chameleon-chill.chameleon-hue { animation-duration: 10s; }
+.chameleon-chill.chameleon-neon { animation-duration: 6s; }
+.chameleon-chill.chameleon-plasma { animation-duration: 10s; }
+.chameleon-chill.chameleon-shimmer { animation-duration: 8s; }
+
+/* Paused state */
+.chameleon-paused {
+    animation-play-state: paused !important;
+}
+
+/* WebGL-based chameleon text (for high-end systems) */
+.chameleon-webgl {
+    position: relative;
+}
+
+.chameleon-webgl::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: linear-gradient(45deg, #ff0080, #ff8c00, #40e0d0);
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 3s ease infinite;
+    filter: blur(2px);
+    opacity: 0.7;
+}
+
+/* Cyber punk style */
+.chameleon-cyberpunk {
+    background: linear-gradient(90deg, #ff006e, #8338ec, #3a86ff);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: plasma 3s ease infinite;
+    text-shadow: 0 0 10px rgba(255, 0, 110, 0.8);
+}
+
+/* Vaporwave style */
+.chameleon-vaporwave {
+    background: linear-gradient(90deg, #ff71ce, #01cdfe, #05ffa1, #b967ff);
+    background-size: 300% 300%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradient-shift 6s ease infinite;
+}
+
+/* Outrun style */
+.chameleon-outrun {
+    background: linear-gradient(90deg, #ff00ff, #ff0080, #ff00ff);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 2s linear infinite;
+    text-shadow: 0 0 15px rgba(255, 0, 255, 0.9);
+}
+

@@ -1,0 +1,147 @@
+{
+  "extensions": {
+    "autoUpdate": false,
+    "enabled": true,
+    "trustedExtensions": []
+  },
+  "ui": {
+    "layout": {
+      "panel": {
+        "position": "bottom",
+        "height": 300,
+        "visible": true
+      },
+      "statusBar": {
+        "visible": true
+      },
+      "sidebar": {
+        "position": "left",
+        "width": 250,
+        "visible": true
+      }
+    }
+  },
+  "theme": {
+    "active": "high-contrast",
+    "customColors": {},
+    "available": [
+      "dark",
+      "light",
+      "high-contrast",
+      "monokai",
+      "solarized"
+    ]
+  },
+  "hotSwap": {
+    "modules": {
+      "theme": "Ctrl+Alt+Shift+H",
+      "terminal": "Ctrl+Alt+Shift+T",
+      "git": "Ctrl+Alt+Shift+G",
+      "editor": "Ctrl+Alt+Shift+E"
+    },
+    "enabled": true
+  },
+  "ide": {
+    "description": "PowerShell fork of VS Code + Visual Studio + JetBrains",
+    "version": "3.0.0",
+    "name": "MyCopilot++ Modular IDE",
+    "architecture": "fork-based"
+  },
+  "modules": {
+    "terminal": {
+      "active": "integrated",
+      "options": {
+        "shell": "powershell",
+        "scrollback": 1000,
+        "fontSize": 12
+      },
+      "available": [
+        "integrated",
+        "external",
+        "tmux"
+      ]
+    },
+    "languageService": {
+      "active": "powershell-lsp",
+      "options": {
+        "hover": true,
+        "completions": true,
+        "signatureHelp": true,
+        "diagnostics": true
+      },
+      "available": [
+        "powershell-lsp",
+        "omnisharp",
+        "pyright",
+        "tsserver"
+      ]
+    },
+    "debugger": {
+      "active": "powershell",
+      "options": {
+        "breakOnError": false,
+        "showVariables": true
+      },
+      "available": [
+        "powershell",
+        "dotnet",
+        "python",
+        "node"
+      ]
+    },
+    "git": {
+      "active": "poshgit",
+      "options": {
+        "showBranch": true,
+        "autoFetch": true,
+        "autoStage": false
+      },
+      "available": [
+        "native",
+        "poshgit",
+        "libgit2sharp"
+      ]
+    },
+    "ai": {
+      "active": "ollama",
+      "options": {
+        "model": "qwen2.5-coder:7b",
+        "temperature": 0.7,
+        "maxTokens": 2000
+      },
+      "available": [
+        "ollama",
+        "openai",
+        "anthropic",
+        "azure-openai"
+      ]
+    },
+    "editor": {
+      "active": "textbox",
+      "options": {
+        "fontSize": 14,
+        "tabSize": 4,
+        "fontFamily": "Consolas",
+        "minimap": true,
+        "wordWrap": false,
+        "lineNumbers": true
+      },
+      "available": [
+        "textbox",
+        "richtextbox",
+        "avalonedit",
+        "custom"
+      ]
+    }
+  },
+  "keybindings": {
+    "custom": {},
+    "scheme": "vscode",
+    "available": [
+      "vscode",
+      "visualstudio",
+      "intellij",
+      "custom"
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "timestamp": "2025-10-04 08:08:52",
+  "test_directory": "D:\\advanced_real_ide_test_workspace",
+  "summary": {
+    "total_tests": 7,
+    "passed": 7,
+    "failed": 0,
+    "errors": 0,
+    "success_rate": 100.0
+  },
+  "test_results": [
+    {
+      "name": "Real Multi-File Project",
+      "result": "TestResult.PASSED",
+      "duration": 0.036614418029785156,
+      "output": "Multi-file project executed successfully: User John (age 25) calculated: 30",
+      "error": null,
+      "details": {
+        "files_created": 3,
+        "output": "User John (age 25) calculated: 30\n"
+      }
+    },
+    {
+      "name": "Real Web Server",
+      "result": "TestResult.PASSED",
+      "duration": 4.040654897689819,
+      "output": "Web server test successful: HTTP 200",
+      "error": null,
+      "details": {
+        "status_code": 200,
+        "server_started": true
+      }
+    },
+    {
+      "name": "Real Database Operations",
+      "result": "TestResult.PASSED",
+      "duration": 0.1069345474243164,
+      "output": "Database operations successful: Database operations successful: 1 users remaining\nInitial data: [(1, 'John Doe', 'john@example.com'), (2, 'Jane Smith', 'jane@example.com')]",
+      "error": null,
+      "details": {
+        "database_created": true,
+        "operations_completed": true
+      }
+    },
+    {
+      "name": "Real Async Operations",
+      "result": "TestResult.PASSED",
+      "duration": 0.8022992610931396,
+      "output": "Async operations successful: Starting A\nStarting B\nStarting C\nCompleted B\nCompleted A\nCompleted C\nAll tasks completed in 0.71 seconds\nAsync test results: ['Task A completed', 'Task B completed', 'Task C completed']\nTotal time: 0.71s",
+      "error": null,
+      "details": {
+        "async_execution": true,
+        "concurrent_tasks": 3
+      }
+    },
+    {
+      "name": "Real Network Operations",
+      "result": "TestResult.PASSED",
+      "duration": 9.390893459320068,
+      "output": "Network operations completed: Network test results:\n  http_request: True\n  http_status: 200\n  dns_resolution: True\n  resolved_ip: 172.253.62.138\n  socket_connection: True",
+      "error": null,
+      "details": {
+        "network_test": true,
+        "output": "Network test results:\n  http_request: True\n  http_status: 200\n  dns_resolution: True\n  resolved_ip: 172.253.62.138\n  socket_connection: True\n"
+      }
+    },
+    {
+      "name": "Real File Encryption",
+      "result": "TestResult.PASSED",
+      "duration": 0.046791791915893555,
+      "output": "Crypto operations successful: Crypto test results:\n  Original: This is sensitive data that needs encryption!\n  MD5: f996ca740fb7fdc981507e1ae75bdd3c\n  SHA256: 97be1d427c650c5c785220c7d43e066b4463a54eb06068cca0df8d0502e78c90\n  Encoding success: True\n  Decoding success: True",
+      "error": null,
+      "details": {
+        "crypto_operations": true,
+        "hashing": true,
+        "encoding": true
+      }
+    },
+    {
+      "name": "Real Concurrent Operations",
+      "result": "TestResult.PASSED",
+      "duration": 0.13127493858337402,
+      "output": "Concurrent operations successful: Concurrent operations completed in 0.10 seconds\nThread results: [(2, 0.10015749931335449), (3, 0.10014009475708008), (1, 0.1002967357635498), (4, 0.10012555122375488), (0, 0.10043191909790039)]",
+      "error": null,
+      "details": {
+        "concurrent_execution": true,
+        "threads_used": 5
+      }
+    }
+  ]
+}

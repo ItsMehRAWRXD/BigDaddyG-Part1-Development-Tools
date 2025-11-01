@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console Fix Test</title>
+</head>
+<body>
+    <h1>Console Fix Test</h1>
+    <p>Open browser console to see if logging works properly</p>
+    
+    <script>
+        // Test basic console.log
+        console.log('Test 1: Basic logging works');
+        
+        // Test with multiple arguments
+        console.log('Test 2:', 'Multiple', 'arguments', {test: 'object'});
+        
+        // Test error handling
+        try {
+            console.log('Test 3: Error handling test');
+        } catch (e) {
+            console.error('Console.log failed:', e);
+        }
+        
+        // Test recursive call prevention
+        let callCount = 0;
+        const originalLog = console.log;
+        console.log = function(...args) {
+            callCount++;
+            if (callCount > 5) {
+                console.error('Prevented infinite recursion');
+                return;
+            }
+            originalLog.apply(console, args);
+        };
+        
+        console.log('Test 4: Recursion test');
+        console.log = originalLog; // Restore original
+        
+        console.log('Test 5: All tests completed successfully');
+    </script>
+</body>
+</html>

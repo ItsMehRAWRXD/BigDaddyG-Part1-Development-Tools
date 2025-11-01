@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCopilot IDE - Minimal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e1e;
+            color: #cccccc;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .toolbar {
+            background: #2d2d30;
+            border-bottom: 1px solid #3e3e42;
+            padding: 8px 12px;
+            display: flex;
+            gap: 8px;
+            align-items: center;
+        }
+
+        .btn {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .btn:hover {
+            background: #1177bb;
+        }
+
+        .btn.secondary {
+            background: #3c3c3c;
+        }
+
+        .btn.secondary:hover {
+            background: #4a4a4a;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #252526;
+            border-right: 1px solid #3e3e42;
+            padding: 12px;
+            overflow-y: auto;
+        }
+
+        .editor-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-bar {
+            background: #007acc;
+            color: white;
+            padding: 4px 12px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .file-tree {
+            margin-bottom: 16px;
+        }
+
+        .file-tree h3 {
+            font-size: 12px;
+            margin-bottom: 8px;
+            color: #cccccc;
+        }
+
+        .compiler-panel {
+            background: #2d2d30;
+            border: 1px solid #3e3e42;
+            border-radius: 4px;
+            padding: 12px;
+        }
+
+        .compiler-panel h3 {
+            font-size: 12px;
+            margin-bottom: 8px;
+            color: #cccccc;
+        }
+
+        .compiler-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+        }
+
+        .compiler-btn {
+            background: #3c3c3c;
+            color: #cccccc;
+            border: none;
+            padding: 6px 8px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 11px;
+            text-align: left;
+        }
+
+        .compiler-btn:hover {
+            background: #4a4a4a;
+        }
+
+        .ai-panel {
+            background: #2d2d30;
+            border: 1px solid #3e3e42;
+            border-radius: 4px;
+            padding: 12px;
+            margin-top: 16px;
+        }
+
+        .ai-panel h3 {
+            font-size: 12px;
+            margin-bottom: 8px;
+            color: #cccccc;
+        }
+
+        .ai-input {
+            width: 100%;
+            background: #1e1e1e;
+            border: 1px solid #3e3e42;
+            color: #cccccc;
+            padding: 6px;
+            border-radius: 3px;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .shortcuts {
+            margin-top: 16px;
+            font-size: 11px;
+            color: #858585;
+        }
+
+        .shortcuts h4 {
+            margin-bottom: 6px;
+            color: #cccccc;
+        }
+
+        .shortcut-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="toolbar">
+        <button class="btn" onclick="ide.executeCommand('new-file')">New</button>
+        <button class="btn" onclick="ide.executeCommand('open-file')">Open</button>
+        <button class="btn" onclick="ide.executeCommand('save-file')">Save</button>
+        <button class="btn secondary" onclick="ide.executeCommand('compile-current')">Compile</button>
+        <button class="btn secondary" onclick="ide.executeCommand('ai-chat')">AI Chat</button>
+        <button class="btn secondary" onclick="ide.executeCommand('ai-generate')">Generate</button>
+        <button class="btn secondary" onclick="ide.executeCommand('ai-optimize')">Optimize</button>
+    </div>
+
+    <div class="main-content">
+        <div class="sidebar">
+            <div class="file-tree">
+                <h3>📁 Explorer</h3>
+                <div style="color: #858585; font-size: 11px;">
+                    Use Ctrl+O to open files<br>
+                    Current: <span id="current-file">No file</span>
+                </div>
+            </div>
+
+            <div class="compiler-panel">
+                <h3>🔧 Quick Compile</h3>
+                <div class="compiler-grid">
+                    <button class="compiler-btn" onclick="ide.executeCommand('compile-js')">JavaScript</button>
+                    <button class="compiler-btn" onclick="ide.executeCommand('compile-py')">Python</button>
+                    <button class="compiler-btn" onclick="ide.executeCommand('compile-ps1')">PowerShell</button>
+                    <button class="compiler-btn" onclick="ide.executeCommand('compile-cs')">C#</button>
+                </div>
+            </div>
+
+            <div class="ai-panel">
+                <h3>🤖 AI Assistant</h3>
+                <input type="text" class="ai-input" placeholder="Ask AI..." 
+                       onkeypress="if(event.key==='Enter') { ide.askAI(this.value); this.value=''; }">
+                <button class="btn" style="width: 100%; font-size: 11px;" 
+                        onclick="ide.executeCommand('ai-generate')">Generate Code</button>
+            </div>
+
+            <div class="shortcuts">
+                <h4>⌨️ Shortcuts</h4>
+                <div class="shortcut-item"><span>New File</span><span>Ctrl+N</span></div>
+                <div class="shortcut-item"><span>Open File</span><span>Ctrl+O</span></div>
+                <div class="shortcut-item"><span>Save File</span><span>Ctrl+S</span></div>
+                <div class="shortcut-item"><span>Compile</span><span>Ctrl+B</span></div>
+                <div class="shortcut-item"><span>AI Chat</span><span>Ctrl+L</span></div>
+                <div class="shortcut-item"><span>Generate</span><span>Ctrl+G</span></div>
+                <div class="shortcut-item"><span>PowerShell</span><span>F5</span></div>
+            </div>
+        </div>
+
+        <div class="editor-area">
+            <div id="editor-container" style="flex: 1; padding: 0;"></div>
+        </div>
+    </div>
+
+    <div class="status-bar">
+        <div>
+            <span id="status-language">JavaScript</span> | 
+            <span id="status-file">Ready</span>
+        </div>
+        <div>
+            MyCopilot IDE - Minimal | 
+            <span id="status-ai">AI Ready</span>
+        </div>
+    </div>
+
+    <script src="ide-core-minimal.js"></script>
+    
+    <script>
+        // Update UI when file changes
+        document.addEventListener('DOMContentLoaded', () => {
+            // Monitor editor changes
+            setInterval(() => {
+                if (window.ide && window.ide.currentFile) {
+                    document.getElementById('current-file').textContent = window.ide.currentFile;
+                    document.getElementById('status-file').textContent = window.ide.currentFile;
+                    
+                    const language = window.ide.detectLanguage(window.ide.currentFile);
+                    document.getElementById('status-language').textContent = language;
+                }
+            }, 1000);
+            
+            // Test AI connection
+            fetch('http://localhost:11434/api/tags')
+                .then(response => response.ok ? 'Ollama Connected' : 'Ollama Offline')
+                .catch(() => 'AI Offline')
+                .then(status => {
+                    document.getElementById('status-ai').textContent = status;
+                });
+        });
+    </script>
+</body>
+</html>

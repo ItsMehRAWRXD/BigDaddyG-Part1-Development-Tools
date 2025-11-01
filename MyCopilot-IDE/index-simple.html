@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCopilot-IDE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            overflow: hidden;
+            height: 100vh;
+        }
+
+        .ide-container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Title Bar */
+        .title-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 30px;
+            background: #2d2d30;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 10px;
+            z-index: 1000;
+            -webkit-app-region: drag;
+        }
+
+        .title-bar-title {
+            font-size: 12px;
+            color: #cccccc;
+        }
+
+        .title-bar-controls {
+            display: flex;
+            -webkit-app-region: no-drag;
+        }
+
+        .title-bar-button {
+            width: 46px;
+            height: 30px;
+            border: none;
+            background: transparent;
+            color: #cccccc;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .title-bar-button:hover {
+            background: #404040;
+        }
+
+        .title-bar-button.close:hover {
+            background: #e81123;
+            color: white;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 30px;
+            display: flex;
+            height: calc(100vh - 30px);
+            width: 100%;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background: #252526;
+            border-right: 1px solid #3e3e42;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 10px;
+            background: #2d2d30;
+            border-bottom: 1px solid #3e3e42;
+        }
+
+        .sidebar-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: #cccccc;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .file-tree {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .file-item {
+            padding: 4px 8px;
+            cursor: pointer;
+            border-radius: 3px;
+            font-size: 13px;
+            color: #cccccc;
+            display: flex;
+            align-items: center;
+        }
+
+        .file-item:hover {
+            background: #2a2d2e;
+        }
+
+        .file-item.active {
+            background: #094771;
+        }
+
+        .file-icon {
+            margin-right: 8px;
+            width: 16px;
+            height: 16px;
+        }
+
+        /* Editor Area */
+        .editor-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #1e1e1e;
+        }
+
+        .editor-tabs {
+            display: flex;
+            background: #2d2d30;
+            border-bottom: 1px solid #3e3e42;
+            overflow-x: auto;
+        }
+
+        .editor-tab {
+            padding: 8px 16px;
+            background: #2d2d30;
+            border: none;
+            color: #cccccc;
+            cursor: pointer;
+            border-right: 1px solid #3e3e42;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .editor-tab:hover {
+            background: #37373d;
+        }
+
+        .editor-tab.active {
+            background: #1e1e1e;
+            color: #ffffff;
+        }
+
+        .editor-content {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .welcome-message {
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .welcome-title {
+            font-size: 24px;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .welcome-subtitle {
+            font-size: 16px;
+            color: #cccccc;
+            margin-bottom: 30px;
+        }
+
+        .ai-chat-panel {
+            width: 300px;
+            background: #252526;
+            border-left: 1px solid #3e3e42;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .ai-chat-header {
+            padding: 10px;
+            background: #2d2d30;
+            border-bottom: 1px solid #3e3e42;
+        }
+
+        .ai-chat-title {
+            font-size: 11px;
+            font-weight: 600;
+            color: #cccccc;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ai-chat-messages {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .ai-message {
+            margin-bottom: 10px;
+            padding: 8px;
+            background: #2a2d2e;
+            border-radius: 5px;
+            font-size: 13px;
+        }
+
+        .ai-input-area {
+            padding: 10px;
+            border-top: 1px solid #3e3e42;
+        }
+
+        .ai-input {
+            width: 100%;
+            padding: 8px;
+            background: #3c3c3c;
+            border: 1px solid #3e3e42;
+            border-radius: 3px;
+            color: #cccccc;
+            font-size: 13px;
+        }
+
+        .ai-input:focus {
+            outline: none;
+            border-color: #007acc;
+        }
+    </style>
+</head>
+<body>
+    <!-- Title Bar -->
+    <div class="title-bar">
+        <div class="title-bar-title">MyCopilot-IDE</div>
+        <div class="title-bar-controls">
+            <button class="title-bar-button" onclick="minimizeWindow()">−</button>
+            <button class="title-bar-button" onclick="maximizeWindow()">□</button>
+            <button class="title-bar-button close" onclick="closeWindow()">×</button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">Explorer</div>
+            </div>
+            <div class="file-tree">
+                <div class="file-item active">
+                    <span class="file-icon">📁</span>
+                    MyCopilot-IDE
+                </div>
+                <div class="file-item">
+                    <span class="file-icon">📄</span>
+                    main.js
+                </div>
+                <div class="file-item">
+                    <span class="file-icon">📄</span>
+                    index.html
+                </div>
+                <div class="file-item">
+                    <span class="file-icon">📄</span>
+                    package.json
+                </div>
+            </div>
+        </div>
+
+        <!-- Editor Area -->
+        <div class="editor-area">
+            <div class="editor-tabs">
+                <button class="editor-tab active">Welcome</button>
+            </div>
+            <div class="editor-content">
+                <div class="welcome-message">
+                    <div class="welcome-title">Welcome to MyCopilot-IDE</div>
+                    <div class="welcome-subtitle">Your custom trained AI-powered development environment</div>
+                    <p>This IDE is powered by your locally trained model that learned from 656GB of your D: drive codebase.</p>
+                    <br>
+                    <p>Use the AI chat panel on the right to interact with your custom trained model!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Chat Panel -->
+        <div class="ai-chat-panel">
+            <div class="ai-chat-header">
+                <div class="ai-chat-title">AI Assistant</div>
+            </div>
+            <div class="ai-chat-messages" id="aiChatMessages">
+                <div class="ai-message">
+                    Hello! I'm your custom trained AI assistant. I've learned from your codebase and I'm ready to help you code!
+                </div>
+            </div>
+            <div class="ai-input-area">
+                <input type="text" class="ai-input" id="aiInput" placeholder="Ask me anything about your code..." onkeypress="handleAIInput(event)">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        console.log('[IDE] MyCopilot-IDE Simple Version Loaded');
+
+        // Window controls
+        function minimizeWindow() {
+            if (window.electronAPI) {
+                window.electronAPI.minimize();
+            }
+        }
+
+        function maximizeWindow() {
+            if (window.electronAPI) {
+                window.electronAPI.maximize();
+            }
+        }
+
+        function closeWindow() {
+            if (window.electronAPI) {
+                window.electronAPI.close();
+            }
+        }
+
+        // AI Chat functionality
+        function handleAIInput(event) {
+            if (event.key === 'Enter') {
+                const input = document.getElementById('aiInput');
+                const message = input.value.trim();
+                
+                if (message) {
+                    addUserMessage(message);
+                    input.value = '';
+                    
+                    // Simulate AI response (replace with actual AI integration)
+                    setTimeout(() => {
+                        addAIMessage(`I understand you want to know about: "${message}". As your custom trained model, I can help you with code patterns, debugging, and development tasks based on what I learned from your codebase.`);
+                    }, 1000);
+                }
+            }
+        }
+
+        function addUserMessage(message) {
+            const messagesContainer = document.getElementById('aiChatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'ai-message';
+            messageDiv.style.background = '#094771';
+            messageDiv.textContent = `You: ${message}`;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function addAIMessage(message) {
+            const messagesContainer = document.getElementById('aiChatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = 'ai-message';
+            messageDiv.textContent = `AI: ${message}`;
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('[IDE] DOM loaded, IDE ready');
+        });
+    </script>
+</body>
+</html>

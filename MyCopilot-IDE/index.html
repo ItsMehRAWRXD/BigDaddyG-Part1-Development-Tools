@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCopilot++ IDE – Complete Edition</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-logo">MyCopilot++ IDE</div>
+        <div class="loading-text">Loading AI Models & Gmail Integration...</div>
+        <div class="loading-progress">
+            <div id="loading-progress-bar" class="loading-progress-bar"></div>
+        </div>
+    </div>
+
+    <div id="ide-container" class="ide-container" style="display: none;">
+        <header>
+            <nav>
+                <ul>
+                    <li onclick="triggerMenu('file')">File</li>
+                    <li onclick="triggerMenu('edit')">Edit</li>
+                    <li onclick="triggerMenu('selection')">Selection</li>
+                    <li onclick="triggerMenu('view')">View</li>
+                    <li onclick="triggerMenu('go')">Go</li>
+                    <li onclick="triggerMenu('run')">Run</li>
+                    <li onclick="triggerMenu('terminal')">Terminal</li>
+                    <li onclick="triggerMenu('help')">Help</li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <section id="explorer">
+                <h2>Explorer</h2>
+                <ul id="file-list"></ul>
+            </section>
+
+            <section id="editor-section">
+                <div id="editor-tabs"></div>
+                <textarea id="editor" placeholder="Start coding..."></textarea>
+            </section>
+
+            <section id="terminal">
+                <h2>Terminal</h2>
+                <input type="text" id="command" placeholder="Enter command..." />
+                <div id="terminal-output"></div>
+            </section>
+
+            <section id="assistant">
+                <h2>AI Assistant</h2>
+                <div id="gmail-status">Not connected</div>
+                <button id="gmail-login" onclick="loginToGmail()">Login to Gmail</button>
+                <input type="text" id="ai-input" placeholder="Ask AI anything..." />
+                <div id="ai-output"></div>
+            </section>
+
+            <section id="status">
+                <h2>Model Status</h2>
+                <div id="model-status">Loading Ollama models...</div>
+                <div id="ai-models"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="safe-logger.js"></script>
+    <script src="gmail-oauth.js"></script>
+    <script src="ai-models.js"></script>
+    <script src="ide-core.js"></script>
+</body>
+</html>

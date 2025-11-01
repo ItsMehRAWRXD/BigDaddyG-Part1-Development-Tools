@@ -1,0 +1,422 @@
+{
+  "name": "Enhanced RawrZ AI - Cursor IDE Configuration",
+  "version": "2.0.0",
+  "description": "Advanced configuration for Cursor IDE with RawrZ AI models and Fileless Agentic Model integration",
+  "type": "cursor-configuration",
+  
+  "rawrz": {
+    "models": {
+      "primary": "your-custom-model",
+      "secondary": "codellama",
+      "orchestrator": "fileless-agentic",
+      "memory": "memory-system"
+    },
+    
+    "endpoints": {
+      "unified": "http://localhost:11441",
+      "modelServer": "http://localhost:11438",
+      "filelessAgentic": "http://localhost:11440",
+      "memorySystem": "http://localhost:11442"
+    },
+    
+    "features": {
+      "agenticOrchestration": true,
+      "multiAgent": true,
+      "filelessMode": true,
+      "intelligentRouting": true,
+      "dynamicLearning": true,
+      "zeroPersistence": true
+    },
+    
+    "capabilities": {
+      "codeGeneration": {
+        "enabled": true,
+        "models": ["your-custom-model", "fileless-agentic"],
+        "routing": "intelligent"
+      },
+      "codeAnalysis": {
+        "enabled": true,
+        "models": ["fileless-agentic"],
+        "agents": ["analyzer", "optimizer", "validator"]
+      },
+      "codeOptimization": {
+        "enabled": true,
+        "models": ["fileless-agentic"],
+        "agents": ["optimizer", "synthesizer"]
+      },
+      "codeRefactoring": {
+        "enabled": true,
+        "models": ["fileless-agentic"],
+        "agents": ["analyzer", "synthesizer", "validator"]
+      },
+      "multiStepTasks": {
+        "enabled": true,
+        "models": ["fileless-agentic"],
+        "orchestration": true
+      },
+      "contextLearning": {
+        "enabled": true,
+        "models": ["fileless-agentic", "memory-system"],
+        "persistence": "memory-only"
+      }
+    }
+  },
+  
+  "cursor": {
+    "ai": {
+      "provider": "rawrz-enhanced",
+      "model": "auto-select",
+      "endpoint": "http://localhost:11441/v1/process",
+      "timeout": 30000,
+      "retries": 3
+    },
+    
+    "completions": {
+      "enabled": true,
+      "provider": "rawrz-enhanced",
+      "endpoint": "http://localhost:11441/v1/generate",
+      "context": "enhanced",
+      "learning": true
+    },
+    
+    "chat": {
+      "enabled": true,
+      "provider": "rawrz-enhanced",
+      "endpoint": "http://localhost:11441/v1/process",
+      "mode": "intelligent",
+      "orchestration": true
+    },
+    
+    "codeActions": {
+      "enabled": true,
+      "provider": "rawrz-enhanced",
+      "endpoint": "http://localhost:11441/v1/analyze",
+      "actions": [
+        "optimize",
+        "refactor",
+        "validate",
+        "explain",
+        "generate-tests",
+        "fix-issues"
+      ]
+    }
+  },
+  
+  "routing": {
+    "rules": [
+      {
+        "name": "simple-completion",
+        "condition": "input.length < 100 && type === 'completion'",
+        "target": "modelServer",
+        "description": "Simple completions go to model server"
+      },
+      {
+        "name": "complex-generation",
+        "condition": "input.length > 500 || complexity === 'high'",
+        "target": "filelessAgentic",
+        "description": "Complex generation goes to fileless agentic model"
+      },
+      {
+        "name": "multi-step-tasks",
+        "condition": "taskType === 'multi-step' || agents > 1",
+        "target": "filelessAgentic",
+        "description": "Multi-step tasks use agentic orchestration"
+      },
+      {
+        "name": "analysis-tasks",
+        "condition": "taskType === 'analyze' || taskType === 'optimize'",
+        "target": "filelessAgentic",
+        "description": "Analysis tasks use specialized agents"
+      },
+      {
+        "name": "memory-tasks",
+        "condition": "persistence === 'none' || taskType === 'memory'",
+        "target": "memorySystem",
+        "description": "Memory-only tasks use memory system"
+      }
+    ],
+    
+    "fallback": "modelServer",
+    "timeout": 30000,
+    "retries": 3
+  },
+  
+  "agents": {
+    "fileless-agentic": {
+      "reasoner": {
+        "enabled": true,
+        "specialization": "logical-reasoning",
+        "capabilities": ["deduction", "inference", "problem-solving"]
+      },
+      "synthesizer": {
+        "enabled": true,
+        "specialization": "code-synthesis",
+        "capabilities": ["code-generation", "refactoring", "optimization"]
+      },
+      "analyzer": {
+        "enabled": true,
+        "specialization": "code-analysis",
+        "capabilities": ["pattern-recognition", "complexity-analysis", "quality-assessment"]
+      },
+      "optimizer": {
+        "enabled": true,
+        "specialization": "performance-optimization",
+        "capabilities": ["efficiency-improvement", "resource-optimization", "algorithm-optimization"]
+      },
+      "validator": {
+        "enabled": true,
+        "specialization": "code-validation",
+        "capabilities": ["syntax-validation", "logic-validation", "best-practices"]
+      },
+      "coordinator": {
+        "enabled": true,
+        "specialization": "task-coordination",
+        "capabilities": ["workflow-management", "agent-coordination", "task-decomposition"]
+      },
+      "adapter": {
+        "enabled": true,
+        "specialization": "context-adaptation",
+        "capabilities": ["context-learning", "style-adaptation", "domain-adaptation"]
+      },
+      "innovator": {
+        "enabled": true,
+        "specialization": "creative-solutions",
+        "capabilities": ["creative-problem-solving", "novel-approaches", "innovation"]
+      }
+    },
+    
+    "coordination": {
+      "strategies": [
+        "hierarchical",
+        "peer-to-peer",
+        "market-based",
+        "swarm",
+        "hybrid"
+      ],
+      "default": "hierarchical",
+      "adaptation": true
+    }
+  },
+  
+  "knowledge": {
+    "engine": {
+      "type": "fileless",
+      "persistence": "memory-only",
+      "learning": "dynamic",
+      "adaptation": true
+    },
+    
+    "sources": [
+      "built-in-patterns",
+      "dynamic-learning",
+      "context-analysis",
+      "operation-feedback"
+    ],
+    
+    "capabilities": [
+      "pattern-recognition",
+      "knowledge-synthesis",
+      "context-understanding",
+      "adaptive-learning"
+    ]
+  },
+  
+  "performance": {
+    "optimization": {
+      "enabled": true,
+      "caching": true,
+      "parallelProcessing": true,
+      "loadBalancing": true
+    },
+    
+    "monitoring": {
+      "enabled": true,
+      "metrics": true,
+      "healthChecks": true,
+      "logging": true
+    },
+    
+    "limits": {
+      "maxConcurrentRequests": 100,
+      "requestTimeout": 30000,
+      "maxRetries": 3,
+      "rateLimit": 1000
+    }
+  },
+  
+  "security": {
+    "authentication": {
+      "enabled": false,
+      "type": "none",
+      "description": "Local development - no authentication required"
+    },
+    
+    "data": {
+      "persistence": "none",
+      "encryption": "none",
+      "privacy": "memory-only",
+      "description": "Fileless system - no data persistence"
+    },
+    
+    "network": {
+      "allowedOrigins": ["*"],
+      "cors": true,
+      "rateLimiting": true
+    }
+  },
+  
+  "development": {
+    "debugging": {
+      "enabled": true,
+      "logging": "verbose",
+      "metrics": true,
+      "tracing": true
+    },
+    
+    "testing": {
+      "enabled": true,
+      "endpoints": [
+        "http://localhost:11441/v1/health",
+        "http://localhost:11441/v1/status",
+        "http://localhost:11441/v1/metrics"
+      ]
+    },
+    
+    "hotReload": {
+      "enabled": true,
+      "watchFiles": true,
+      "autoRestart": true
+    }
+  },
+  
+  "integration": {
+    "cursor": {
+      "version": ">=0.40.0",
+      "compatibility": "full",
+      "features": [
+        "ai-completions",
+        "ai-chat",
+        "ai-code-actions",
+        "ai-refactoring",
+        "ai-optimization"
+      ]
+    },
+    
+    "vscode": {
+      "compatibility": "partial",
+      "features": [
+        "ai-completions",
+        "ai-chat"
+      ]
+    },
+    
+    "apis": {
+      "rest": {
+        "enabled": true,
+        "baseUrl": "http://localhost:11441",
+        "version": "v1"
+      },
+      "websocket": {
+        "enabled": false,
+        "description": "Not implemented in current version"
+      }
+    }
+  },
+  
+  "usage": {
+    "examples": {
+      "simple-completion": {
+        "endpoint": "POST /v1/generate",
+        "body": {
+          "input": "Create a function that",
+          "generationType": "simple",
+          "context": { "language": "javascript" }
+        }
+      },
+      "complex-orchestration": {
+        "endpoint": "POST /v1/orchestrate",
+        "body": {
+          "task": "Design and implement a complete microservice",
+          "context": {
+            "architecture": "microservices",
+            "language": "typescript",
+            "database": "mongodb"
+          }
+        }
+      },
+      "code-analysis": {
+        "endpoint": "POST /v1/analyze",
+        "body": {
+          "input": "function complexFunction() { /* code */ }",
+          "analysisType": "complexity",
+          "context": { "language": "javascript" }
+        }
+      },
+      "optimization": {
+        "endpoint": "POST /v1/optimize",
+        "body": {
+          "input": "function slowFunction() { /* inefficient code */ }",
+          "optimizationType": "performance",
+          "context": { "language": "javascript" }
+        }
+      }
+    },
+    
+    "workflows": {
+      "development": [
+        "1. Start enhanced service manager",
+        "2. Configure Cursor IDE with this config",
+        "3. Use intelligent routing for all AI operations",
+        "4. Monitor performance and adjust as needed"
+      ],
+      "testing": [
+        "1. Run integration tests",
+        "2. Verify all endpoints are working",
+        "3. Test routing rules",
+        "4. Validate agent coordination"
+      ],
+      "deployment": [
+        "1. Ensure all services are running",
+        "2. Verify network connectivity",
+        "3. Test with real development tasks",
+        "4. Monitor system performance"
+      ]
+    }
+  },
+  
+  "troubleshooting": {
+    "common-issues": {
+      "service-not-running": {
+        "symptom": "Connection refused errors",
+        "solution": "Start enhanced service manager: node enhanced-service-manager.js start"
+      },
+      "routing-failures": {
+        "symptom": "Requests not reaching correct service",
+        "solution": "Check routing rules and service status"
+      },
+      "performance-issues": {
+        "symptom": "Slow response times",
+        "solution": "Check system resources and service health"
+      }
+    },
+    
+    "diagnostics": {
+      "health-check": "GET http://localhost:11441/v1/health",
+      "status-check": "GET http://localhost:11441/v1/status",
+      "metrics-check": "GET http://localhost:11441/v1/metrics",
+      "routing-check": "GET http://localhost:11441/v1/routing"
+    }
+  },
+  
+  "metadata": {
+    "created": "2025-01-27",
+    "version": "2.0.0",
+    "author": "RawrZ Underground",
+    "license": "Custom",
+    "compatibility": {
+      "cursor": ">=0.40.0",
+      "node": ">=16.0.0",
+      "platforms": ["windows", "macos", "linux"]
+    }
+  }
+}

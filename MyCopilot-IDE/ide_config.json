@@ -1,0 +1,15 @@
+{
+  "autoIndex": true,
+  "networkEnabled": true,
+  "maxScanDepth": 3,
+  "excludeDirs": ["node_modules", ".git", "dist", "build", "out"],
+  "workspaces": [
+    "D:\\MyCopilot-IDE"
+  ],
+  "features": {
+    "codeCompletion": true,
+    "syntaxHighlighting": true,
+    "debugging": true,
+    "gitIntegration": true
+  }
+}

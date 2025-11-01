@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>MyCopilot++ IDE - Simple Version</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            overflow: hidden;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+        .menu-bar {
+            background: #3c3c3c;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            gap: 15px;
+            border-bottom: 1px solid #555;
+        }
+        .menu-item {
+            padding: 4px 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+        .menu-item:hover {
+            background: #505050;
+        }
+        .content {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        .sidebar {
+            width: 250px;
+            background: #252526;
+            border-right: 1px solid #3c3c3c;
+            padding: 10px;
+            overflow-y: auto;
+        }
+        .editor-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        #editor {
+            width: 100%;
+            height: 100%;
+        }
+        .file-item {
+            padding: 6px;
+            cursor: pointer;
+            border-radius: 3px;
+            margin-bottom: 2px;
+        }
+        .file-item:hover {
+            background: #2a2d2e;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="menu-bar">
+            <div class="menu-item" onclick="newFile()">New File</div>
+            <div class="menu-item" onclick="saveFile()">Save</div>
+        </div>
+        <div class="content">
+            <div class="sidebar">
+                <h3 style="margin-bottom: 10px;">Files</h3>
+                <div class="file-item" onclick="openSampleFile()">📄 sample.txt</div>
+                <div class="file-item" onclick="openJsFile()">📜 script.js</div>
+            </div>
+            <div class="editor-area">
+                <div id="editor"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Load Monaco -->
+    <script src="https://unpkg.com/monaco-editor@0.45.0/min/vs/loader.js"></script>
+    <script>
+        let editor;
+        
+        require.config({ 
+            paths: { 'vs': 'https://unpkg.com/monaco-editor@0.45.0/min/vs' }
+        });
+        
+        require(['vs/editor/editor.main'], function() {
+            console.log('Monaco loaded!');
+            
+            editor = monaco.editor.create(document.getElementById('editor'), {
+                value: 'Hello! Type here...\n\nThis is a SIMPLE working editor.',
+                language: 'plaintext',
+                theme: 'vs-dark',
+                automaticLayout: true,
+                fontSize: 14
+            });
+            
+            console.log('Editor created!');
+        });
+        
+        function newFile() {
+            if (editor) {
+                editor.setValue('');
+            }
+        }
+        
+        function saveFile() {
+            if (editor) {
+                const content = editor.getValue();
+                console.log('Content:', content);
+                alert('Content saved to console!');
+            }
+        }
+        
+        function openSampleFile() {
+            if (editor) {
+                editor.setValue('This is a sample text file!\n\nYou can edit it freely.');
+                monaco.editor.setModelLanguage(editor.getModel(), 'plaintext');
+            }
+        }
+        
+        function openJsFile() {
+            if (editor) {
+                editor.setValue('function hello() {\n    console.log("Hello World!");\n}\n\nhello();');
+                monaco.editor.setModelLanguage(editor.getModel(), 'javascript');
+            }
+        }
+    </script>
+</body>
+</html>
+

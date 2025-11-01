@@ -1,0 +1,84 @@
+{
+  "name": "mycopilot-plus-plus",
+  "version": "1.0.0",
+  "description": "Electron-based IDE with VSIX extension support, Ollama integration, and Universal Chat Proxy",
+  "main": "electron-main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --debug",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder"
+  },
+  "keywords": [
+    "ide",
+    "vscode",
+    "electron",
+    "extensions",
+    "vsix",
+    "ollama",
+    "ai",
+    "coding"
+  ],
+  "author": "MyCopilot++",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "puppeteer": "^21.6.1",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2",
+    "cors": "^2.8.5",
+    "vscode-languageserver-protocol": "^3.17.5",
+    "vscode-languageserver-types": "^3.17.5",
+    "vscode-jsonrpc": "^8.2.0",
+    "jszip": "^3.10.1",
+    "glob": "^10.3.10",
+    "chokidar": "^3.5.3",
+    "ws": "^8.16.0"
+  },
+  "devDependencies": {
+    "electron": "^28.1.0",
+    "electron-builder": "^24.9.1"
+  },
+  "build": {
+    "appId": "com.mycopilot.ide",
+    "productName": "MyCopilot++ IDE",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron-main.js",
+      "electron-preload.js",
+      "electron-renderer/**/*",
+      "extensions/**/*",
+      "MyCopilot-IDE-Complete.html",
+      "Universal-Chat-Proxy.js",
+      "node_modules/**/*"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "assets/icon.icns"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "assets/icon.png"
+    }
+  }
+}
+

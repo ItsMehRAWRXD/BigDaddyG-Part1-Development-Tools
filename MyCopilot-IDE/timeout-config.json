@@ -1,0 +1,43 @@
+{
+  "timeouts": {
+    "api_request": 30000,
+    "model_response": 45000,
+    "ipc_communication": 10000,
+    "process_startup": 15000,
+    "module_import": 5000,
+    "file_operation": 3000,
+    "network_connection": 8000,
+    "cache_clear": 2000
+  },
+  "retry_config": {
+    "max_retries": 3,
+    "retry_delay": 1000,
+    "exponential_backoff": true
+  },
+  "recovery_thresholds": {
+    "consecutive_failures": 5,
+    "response_time_ms": 60000,
+    "memory_usage_mb": 512
+  },
+  "auto_recovery": {
+    "enabled": true,
+    "force_restart_after_failures": 10,
+    "clear_cache_interval_hours": 24
+  },
+  "monitoring": {
+    "log_slow_requests": true,
+    "track_success_rates": true,
+    "alert_on_high_failure_rate": true,
+    "failure_rate_threshold": 0.3
+  },
+  "fallback_options": {
+    "use_local_model_on_timeout": true,
+    "cache_responses": true,
+    "offline_mode_available": false
+  },
+  "debug": {
+    "verbose_logging": false,
+    "save_failed_requests": true,
+    "performance_metrics": true
+  }
+}

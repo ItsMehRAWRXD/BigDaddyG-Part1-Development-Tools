@@ -1,0 +1,101 @@
+/* AI Pane Menu (Three Dots) */
+
+.ai-menu-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted, #969696);
+    padding: 4px;
+    cursor: pointer;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    margin-right: 4px;
+}
+
+.ai-menu-btn:hover {
+    background: rgba(255,255,255,0.1);
+    color: var(--text-color, #cccccc);
+}
+
+.ai-pane-menu {
+    position: absolute;
+    top: 32px;
+    right: 40px;
+    background: var(--dropdown-bg, #2d2d30);
+    border: 1px solid var(--border-color, #454545);
+    border-radius: 4px;
+    min-width: 220px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    z-index: 10000;
+    font-size: 12px;
+    padding: 4px 0;
+}
+
+.ai-menu-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 6px 12px;
+    cursor: pointer;
+    color: var(--text-color, #cccccc);
+    transition: background 0.2s;
+    user-select: none;
+}
+
+.ai-menu-item:hover {
+    background: var(--hover-bg, #094771);
+}
+
+.ai-menu-item.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.ai-menu-item.disabled:hover {
+    background: transparent;
+}
+
+.ai-menu-checkbox {
+    gap: 8px;
+}
+
+.ai-menu-checkbox input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    cursor: pointer;
+}
+
+.ai-menu-checkbox span {
+    flex: 1;
+}
+
+.ai-menu-separator {
+    height: 1px;
+    background: var(--border-color, #454545);
+    margin: 4px 0;
+}
+
+.menu-shortcut {
+    color: var(--text-muted, #969696);
+    font-size: 10px;
+    margin-left: 12px;
+}
+
+/* Animation */
+@keyframes menuFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ai-pane-menu {
+    animation: menuFadeIn 0.15s ease-out;
+}
+

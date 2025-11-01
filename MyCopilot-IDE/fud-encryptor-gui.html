@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>FUD Encryptor Pro</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { 
+      font-family: 'Segoe UI', sans-serif; 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .container { 
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 40px;
+      width: 600px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    h1 { 
+      text-align: center;
+      color: #667eea;
+      margin-bottom: 10px;
+      font-size: 32px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #888;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+    .section {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-weight: bold;
+      color: #333;
+      margin-bottom: 15px;
+      font-size: 16px;
+    }
+    .file-input {
+      display: none;
+    }
+    .file-button {
+      background: #667eea;
+      color: white;
+      padding: 12px 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 14px;
+      transition: all 0.3s;
+    }
+    .file-button:hover {
+      background: #5568d3;
+      transform: translateY(-2px);
+    }
+    .file-name {
+      margin-top: 10px;
+      padding: 10px;
+      background: white;
+      border-radius: 5px;
+      font-size: 13px;
+      color: #666;
+      min-height: 40px;
+      display: flex;
+      align-items: center;
+    }
+    .options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    .option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+    }
+    label {
+      cursor: pointer;
+      font-size: 14px;
+      color: #555;
+    }
+    .encrypt-button {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 16px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      font-size: 16px;
+      font-weight: bold;
+      transition: all 0.3s;
+      margin-top: 20px;
+    }
+    .encrypt-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+    .encrypt-button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .status {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      font-size: 14px;
+      display: none;
+    }
+    .status.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .status.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    .status.info {
+      background: #d1ecf1;
+      color: #0c5460;
+      border: 1px solid #bee5eb;
+    }
+    .progress {
+      width: 100%;
+      height: 6px;
+      background: #e0e0e0;
+      border-radius: 3px;
+      overflow: hidden;
+      margin-top: 10px;
+      display: none;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, #667eea, #764ba2);
+      width: 0%;
+      transition: width 0.3s;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>FUD Encryptor Pro</h1>
+    <div class="subtitle">Fully Undetectable File Encryption</div>
+
+    <div class="section">
+      <div class="section-title">Select File to Encrypt</div>
+      <input type="file" id="fileInput" class="file-input">
+      <button class="file-button" onclick="document.getElementById('fileInput').click()">
+        Choose File
+      </button>
+      <div class="file-name" id="fileName">No file selected</div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">Encryption Options</div>
+      <div class="options">
+        <div class="option">
+          <input type="checkbox" id="antiVM" checked>
+          <label for="antiVM">Anti-VM Detection</label>
+        </div>
+        <div class="option">
+          <input type="checkbox" id="antiDebug" checked>
+          <label for="antiDebug">Anti-Debug</label>
+        </div>
+        <div class="option">
+          <input type="checkbox" id="antiSandbox" checked>
+          <label for="antiSandbox">Anti-Sandbox</label>
+        </div>
+        <div class="option">
+          <input type="checkbox" id="polymorphic" checked>
+          <label for="polymorphic">Polymorphic Code</label>
+        </div>
+        <div class="option">
+          <input type="checkbox" id="obfuscate" checked>
+          <label for="obfuscate">Code Obfuscation</label>
+        </div>
+        <div class="option">
+          <input type="checkbox" id="compress" checked>
+          <label for="compress">Compression</label>
+        </div>
+      </div>
+    </div>
+
+    <button class="encrypt-button" id="encryptBtn" onclick="encryptFile()">
+      Encrypt File
+    </button>
+
+    <div class="progress" id="progress">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    const { ipcRenderer } = require('electron');
+
+    document.getElementById('fileInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (file) {
+        document.getElementById('fileName').textContent = file.path;
+        document.getElementById('encryptBtn').disabled = false;
+      }
+    });
+
+    async function encryptFile() {
+      const fileInput = document.getElementById('fileInput');
+      if (!fileInput.files[0]) return;
+
+      const options = {
+        filePath: fileInput.files[0].path,
+        antiVM: document.getElementById('antiVM').checked,
+        antiDebug: document.getElementById('antiDebug').checked,
+        antiSandbox: document.getElementById('antiSandbox').checked,
+        polymorphic: document.getElementById('polymorphic').checked,
+        obfuscate: document.getElementById('obfuscate').checked,
+        compress: document.getElementById('compress').checked
+      };
+
+      showStatus('Encrypting file...', 'info');
+      showProgress(0);
+      document.getElementById('encryptBtn').disabled = true;
+
+      try {
+        const result = await ipcRenderer.invoke('encrypt-file', options);
+        
+        if (result.success) {
+          showProgress(100);
+          setTimeout(() => {
+            showStatus(`Success! Encrypted file saved to:\n${result.outputPath}`, 'success');
+            hideProgress();
+          }, 500);
+        } else {
+          showStatus(`Error: ${result.error}`, 'error');
+          hideProgress();
+        }
+      } catch (error) {
+        showStatus(`Error: ${error.message}`, 'error');
+        hideProgress();
+      }
+
+      document.getElementById('encryptBtn').disabled = false;
+    }
+
+    function showStatus(message, type) {
+      const status = document.getElementById('status');
+      status.textContent = message;
+      status.className = `status ${type}`;
+      status.style.display = 'block';
+    }
+
+    function showProgress(percent) {
+      document.getElementById('progress').style.display = 'block';
+      document.getElementById('progressBar').style.width = percent + '%';
+    }
+
+    function hideProgress() {
+      setTimeout(() => {
+        document.getElementById('progress').style.display = 'none';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>

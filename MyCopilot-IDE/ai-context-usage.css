@@ -1,0 +1,103 @@
+/* AI Context Usage Indicator */
+
+.ai-context-usage {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    margin-right: 8px;
+    padding: 2px 8px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    font-size: 10px;
+}
+
+.context-bar {
+    width: 60px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+    overflow: hidden;
+    position: relative;
+}
+
+.context-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #28a745 0%, #28a745 50%, #ffc107 50%, #ffc107 75%, #dc3545 75%, #dc3545 100%);
+    background-size: 200% 100%;
+    background-position: left;
+    transition: width 0.3s ease, background-position 0.3s ease;
+    border-radius: 3px;
+}
+
+/* Color states based on usage */
+.context-fill[data-level="low"] {
+    background: #28a745;
+}
+
+.context-fill[data-level="medium"] {
+    background: #ffc107;
+}
+
+.context-fill[data-level="high"] {
+    background: #fd7e14;
+}
+
+.context-fill[data-level="critical"] {
+    background: #dc3545;
+    animation: pulse-warning 1s infinite;
+}
+
+@keyframes pulse-warning {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.context-text {
+    color: var(--text-muted, #969696);
+    font-weight: 600;
+    min-width: 30px;
+    text-align: right;
+}
+
+.context-text[data-level="low"] {
+    color: #28a745;
+}
+
+.context-text[data-level="medium"] {
+    color: #ffc107;
+}
+
+.context-text[data-level="high"] {
+    color: #fd7e14;
+}
+
+.context-text[data-level="critical"] {
+    color: #dc3545;
+}
+
+/* Tooltip on hover */
+.ai-context-usage:hover::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    top: 100%;
+    right: 0;
+    margin-top: 4px;
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.9);
+    color: white;
+    font-size: 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.ai-context-usage {
+    position: relative;
+}
+

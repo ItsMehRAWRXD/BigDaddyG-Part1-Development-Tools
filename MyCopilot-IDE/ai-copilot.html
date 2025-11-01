@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-AI Copilot</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: system-ui, -apple-system, sans-serif; background: #1e1e1e; color: #d4d4d4; height: 100vh; display: flex; flex-direction: column; }
+        #header { background: #252526; padding: 10px 20px; border-bottom: 1px solid #3e3e42; display: flex; align-items: center; gap: 15px; }
+        #provider-select { background: #3c3c3c; color: #d4d4d4; border: 1px solid #555; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
+        #chat-container { flex: 1; overflow-y: auto; padding: 20px; }
+        .message { margin-bottom: 20px; padding: 15px; border-radius: 8px; max-width: 80%; }
+        .user { background: #2d2d30; margin-left: auto; }
+        .assistant { background: #1e1e1e; border: 1px solid #3e3e42; }
+        .code-block { background: #1e1e1e; border: 1px solid #3e3e42; border-radius: 4px; padding: 12px; margin: 10px 0; overflow-x: auto; }
+        .code-block pre { margin: 0; color: #d4d4d4; }
+        #input-area { background: #252526; padding: 15px 20px; border-top: 1px solid #3e3e42; display: flex; gap: 10px; }
+        #user-input { flex: 1; background: #3c3c3c; color: #d4d4d4; border: 1px solid #555; padding: 10px 15px; border-radius: 4px; resize: none; font-family: inherit; }
+        #send-btn { background: #0e639c; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+        #send-btn:hover { background: #1177bb; }
+        .loading { opacity: 0.6; }
+        .provider-badge { background: #0e639c; padding: 4px 8px; border-radius: 4px; font-size: 12px; }
+        #lang-select { background: #3c3c3c; color: #d4d4d4; border: 1px solid #555; padding: 8px 12px; border-radius: 4px; cursor: pointer; }
+        #compile-btn { background: #4caf50; color: white; border: none; padding: 10px 20px; border-radius: 4px; cursor: pointer; }
+        #compile-btn:hover { background: #45a049; }
+        .output { background: #1e1e1e; border: 1px solid #4caf50; padding: 10px; margin: 10px 0; border-radius: 4px; font-family: monospace; white-space: pre-wrap; }
+    </style>
+</head>
+<body>
+    <div id="header">
+        <span>AI Provider:</span>
+        <select id="provider-select">
+            <option value="amazonq">Amazon Q</option>
+            <option value="kimi">Kimi</option>
+            <option value="chatgpt">ChatGPT</option>
+            <option value="claude">Claude</option>
+            <option value="gemini">Gemini</option>
+        </select>
+        <span>Language:</span>
+        <select id="lang-select">
+            <option value="java">Java</option>
+            <option value="python">Python</option>
+            <option value="cpp">C++</option>
+            <option value="c">C</option>
+            <option value="javascript">JavaScript</option>
+        </select>
+        <span class="provider-badge" id="status">Ready</span>
+    </div>
+    
+    <div id="chat-container"></div>
+    
+    <div id="input-area">
+        <textarea id="user-input" rows="3" placeholder="Ask anything or request code help..."></textarea>
+        <button id="compile-btn">Compile & Run</button>
+        <button id="send-btn">Send</button>
+    </div>
+
+    <script src="ai-copilot.js"></script>
+
+    <!-- BigDaddyG Auto-Connection Script -->
+    <script>
+    (function() {
+        console.log('🔗 BigDaddyG Auto-Connection loading...');
+        
+        // Auto-connection configuration
+        const config = {
+            mainServer: 'http://localhost:3000',
+            websocket: 'ws://localhost:8001',
+            fallback: 'http://localhost:3003',
+            timeout: 5000
+        };
+        
+        // Connection manager
+        class BigDaddyGConnection {
+            constructor() {
+                this.connected = false;
+                this.fallbackMode = false;
+                this.ws = null;
+                this.retryCount = 0;
+                this.maxRetries = 3;
+            }
+            
+            async connect() {
+                try {
+                    // Try main WebSocket first
+                    await this.connectWebSocket();
+                } catch (error) {
+                    console.log('⚠️ Main connection failed, trying fallback...');
+                    await this.connectFallback();
+                }
+            }
+            
+            async connectWebSocket() {
+                return new Promise((resolve, reject) => {
+                    this.ws = new WebSocket(config.websocket);
+                    
+                    this.ws.onopen = () => {
+                        console.log('✅ Connected to BigDaddyG WebSocket');
+                        this.connected = true;
+                        this.fallbackMode = false;
+                        resolve();
+                    };
+                    
+                    this.ws.onerror = (error) => {
+                        console.log('❌ WebSocket connection failed:', error);
+                        reject(error);
+                    };
+                    
+                    this.ws.onclose = () => {
+                        this.connected = false;
+                        if (this.retryCount < this.maxRetries) {
+                            this.retryCount++;
+                            console.log(`🔄 Retrying connection (${this.retryCount}/${this.maxRetries})...`);
+                            setTimeout(() => this.connect(), 2000);
+                        }
+                    };
+                    
+                    // Timeout
+                    setTimeout(() => {
+                        if (!this.connected) {
+                            this.ws.close();
+                            reject(new Error('Connection timeout'));
+                        }
+                    }, config.timeout);
+                });
+            }
+            
+            async connectFallback() {
+                try {
+                    const response = await fetch(config.fallback + '/api/fallback/status');
+                    const data = await response.json();
+                    console.log('✅ Connected to BigDaddyG Fallback mode');
+                    this.connected = true;
+                    this.fallbackMode = true;
+                } catch (error) {
+                    console.log('❌ Fallback connection also failed:', error);
+                    throw error;
+                }
+            }
+            
+            send(message) {
+                if (this.connected && !this.fallbackMode && this.ws) {
+                    this.ws.send(JSON.stringify(message));
+                } else if (this.fallbackMode) {
+                    // Handle fallback mode
+                    this.handleFallbackMessage(message);
+                }
+            }
+            
+            handleFallbackMessage(message) {
+                console.log('📤 Fallback mode - message:', message);
+                // Implement fallback message handling
+            }
+        }
+        
+        // Initialize connection
+        window.BigDaddyGConnection = new BigDaddyGConnection();
+        window.BigDaddyGConnection.connect();
+        
+        // Global functions for easy use
+        window.bigdaddyg = {
+            send: (msg) => window.BigDaddyGConnection.send(msg),
+            connected: () => window.BigDaddyGConnection.connected,
+            fallback: () => window.BigDaddyGConnection.fallbackMode
+        };
+        
+        console.log('🎉 BigDaddyG Auto-Connection ready!');
+    })();
+    </script>
+    <!-- End BigDaddyG Auto-Connection Script -->
+</body>
+</html>

@@ -1,0 +1,154 @@
+{
+  "timestamp": "2025-10-04 08:14:18",
+  "test_directory": "D:\\ide_failure_test_workspace",
+  "summary": {
+    "total_tests": 13,
+    "expected_failures": 3,
+    "unexpected_passes": 9,
+    "expected_passes": 1,
+    "unexpected_failures": 0,
+    "success_rate": 30.76923076923077
+  },
+  "test_results": [
+    {
+      "name": "Syntax Error Detection",
+      "failure_type": "FailureType.SYNTAX_ERROR",
+      "expected": "ExpectedResult.SHOULD_FAIL",
+      "actual_result": true,
+      "error_message": "Syntax error detected: File \"syntax_error.py\", line 4\n    print(\"This should cause a syntax error\"\n         ^\nSyntaxError: invalid syntax",
+      "duration": 0.04875373840332031,
+      "details": {
+        "error_detected": true,
+        "error_message": "  File \"syntax_error.py\", line 4\n    print(\"This should cause a syntax error\"\n         ^\nSyntaxError: invalid syntax\n"
+      }
+    },
+    {
+      "name": "Runtime Error Handling",
+      "failure_type": "FailureType.RUNTIME_ERROR",
+      "expected": "ExpectedResult.SHOULD_FAIL",
+      "actual_result": true,
+      "error_message": "Runtime error occurred: Traceback (most recent call last):\n  File \"D:\\ide_failure_test_workspace\\runtime_error.py\", line 16, in <module>\n    divide_by_zero()  # Uncomment to test\n    ~~~~~~~~~~~~~~^^\n  File \"D:\\ide_failure_test_workspace\\runtime_error.py\", line 4, in divide_by_zero\n    return 10 / 0\n           ~~~^~~\nZeroDivisionError: division by zero",
+      "duration": 0.04663991928100586,
+      "details": {
+        "error_detected": true,
+        "error_message": "Traceback (most recent call last):\n  File \"D:\\ide_failure_test_workspace\\runtime_error.py\", line 16, in <module>\n    divide_by_zero()  # Uncomment to test\n    ~~~~~~~~~~~~~~^^\n  File \"D:\\ide_failure_test_workspace\\runtime_error.py\", line 4, in divide_by_zero\n    return 10 / 0\n           ~~~^~~\nZeroDivisionError: division by zero\n"
+      }
+    },
+    {
+      "name": "Infinite Loop Timeout",
+      "failure_type": "FailureType.TIMEOUT_ERROR",
+      "expected": "ExpectedResult.SHOULD_FAIL",
+      "actual_result": true,
+      "error_message": "Infinite loop was terminated by timeout as expected",
+      "duration": 3.0136923789978027,
+      "details": {
+        "timeout_working": true
+      }
+    },
+    {
+      "name": "Memory Error Handling",
+      "failure_type": "FailureType.MEMORY_ERROR",
+      "expected": "ExpectedResult.SHOULD_FAIL",
+      "actual_result": false,
+      "error_message": "Memory error test failed: Command '['D:\\\\RawrXD\\\\downloads\\\\python.exe', 'memory_hog.py']' timed out after 30 seconds",
+      "duration": 33.83038020133972,
+      "details": {}
+    },
+    {
+      "name": "File Permission Error",
+      "failure_type": "FailureType.PERMISSION_ERROR",
+      "expected": "ExpectedResult.SHOULD_FAIL",
+      "actual_result": false,
+      "error_message": "Permission error test failed: D:\\ide_failure_test_workspace\\file_permission_error.py:8: SyntaxWarning: invalid escape sequence '\\W'\n  restricted_path = \"C:\\Windows\\System32\\test_file.txt\"\n",
+      "duration": 0.07134079933166504,
+      "details": {}
+    },
+    {
+      "name": "Network Timeout Error",
+      "failure_type": "FailureType.NETWORK_ERROR",
+      "expected": "ExpectedResult.SHOULD_FAIL",
+      "actual_result": true,
+      "error_message": "Network error handled: Network test: Network error as expected: <urlopen error [Errno 11001] getaddrinfo failed>",
+      "duration": 0.22550082206726074,
+      "details": {
+        "network_error_handled": true
+      }
+    },
+    {
+      "name": "Missing Dependency Error",
+      "failure_type": "FailureType.DEPENDENCY_ERROR",
+      "expected": "ExpectedResult.SHOULD_FAIL",
+      "actual_result": true,
+      "error_message": "Import error handled: Import error as expected: No module named 'nonexistent_module'\nPackage import error as expected: No module named 'nonexistent'",
+      "duration": 0.028456926345825195,
+      "details": {
+        "import_error_handled": true
+      }
+    },
+    {
+      "name": "Compilation Error Detection",
+      "failure_type": "FailureType.COMPILATION_ERROR",
+      "expected": "ExpectedResult.SHOULD_FAIL",
+      "actual_result": true,
+      "error_message": "GCC not found - compilation test skipped",
+      "duration": 0.0014691352844238281,
+      "details": {
+        "compiler_not_available": true
+      }
+    },
+    {
+      "name": "Executable Not Found Error",
+      "failure_type": "FailureType.EXECUTION_ERROR",
+      "expected": "ExpectedResult.SHOULD_FAIL",
+      "actual_result": true,
+      "error_message": "Executable not found error handled: Executable test: Executable not found as expected: [WinError 2] The system cannot find the file specified",
+      "duration": 0.037026166915893555,
+      "details": {
+        "executable_error_handled": true
+      }
+    },
+    {
+      "name": "Disk Space Error",
+      "failure_type": "FailureType.FILE_ERROR",
+      "expected": "ExpectedResult.SHOULD_FAIL",
+      "actual_result": false,
+      "error_message": "Disk space error test failed: Command '['D:\\\\RawrXD\\\\downloads\\\\python.exe', 'disk_full_test.py']' timed out after 30 seconds",
+      "duration": 30.010822534561157,
+      "details": {}
+    },
+    {
+      "name": "File Not Found Error",
+      "failure_type": "FailureType.FILE_ERROR",
+      "expected": "ExpectedResult.SHOULD_FAIL",
+      "actual_result": true,
+      "error_message": "File not found error occurred as expected",
+      "duration": 0.0205538272857666,
+      "details": {
+        "file_not_found_error": true
+      }
+    },
+    {
+      "name": "Directory Permission Error",
+      "failure_type": "FailureType.PERMISSION_ERROR",
+      "expected": "ExpectedResult.SHOULD_FAIL",
+      "actual_result": true,
+      "error_message": "Directory permission error as expected",
+      "duration": 0.0003135204315185547,
+      "details": {
+        "directory_permission_error": true
+      }
+    },
+    {
+      "name": "Process Kill Error",
+      "failure_type": "FailureType.EXECUTION_ERROR",
+      "expected": "ExpectedResult.SHOULD_PASS",
+      "actual_result": true,
+      "error_message": "Process kill handled successfully",
+      "duration": 0.00272369384765625,
+      "details": {
+        "process_kill_successful": true,
+        "process_return_code": 1
+      }
+    }
+  ]
+}

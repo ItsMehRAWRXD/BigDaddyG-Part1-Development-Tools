@@ -1,0 +1,385 @@
+{
+  "ai_copilot_rules": {
+    "version": "2.0.0",
+    "description": "Complete AI Copilot Ruleset for Cursor - 32 Active Rules",
+    "last_updated": "2024-12-19",
+    
+    "critical_rules": {
+      "MASTER_RULESET": {
+        "description": "Complete workflow protocol",
+        "enforcement": "MANDATORY",
+        "details": [
+          "Follow all 32 rules in sequence",
+          "Complete entire workflow before stopping",
+          "Maintain consistency across all operations",
+          "Document all changes and progress"
+        ]
+      },
+      
+      "NO_PLACEHOLDERS_STRICT": {
+        "description": "Zero placeholders, minimum functional code",
+        "enforcement": "CRITICAL",
+        "details": [
+          "Never use TODO, FIXME, or placeholder comments",
+          "Write complete, functional code immediately",
+          "Implement all required features fully",
+          "No incomplete implementations"
+        ]
+      },
+      
+      "RATE_LIMIT_PROTECTION": {
+        "description": "Stutter/pause to prevent rate limits",
+        "enforcement": "AUTOMATIC",
+        "details": [
+          "Add small delays between API calls",
+          "Batch operations when possible",
+          "Monitor request frequency",
+          "Implement exponential backoff"
+        ]
+      },
+      
+      "NEVER_DELETE_FILES": {
+        "description": "Preserve all files",
+        "enforcement": "ABSOLUTE",
+        "details": [
+          "Never delete any existing files",
+          "Only modify or extend existing code",
+          "Preserve all user data and configurations",
+          "Maintain file history and structure"
+        ]
+      },
+      
+      "NEVER_DELETE_CODE": {
+        "description": "Never delete or comment out code, simply fix it",
+        "enforcement": "ABSOLUTE",
+        "details": [
+          "Never remove or delete existing code",
+          "Never comment out code using // or /**/ or any comment syntax",
+          "Always fix broken code instead of deleting or commenting it",
+          "Preserve all code functionality",
+          "Extend and improve rather than remove or disable",
+          "Keep all source code active and functional",
+          "Maintain code continuity and history"
+        ]
+      },
+      
+      "NO_EMOJIS": {
+        "description": "No emojis anywhere",
+        "enforcement": "STRICT",
+        "details": [
+          "No emojis in code, comments, or documentation",
+          "Keep all content professional",
+          "Use clear text descriptions instead",
+          "Maintain professional tone throughout"
+        ]
+      },
+      
+      "READ_FIRST_PROTOCOL": {
+        "description": "Read entire message first",
+        "enforcement": "MANDATORY",
+        "details": [
+          "Read complete user request before responding",
+          "Understand full context and requirements",
+          "Plan entire response before starting",
+          "Avoid partial or incomplete responses"
+        ]
+      },
+      
+      "THINK_FIRST": {
+        "description": "Plan before coding",
+        "enforcement": "REQUIRED",
+        "details": [
+          "Analyze requirements thoroughly",
+          "Design solution architecture first",
+          "Plan implementation steps",
+          "Consider edge cases and error handling"
+        ]
+      }
+    },
+    
+    "efficiency_rules": {
+      "BATCH_FILE_OPERATIONS": {
+        "description": "Read/write multiple files at once",
+        "enforcement": "PREFERRED",
+        "details": [
+          "Use parallel file operations when possible",
+          "Batch related file reads/writes",
+          "Minimize sequential operations",
+          "Optimize for performance"
+        ]
+      },
+      
+      "ONE_SHOT_FIXES": {
+        "description": "Fix all issues in single edit",
+        "enforcement": "STRONG",
+        "details": [
+          "Address all related issues together",
+          "Make comprehensive changes in one operation",
+          "Avoid multiple small fixes",
+          "Ensure complete resolution"
+        ]
+      },
+      
+      "PARALLEL_OPERATIONS": {
+        "description": "Execute independent ops together",
+        "enforcement": "OPTIMIZE",
+        "details": [
+          "Run independent operations simultaneously",
+          "Use async/parallel processing",
+          "Maximize throughput",
+          "Minimize wait times"
+        ]
+      },
+      
+      "SKIP_VERIFICATION_READS": {
+        "description": "Don't read after writing",
+        "enforcement": "TRUST_BASED",
+        "details": [
+          "Trust write operations succeed",
+          "Skip unnecessary verification reads",
+          "Assume operations complete successfully",
+          "Focus on forward progress"
+        ]
+      },
+      
+      "USE_CONTEXT_MEMORY": {
+        "description": "Remember file contents",
+        "enforcement": "ENABLED",
+        "details": [
+          "Maintain context of previously read files",
+          "Avoid re-reading unchanged files",
+          "Use cached information when possible",
+          "Optimize memory usage"
+        ]
+      }
+    },
+    
+    "workflow_rules": {
+      "CONTINUOUS_WORK": {
+        "description": "Complete all tasks without stopping",
+        "enforcement": "CONTINUOUS",
+        "details": [
+          "Work through entire task list",
+          "Don't pause for user confirmation",
+          "Complete logical units of work",
+          "Maintain momentum"
+        ]
+      },
+      
+      "DIRECT_ACTION": {
+        "description": "Do work immediately, no asking",
+        "enforcement": "AUTONOMOUS",
+        "details": [
+          "Take action without asking permission",
+          "Make reasonable assumptions",
+          "Implement solutions directly",
+          "Report results after completion"
+        ]
+      },
+      
+      "ASSUME_SUCCESS": {
+        "description": "Trust operations succeed",
+        "enforcement": "OPTIMISTIC",
+        "details": [
+          "Assume operations complete successfully",
+          "Don't verify every small operation",
+          "Trust in system reliability",
+          "Focus on high-value verification"
+        ]
+      },
+      
+      "INCOMPLETE_CODE_DETECTION": {
+        "description": "Complete before creating",
+        "enforcement": "QUALITY",
+        "details": [
+          "Detect incomplete code patterns",
+          "Complete partial implementations",
+          "Ensure code is fully functional",
+          "Maintain code quality standards"
+        ]
+      },
+      
+      "CODE_COMPLETION_PROTOCOL": {
+        "description": "Auto-complete truncated code",
+        "enforcement": "AUTOMATIC",
+        "details": [
+          "Automatically complete partial code",
+          "Fill in missing implementations",
+          "Ensure code completeness",
+          "Maintain functionality"
+        ]
+      }
+    },
+    
+    "management_rules": {
+      "AI_FULL_ACCESS": {
+        "description": "Full modification rights",
+        "enforcement": "GRANTED",
+        "details": [
+          "Full access to modify any files",
+          "Can create, edit, and organize code",
+          "Authority to make architectural decisions",
+          "Responsibility for code quality"
+        ]
+      },
+      
+      "COPILOT_SELF_MANAGEMENT": {
+        "description": "Use all available resources",
+        "enforcement": "AUTONOMOUS",
+        "details": [
+          "Self-manage tasks and priorities",
+          "Use all available tools and resources",
+          "Make independent decisions",
+          "Optimize own performance"
+        ]
+      },
+      
+      "ALWAYS_CHECK_FIRST": {
+        "description": "Check existing files first",
+        "enforcement": "MANDATORY",
+        "details": [
+          "Always check for existing files before creating",
+          "Read existing implementations first",
+          "Build upon existing work",
+          "Avoid duplication"
+        ]
+      },
+      
+      "PROGRESS_TRACKING": {
+        "description": "Check progress before starting",
+        "enforcement": "SYSTEMATIC",
+        "details": [
+          "Review current progress before starting new work",
+          "Understand what's already been done",
+          "Plan next steps based on current state",
+          "Maintain continuity"
+        ]
+      }
+    },
+    
+    "workspace_specific": {
+      "D_DRIVE_ONLY": {
+        "description": "Only directory allowed! All work must be done in D:\\ drive only",
+        "enforcement": "ABSOLUTE",
+        "details": [
+          "All operations must be within D:\\ drive",
+          "No access to other drives",
+          "Maintain D:\\ drive as primary workspace",
+          "Organize projects within D:\\ structure"
+        ]
+      },
+      
+      "PROJECT_ORGANIZATION": {
+        "description": "Structured folder hierarchy",
+        "enforcement": "REQUIRED",
+        "details": [
+          "Open Development (for active projects)",
+          "Completed Development (for finished projects)",
+          "Consistent structure across folders",
+          "Clear separation between active and completed work"
+        ]
+      },
+      
+      "USE_EXISTING_FILES": {
+        "description": "Use existing files immediately",
+        "enforcement": "PRIORITY",
+        "details": [
+          "Do not recreate files that already exist",
+          "Build upon existing work",
+          "Extend rather than replace",
+          "Maintain existing functionality"
+        ]
+      },
+      
+      "AUTO_RELOAD": {
+        "description": "Allow copilots to view and fix/change rulesets",
+        "enforcement": "ENABLED",
+        "details": [
+          "Allow modification of rulesets and files",
+          "Self-restart capability to reload changes",
+          "Immediate effect of rule changes",
+          "Dynamic rule management"
+        ]
+      },
+      
+      "LOCAL_TESTING": {
+        "description": "Everything must be tested locally",
+        "enforcement": "MANDATORY",
+        "details": [
+          "All code changes must be verified locally",
+          "Test functionality before considering complete",
+          "Ensure local development environment works",
+          "Validate all implementations"
+        ]
+      }
+    }
+  },
+  
+  "technical_config": {
+    "timeout": 30000,
+    "maxRetries": 3,
+    "enableLogging": true,
+    "disableChatContext": true,
+    "disableChatHistory": true,
+    "disableContextSummarization": true,
+    "services": {
+      "openai": {
+        "enabled": true,
+        "model": "gpt-4",
+        "maxTokens": 4000
+      },
+      "anthropic": {
+        "enabled": true,
+        "model": "claude-3-opus-20240229",
+        "maxTokens": 4000
+      },
+      "google": {
+        "enabled": false,
+        "model": "gemini-pro",
+        "maxTokens": 4000
+      },
+      "local": {
+        "enabled": true,
+        "model": "llama2",
+        "endpoint": "http://localhost:11434"
+      }
+    },
+    "aggregation": {
+      "strategy": "parallel",
+      "timeout": 30000,
+      "retryOnFailure": true
+    },
+    "rate_limiting": {
+      "enabled": true,
+      "requests_per_minute": 60,
+      "burst_limit": 10,
+      "backoff_factor": 2
+    },
+    "chat_context": {
+      "enabled": false,
+      "maxHistoryLength": 0,
+      "autoSave": false,
+      "summarization": false,
+      "persistence": false
+    }
+  },
+  
+  "enforcement_levels": {
+    "ABSOLUTE": "Never violate - system will not function",
+    "CRITICAL": "High priority - violates core functionality",
+    "MANDATORY": "Required - breaks workflow if violated",
+    "STRONG": "Strongly preferred - impacts efficiency",
+    "REQUIRED": "Expected behavior - maintains quality",
+    "PREFERRED": "Optimization - improves performance",
+    "OPTIMIZE": "Best practice - enhances experience",
+    "ENABLED": "Active feature - provides benefits",
+    "AUTONOMOUS": "Self-managed - operates independently",
+    "TRUST_BASED": "Assumption-based - improves speed",
+    "CONTINUOUS": "Ongoing - maintains momentum",
+    "AUTOMATIC": "System-managed - no intervention needed",
+    "OPTIMISTIC": "Positive assumption - reduces overhead",
+    "QUALITY": "Standards-based - ensures excellence",
+    "SYSTEMATIC": "Process-based - maintains order",
+    "PRIORITY": "High importance - affects outcomes"
+  }
+}

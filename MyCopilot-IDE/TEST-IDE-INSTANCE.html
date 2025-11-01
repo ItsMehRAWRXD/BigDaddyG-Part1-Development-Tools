@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test IDE Instance</title>
+</head>
+<body>
+    <h1>Testing IDE Instance</h1>
+    <div id="result"></div>
+    
+    <script>
+        setTimeout(() => {
+            const result = document.getElementById('result');
+            result.innerHTML = `
+                <p>window.ide type: ${typeof window.ide}</p>
+                <p>window.ide is: ${window.ide}</p>
+                <p>window.ide.constructor: ${window.ide?.constructor?.name || 'N/A'}</p>
+                <p>Has polish property: ${window.ide?.polish ? 'YES' : 'NO'}</p>
+                <p>Has community property: ${window.ide?.community ? 'YES' : 'NO'}</p>
+            `;
+        }, 2000);
+    </script>
+</body>
+</html>

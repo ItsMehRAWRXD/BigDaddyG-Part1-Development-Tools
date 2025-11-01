@@ -1,0 +1,441 @@
+/**
+ * Browser IFrame Bypass CSS
+ * Styling for blocked content and bypass options
+ */
+
+/* ============ MESSAGE OVERLAY ============ */
+
+.iframe-message-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #1e1e1e;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    z-index: 100;
+}
+
+/* ============ BYPASS OPTIONS ============ */
+
+.bypass-options {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 500px;
+    text-align: center;
+}
+
+.bypass-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+.bypass-options h3 {
+    margin: 0 0 12px 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.bypass-options p {
+    margin: 0 0 32px 0;
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.bypass-options p strong {
+    color: #9cdcfe;
+}
+
+/* ============ BYPASS CHOICES ============ */
+
+.bypass-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 24px;
+}
+
+.bypass-btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background: #2d2d30;
+    border: 2px solid #3c3c3c;
+    border-radius: 8px;
+    color: #d4d4d4;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.bypass-btn:hover {
+    background: #37373d;
+    border-color: #007acc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 122, 204, 0.3);
+}
+
+.bypass-btn:active {
+    transform: translateY(0);
+}
+
+.bypass-btn.primary {
+    background: #094771;
+    border-color: #0e639c;
+}
+
+.bypass-btn.primary:hover {
+    background: #0e639c;
+    border-color: #1177bb;
+    box-shadow: 0 4px 16px rgba(0, 122, 204, 0.5);
+}
+
+.bypass-btn span {
+    font-size: 32px;
+    flex-shrink: 0;
+}
+
+.bypass-btn div {
+    flex: 1;
+}
+
+.bypass-btn strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.bypass-btn small {
+    display: block;
+    font-size: 12px;
+    color: #888;
+}
+
+.bypass-btn.primary small {
+    color: #9cdcfe;
+}
+
+/* ============ BYPASS INFO ============ */
+
+.bypass-info {
+    padding: 12px 20px;
+    background: rgba(78, 201, 176, 0.1);
+    border: 1px solid rgba(78, 201, 176, 0.3);
+    border-radius: 6px;
+    font-size: 13px;
+    color: #4ec9b0;
+    line-height: 1.5;
+}
+
+.bypass-info strong {
+    font-weight: 600;
+}
+
+/* ============ EMBED WRAPPER ============ */
+
+.embed-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.youtube-embed {
+    border: none;
+}
+
+/* ============ EXTERNAL WINDOW NOTICE ============ */
+
+.external-window-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 400px;
+}
+
+.notice-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    animation: rocketLaunch 1s ease-out;
+}
+
+@keyframes rocketLaunch {
+    0% {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.external-window-notice h3 {
+    margin: 0 0 12px 0;
+    font-size: 22px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.external-window-notice p {
+    margin: 0 0 24px 0;
+    font-size: 14px;
+    color: #ccc;
+    line-height: 1.6;
+}
+
+.external-window-notice button {
+    padding: 10px 24px;
+    background: #0e639c;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.external-window-notice button:hover {
+    background: #1177bb;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 122, 204, 0.4);
+}
+
+/* ============ BYPASS TOAST ============ */
+
+.bypass-toast {
+    position: fixed;
+    bottom: 40px;
+    right: 40px;
+    padding: 16px 24px;
+    background: #0e639c;
+    color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+    font-size: 13px;
+    font-weight: 500;
+    z-index: 10001;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.bypass-toast.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ============ LOADING EMBED ============ */
+
+.embed-loading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+}
+
+.embed-loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 4px solid #3c3c3c;
+    border-top-color: #007acc;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.embed-loading-text {
+    margin-top: 16px;
+    font-size: 14px;
+    color: #888;
+}
+
+/* ============ TWITTER EMBED STYLES ============ */
+
+.twitter-tweet {
+    margin: 20px auto !important;
+}
+
+/* ============ RESPONSIVE ============ */
+
+@media (max-width: 768px) {
+    .bypass-options {
+        padding: 20px;
+    }
+    
+    .bypass-icon {
+        font-size: 48px;
+    }
+    
+    .bypass-options h3 {
+        font-size: 20px;
+    }
+    
+    .bypass-btn {
+        padding: 12px 16px;
+    }
+    
+    .bypass-btn span {
+        font-size: 24px;
+    }
+}
+
+/* ============ ANIMATIONS ============ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.bypass-options {
+    animation: fadeInUp 0.4s ease;
+}
+
+.bypass-btn {
+    animation: fadeInUp 0.4s ease;
+    animation-fill-mode: both;
+}
+
+.bypass-btn:nth-child(1) { animation-delay: 0.1s; }
+.bypass-btn:nth-child(2) { animation-delay: 0.2s; }
+.bypass-btn:nth-child(3) { animation-delay: 0.3s; }
+
+/* ============ ACCESSIBILITY ============ */
+
+.bypass-btn:focus {
+    outline: 2px solid #007acc;
+    outline-offset: 2px;
+}
+
+/* ============ HIGH CONTRAST MODE ============ */
+
+@media (prefers-contrast: high) {
+    .bypass-btn {
+        border-width: 3px;
+    }
+    
+    .bypass-info {
+        border-width: 2px;
+    }
+}
+
+/* ============ REDUCED MOTION ============ */
+
+@media (prefers-reduced-motion: reduce) {
+    .bypass-icon,
+    .notice-icon,
+    .bypass-options,
+    .bypass-btn,
+    .bypass-toast {
+        animation: none !important;
+    }
+    
+    .bypass-btn:hover {
+        transform: none;
+    }
+}
+
+/* ============ DARK MODE ENHANCEMENTS ============ */
+
+body.dark-mode .iframe-message-overlay {
+    background: #0d0d0d;
+}
+
+body.dark-mode .bypass-btn {
+    background: #1a1a1a;
+    border-color: #2a2a2a;
+}
+
+/* ============ SUCCESS STATE ============ */
+
+.embed-success {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(78, 201, 176, 0.2);
+    border: 1px solid #4ec9b0;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.embed-success-icon {
+    font-size: 24px;
+}
+
+.embed-success-text {
+    font-size: 13px;
+    color: #4ec9b0;
+}
+
+/* ============ ERROR STATE ============ */
+
+.embed-error {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background: rgba(232, 17, 35, 0.2);
+    border: 1px solid #e81123;
+    border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.embed-error-icon {
+    font-size: 24px;
+}
+
+.embed-error-text {
+    font-size: 13px;
+    color: #f48771;
+}
+
+/* ============ IFRAME SHIMMER EFFECT (while loading) ============ */
+
+.iframe-shimmer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+

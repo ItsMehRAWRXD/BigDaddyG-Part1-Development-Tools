@@ -1,0 +1,449 @@
+/**
+ * Sidebar Panels Styles
+ * VS Code-style left sidebar with panel switcher
+ */
+
+/* Panel Switcher (left edge icons) */
+.panel-switcher {
+    width: 48px;
+    background: #333;
+    border-right: 1px solid #555;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 0;
+    flex-shrink: 0;
+}
+
+.panel-icon {
+    width: 48px;
+    height: 48px;
+    background: none;
+    border: none;
+    color: #858585;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border-left: 2px solid transparent;
+}
+
+.panel-icon:hover {
+    color: #fff;
+    background: #2a2d2e;
+}
+
+.panel-icon.active {
+    color: #fff;
+    border-left-color: #007acc;
+}
+
+/* Sidebar Panel Containers */
+.sidebar-panel {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    overflow: hidden;
+}
+
+.sidebar-panel.active {
+    display: flex;
+}
+
+/* Update sidebar to use flex layout */
+#sidebar,
+.sidebar {
+    display: flex !important;
+    flex-direction: row !important;
+}
+
+/* Search Panel */
+.search-container {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow-y: auto;
+}
+
+.search-input-group {
+    display: flex;
+    gap: 4px;
+}
+
+.search-input {
+    flex: 1;
+    background: #3c3c3c;
+    border: 1px solid #555;
+    color: #fff;
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 3px;
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: #007acc;
+}
+
+.search-btn {
+    width: 32px;
+    height: 32px;
+    background: #0e639c;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-btn:hover {
+    background: #1177bb;
+}
+
+.search-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: #ccc;
+}
+
+.search-options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+}
+
+.search-options input[type="checkbox"] {
+    cursor: pointer;
+}
+
+.search-results {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.search-placeholder {
+    padding: 20px;
+    text-align: center;
+    color: #858585;
+    font-size: 13px;
+}
+
+.search-error {
+    padding: 12px;
+    background: #5a1d1d;
+    color: #f48771;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.search-result-file {
+    margin-bottom: 12px;
+}
+
+.search-result-filename {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    padding: 6px 8px;
+    background: #2d2d30;
+    border-radius: 3px;
+    margin-bottom: 4px;
+}
+
+.search-result-match {
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    gap: 8px;
+    color: #ccc;
+}
+
+.search-result-match:hover {
+    background: #2a2d2e;
+}
+
+.search-result-line {
+    color: #858585;
+    min-width: 40px;
+    text-align: right;
+}
+
+.search-result-text {
+    flex: 1;
+}
+
+.search-result-text mark {
+    background: #007acc;
+    color: #fff;
+    padding: 0 2px;
+}
+
+/* Git / Source Control Panel */
+.git-container {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+    overflow-y: auto;
+}
+
+.git-commit-message {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.git-commit-message textarea {
+    background: #3c3c3c;
+    border: 1px solid #555;
+    color: #fff;
+    padding: 8px;
+    font-size: 13px;
+    font-family: inherit;
+    border-radius: 3px;
+    resize: vertical;
+}
+
+.git-commit-message textarea:focus {
+    outline: none;
+    border-color: #007acc;
+}
+
+.git-commit-btn {
+    padding: 8px 16px;
+    background: #007acc;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.git-commit-btn:hover {
+    background: #1177bb;
+}
+
+.git-changes {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.git-file {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.git-file:hover {
+    background: #2a2d2e;
+}
+
+.git-status {
+    width: 16px;
+    height: 16px;
+    border-radius: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.git-status.M {
+    background: #1b81a8;
+    color: #fff;
+}
+
+.git-status.A {
+    background: #587c0c;
+    color: #fff;
+}
+
+.git-status.D {
+    background: #c74e39;
+    color: #fff;
+}
+
+.git-status.U {
+    background: #cccccc;
+    color: #333;
+}
+
+.git-filename {
+    color: #ccc;
+}
+
+/* Run and Debug Panel */
+.debug-container {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+}
+
+.debug-config {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.debug-select {
+    background: #3c3c3c;
+    border: 1px solid #555;
+    color: #fff;
+    padding: 8px;
+    font-size: 13px;
+    border-radius: 3px;
+}
+
+.debug-run-btn {
+    padding: 10px 16px;
+    background: #16825d;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.debug-run-btn:hover {
+    background: #1a9971;
+}
+
+.debug-placeholder {
+    padding: 20px;
+    text-align: center;
+    color: #858585;
+    font-size: 13px;
+}
+
+/* Extensions Panel */
+.extensions-container {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 12px;
+    overflow-y: auto;
+}
+
+.extensions-search {
+    margin-bottom: 8px;
+}
+
+.extensions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.extension-item {
+    padding: 12px;
+    background: #2d2d30;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.extension-info {
+    flex: 1;
+}
+
+.extension-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 4px;
+}
+
+.extension-desc {
+    font-size: 12px;
+    color: #858585;
+}
+
+.extension-btn {
+    padding: 6px 12px;
+    background: #0e639c;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.extension-btn:hover {
+    background: #1177bb;
+}
+
+/* Agents Panel */
+.agents-container {
+    display: flex;
+    flex-direction: column;
+    padding: 12px;
+    gap: 8px;
+    overflow-y: auto;
+}
+
+.agent-item {
+    padding: 12px;
+    background: #2d2d30;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.agent-item:hover {
+    background: #37373d;
+}
+
+.agent-item.active {
+    background: #094771;
+}
+
+.agent-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #0e639c;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.agent-info {
+    flex: 1;
+}
+
+.agent-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 2px;
+}
+
+.agent-status {
+    font-size: 11px;
+    color: #858585;
+}
+

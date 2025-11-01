@@ -1,0 +1,35 @@
+{
+  "appId": "com.mycopilot.ide",
+  "productName": "MyCopilot++ IDE",
+  "directories": {
+    "output": "dist-electron"
+  },
+  "files": [
+    "**/*",
+    "!node_modules",
+    "!src",
+    "!dist-electron"
+  ],
+  "extraResources": [
+    {
+      "from": "toolchain",
+      "to": "toolchain"
+    },
+    {
+      "from": "models",
+      "to": "models"
+    }
+  ],
+  "win": {
+    "target": "portable",
+    "icon": "assets/icon.ico",
+    "requestedExecutionLevel": "asInvoker"
+  },
+  "portable": {
+    "artifactName": "MyCopilot-IDE-Portable.exe"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true
+  }
+}

@@ -1,0 +1,335 @@
+/**
+ * File System Explorer Styles
+ * Full drive access file tree
+ */
+
+.file-tree-section {
+    margin-bottom: 20px;
+}
+
+.tree-section-header {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    background: var(--sidebar-header-bg, #2d2d30);
+    border-bottom: 1px solid var(--border-color, #3e3e42);
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+}
+
+.tree-section-header:hover {
+    background: var(--hover-bg, #3e3e42);
+}
+
+.section-icon {
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+.section-title {
+    flex: 1;
+    font-size: 13px;
+    color: var(--text-color, #cccccc);
+}
+
+.section-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.section-action-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-color, #cccccc);
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-action-btn:hover {
+    background: var(--hover-bg, #505050);
+}
+
+.tree-section-content {
+    max-height: 400px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.tree-item {
+    display: flex;
+    align-items: center;
+    padding: 4px 8px;
+    cursor: pointer;
+    user-select: none;
+    white-space: nowrap;
+    color: var(--text-color, #cccccc);
+    position: relative;
+}
+
+.tree-item:hover {
+    background: var(--hover-bg, #2a2d2e);
+}
+
+.tree-item.selected {
+    background: var(--selected-bg, #094771);
+}
+
+.tree-item.expanded > .expand-icon {
+    transform: rotate(90deg);
+}
+
+.expand-icon {
+    width: 12px;
+    height: 12px;
+    margin-right: 4px;
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+}
+
+.expand-icon-placeholder {
+    display: inline-block;
+    width: 12px;
+    margin-right: 4px;
+}
+
+.file-icon {
+    margin-right: 6px;
+    font-size: 14px;
+    flex-shrink: 0;
+}
+
+.file-name {
+    font-size: 13px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.drive-info {
+    margin-left: auto;
+    font-size: 11px;
+    color: var(--secondary-text, #858585);
+    padding-left: 8px;
+}
+
+.drive-item {
+    font-weight: 500;
+}
+
+.quick-access-item .file-icon {
+    font-size: 16px;
+}
+
+.tree-children {
+    display: none;
+    padding-left: 16px;
+}
+
+.tree-children.show {
+    display: block;
+}
+
+.path-bar {
+    display: flex;
+    padding: 8px;
+    background: var(--input-bg, #3c3c3c);
+    border-bottom: 1px solid var(--border-color, #3e3e42);
+    gap: 4px;
+}
+
+.path-input {
+    flex: 1;
+    background: var(--input-bg, #3c3c3c);
+    border: 1px solid var(--border-color, #3e3e42);
+    color: var(--text-color, #cccccc);
+    padding: 4px 8px;
+    font-size: 12px;
+    font-family: 'Consolas', 'Courier New', monospace;
+    border-radius: 3px;
+}
+
+.path-input:focus {
+    outline: none;
+    border-color: var(--accent-color, #007acc);
+}
+
+.path-go-btn {
+    background: var(--button-bg, #0e639c);
+    border: 1px solid var(--button-border, #007acc);
+    color: #fff;
+    padding: 4px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.path-go-btn:hover {
+    background: var(--button-hover-bg, #1177bb);
+}
+
+.path-go-btn:active {
+    background: var(--button-active-bg, #005a9e);
+}
+
+.loading-indicator {
+    padding: 20px;
+    text-align: center;
+    color: var(--secondary-text, #858585);
+    font-size: 13px;
+}
+
+.empty-folder {
+    padding: 20px;
+    text-align: center;
+    color: var(--secondary-text, #858585);
+    font-size: 13px;
+    font-style: italic;
+}
+
+.error-message {
+    padding: 20px;
+    text-align: center;
+    color: var(--error-color, #f48771);
+    font-size: 13px;
+}
+
+/* Scrollbar styling */
+.tree-section-content::-webkit-scrollbar {
+    width: 10px;
+}
+
+.tree-section-content::-webkit-scrollbar-track {
+    background: var(--scrollbar-track, #1e1e1e);
+}
+
+.tree-section-content::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb, #424242);
+    border-radius: 5px;
+}
+
+.tree-section-content::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover, #4e4e4e);
+}
+
+/* Context Menu */
+.file-context-menu {
+    position: fixed;
+    background: #252526;
+    border: 1px solid #454545;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    border-radius: 4px;
+    min-width: 220px;
+    z-index: 10000;
+    overflow: hidden;
+    animation: contextMenuFadeIn 0.15s;
+}
+
+@keyframes contextMenuFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.file-context-menu-item {
+    padding: 8px 16px;
+    cursor: pointer;
+    color: #ccc;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.1s;
+}
+
+.file-context-menu-item:hover {
+    background: #094771;
+    color: #fff;
+}
+
+.context-menu-icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.context-menu-label {
+    flex: 1;
+}
+
+.context-menu-separator {
+    height: 1px;
+    background: #454545;
+    margin: 4px 0;
+}
+
+/* Context Menu */
+.file-context-menu {
+    position: fixed;
+    background: #252526;
+    border: 1px solid #454545;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+    border-radius: 4px;
+    min-width: 220px;
+    z-index: 10000;
+    overflow: hidden;
+    animation: fadeIn 0.15s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.file-context-menu-item {
+    padding: 8px 16px;
+    cursor: pointer;
+    color: #ccc;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: background 0.1s;
+}
+
+.file-context-menu-item:hover {
+    background: #094771;
+    color: #fff;
+}
+
+.context-menu-icon {
+    width: 18px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+}
+
+.context-menu-label {
+    flex: 1;
+}
+
+.context-menu-separator {
+    height: 1px;
+    background: #454545;
+    margin: 4px 0;
+}
+

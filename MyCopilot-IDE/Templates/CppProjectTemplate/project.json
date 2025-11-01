@@ -1,0 +1,28 @@
+{
+  "name": "C++ Console Application",
+  "description": "A basic C++ console application template",
+  "version": "1.0.0",
+  "language": "cpp",
+  "type": "console",
+  "files": [
+    {
+      "name": "main.cpp",
+      "template": "main_cpp_template.cpp"
+    },
+    {
+      "name": "CMakeLists.txt",
+      "template": "cmake_template.txt"
+    },
+    {
+      "name": "README.md",
+      "template": "readme_template.md"
+    }
+  ],
+  "buildSystem": "cmake",
+  "dependencies": [],
+  "settings": {
+    "compiler": "g++",
+    "standard": "c++17",
+    "optimization": "O2"
+  }
+}

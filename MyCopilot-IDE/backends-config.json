@@ -1,0 +1,77 @@
+{
+  "version": "2.1",
+  "backends": {
+    "Nim": {
+      "strengths": ["numerical", "performance", "systems"],
+      "score": {
+        "numerical": 95,
+        "ui": 40,
+        "text": 60,
+        "glue": 50,
+        "systems": 90,
+        "functional": 60,
+        "data": 70
+      },
+      "compiler": "Pure-Nim-Compiler.ps1",
+      "overhead": 20,
+      "learningWeight": 1.0
+    },
+    "Rust": {
+      "strengths": ["performance", "systems", "memory-safety"],
+      "score": {
+        "numerical": 90,
+        "ui": 30,
+        "text": 65,
+        "glue": 45,
+        "systems": 95,
+        "functional": 75,
+        "data": 65
+      },
+      "compiler": "Pure-Rust-Compiler.ps1",
+      "overhead": 50,
+      "learningWeight": 1.0
+    },
+    "JavaScript": {
+      "strengths": ["ui", "web", "async"],
+      "score": {
+        "numerical": 50,
+        "ui": 95,
+        "text": 70,
+        "glue": 80,
+        "systems": 20,
+        "functional": 70,
+        "data": 50
+      },
+      "runtime": "RawrZ-Runtimes-Complete\\JavaScript\\node.ps1",
+      "overhead": 5,
+      "learningWeight": 1.0
+    },
+    "Python": {
+      "strengths": ["glue", "data", "versatility"],
+      "score": {
+        "numerical": 70,
+        "ui": 60,
+        "text": 80,
+        "glue": 95,
+        "systems": 30,
+        "functional": 65,
+        "data": 90
+      },
+      "runtime": "RawrZ-Runtimes-Complete\\Python\\python.ps1",
+      "overhead": 10,
+      "learningWeight": 1.0
+    }
+  },
+  "security": {
+    "maxCodeLength": 100000,
+    "blockedPatterns": [
+      "rm\\s+-rf",
+      "del\\s+/[sq]",
+      "format\\s+c:",
+      "shutdown",
+      "reboot",
+      "net\\s+user",
+      "reg\\s+delete"
+    ]
+  }
+}

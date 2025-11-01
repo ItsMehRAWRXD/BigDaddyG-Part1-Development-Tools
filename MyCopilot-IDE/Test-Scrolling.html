@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Scrolling Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #1a1a1a;
+            color: white;
+        }
+        .container {
+            display: flex;
+            flex-direction: column;
+            height: 600px;
+            background: rgba(50,50,50,0.5);
+            border: 2px solid #667eea;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .header {
+            background: rgba(0,0,0,0.5);
+            padding: 15px;
+            flex-shrink: 0;
+            border-bottom: 2px solid #667eea;
+        }
+        .chat {
+            flex: 1 1 0;
+            overflow-y: scroll;
+            overflow-x: hidden;
+            padding: 15px;
+            padding-bottom: 60px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            min-height: 0;
+            max-height: 100%;
+            position: relative;
+            background: rgba(0,0,0,0.3);
+        }
+        .message {
+            background: rgba(102,126,234,0.3);
+            padding: 15px;
+            border-radius: 8px;
+            line-height: 1.6;
+        }
+        .footer {
+            background: rgba(0,0,0,0.5);
+            padding: 15px;
+            flex-shrink: 0;
+            border-top: 2px solid #667eea;
+        }
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.3);
+            border-radius: 6px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(118,75,162,0.7);
+            border-radius: 6px;
+            border: 2px solid rgba(0,0,0,0.3);
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(118,75,162,0.9);
+        }
+        .scroll-btn {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 45px;
+            height: 45px;
+            background: rgba(102,126,234,0.95);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            font-size: 22px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+            z-index: 100;
+        }
+        .scroll-btn:hover {
+            background: rgba(102,126,234,1);
+            transform: scale(1.1);
+        }
+        button {
+            background: #667eea;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #5568d3;
+        }
+        .info {
+            background: rgba(255,215,0,0.2);
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            border-left: 4px solid #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="color: #667eea;">Scrolling Test - Same Layout as IDE</h1>
+    
+    <div class="info">
+        <strong>TEST INSTRUCTIONS:</strong><br>
+        1. Click "Add Messages" multiple times<br>
+        2. Purple scrollbar should appear on the right<br>
+        3. You should be able to scroll down to see all messages<br>
+        4. Scroll-to-bottom button (↓) should appear when you scroll up
+    </div>
+    
+    <button onclick="addMessages()">Add 5 Messages</button>
+    <button onclick="addManyMessages()">Add 20 Messages</button>
+    <button onclick="clearMessages()">Clear All</button>
+    
+    <div style="margin: 20px 0;">
+        <strong>Scroll Info:</strong>
+        <div id="info"></div>
+    </div>
+    
+    <div class="container">
+        <div class="header">
+            <strong>HEADER (Fixed)</strong> - This should not scroll
+        </div>
+        
+        <div class="chat" id="chat">
+            <div class="message">Message 1: This is a test message. If you can't see all messages, scrolling is broken.</div>
+            <div class="message">Message 2: Add more messages using the buttons above.</div>
+            <div class="message">Message 3: The purple scrollbar should appear on the right.</div>
+            <button class="scroll-btn" onclick="scrollToBottom()">↓</button>
+        </div>
+        
+        <div class="footer">
+            <strong>FOOTER (Fixed)</strong> - This should not scroll
+        </div>
+    </div>
+    
+    <script>
+        let messageCount = 3;
+        
+        function addMessages() {
+            const chat = document.getElementById('chat');
+            for (let i = 0; i < 5; i++) {
+                messageCount++;
+                const msg = document.createElement('div');
+                msg.className = 'message';
+                msg.textContent = `Message ${messageCount}: This is test content. Lorem ipsum dolor sit amet, consectetur adipiscing elit. The scrollbar should appear when there are too many messages.`;
+                chat.insertBefore(msg, chat.lastElementChild);
+            }
+            scrollToBottom();
+            updateInfo();
+        }
+        
+        function addManyMessages() {
+            const chat = document.getElementById('chat');
+            for (let i = 0; i < 20; i++) {
+                messageCount++;
+                const msg = document.createElement('div');
+                msg.className = 'message';
+                msg.textContent = `Message ${messageCount}: Long test content with multiple lines. This tests if scrolling works with many messages. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.`;
+                chat.insertBefore(msg, chat.lastElementChild);
+            }
+            scrollToBottom();
+            updateInfo();
+        }
+        
+        function clearMessages() {
+            const chat = document.getElementById('chat');
+            const messages = chat.querySelectorAll('.message');
+            messages.forEach(msg => msg.remove());
+            messageCount = 0;
+            addMessages();
+        }
+        
+        function scrollToBottom() {
+            const chat = document.getElementById('chat');
+            chat.scrollTop = chat.scrollHeight;
+            updateInfo();
+        }
+        
+        function updateInfo() {
+            const chat = document.getElementById('chat');
+            document.getElementById('info').innerHTML = `
+                Chat Height: ${chat.clientHeight}px<br>
+                Content Height: ${chat.scrollHeight}px<br>
+                Scroll Position: ${chat.scrollTop}px<br>
+                Can Scroll: ${chat.scrollHeight > chat.clientHeight ? '✅ YES' : '❌ NO'}<br>
+                Scrollbar Visible: ${chat.scrollHeight > chat.clientHeight ? '✅ YES' : '❌ NO'}
+            `;
+        }
+        
+        document.getElementById('chat').addEventListener('scroll', updateInfo);
+        
+        updateInfo();
+    </script>
+</body>
+</html>
+

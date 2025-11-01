@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCopilot-IDE Loading</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e1e1e 0%, #2d2d30 100%);
+            color: #d4d4d4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .splash-container {
+            text-align: center;
+            max-width: 500px;
+            padding: 40px;
+        }
+
+        .logo {
+            font-size: 48px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, #007acc, #00d4aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        .tagline {
+            font-size: 18px;
+            color: #888;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        .loading-bar {
+            width: 300px;
+            height: 4px;
+            background: #333;
+            border-radius: 2px;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .loading-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #007acc, #00d4aa);
+            border-radius: 2px;
+            animation: loading 3s ease-in-out infinite;
+        }
+
+        .loading-text {
+            font-size: 14px;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        .features {
+            margin-top: 30px;
+            text-align: left;
+            font-size: 14px;
+            color: #888;
+        }
+
+        .features ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .features li {
+            margin: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .features li::before {
+            content: "✓";
+            color: #00d4aa;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 20px rgba(0, 122, 204, 0.5);
+            }
+            to {
+                text-shadow: 0 0 30px rgba(0, 212, 170, 0.8);
+            }
+        }
+
+        @keyframes loading {
+            0% {
+                width: 0%;
+                transform: translateX(-100%);
+            }
+            50% {
+                width: 100%;
+                transform: translateX(0%);
+            }
+            100% {
+                width: 100%;
+                transform: translateX(100%);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="splash-container">
+        <div class="logo">MyCopilot-IDE</div>
+        <div class="tagline">Professional IDE with Built-in Compilers</div>
+        
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+        
+        <div class="loading-text">Initializing IDE components...</div>
+        
+        <div class="features">
+            <ul>
+                <li>Built-in compilers for 36+ languages</li>
+                <li>Complete offline functionality</li>
+                <li>VS Code-level features</li>
+                <li>AI-powered code assistance</li>
+                <li>No external dependencies</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Simulate loading progress
+        let progress = 0;
+        const progressBar = document.querySelector('.loading-progress');
+        const loadingText = document.querySelector('.loading-text');
+        
+        const loadingSteps = [
+            'Loading core modules...',
+            'Initializing compiler system...',
+            'Setting up AI integrations...',
+            'Preparing user interface...',
+            'Almost ready...'
+        ];
+        
+        let currentStep = 0;
+        
+        const loadingInterval = setInterval(() => {
+            if (currentStep < loadingSteps.length) {
+                loadingText.textContent = loadingSteps[currentStep];
+                currentStep++;
+            }
+        }, 600);
+        
+        // Clean up when window closes
+        window.addEventListener('beforeunload', () => {
+            clearInterval(loadingInterval);
+        });
+    </script>
+</body>
+</html>

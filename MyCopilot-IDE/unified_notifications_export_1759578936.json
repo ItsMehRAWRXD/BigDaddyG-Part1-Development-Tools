@@ -1,0 +1,390 @@
+{
+  "export_timestamp": "2025-10-04T07:55:36.456211",
+  "statistics": {
+    "total_sent": 17,
+    "by_level": {
+      "info": 5,
+      "warning": 6,
+      "error": 5,
+      "success": 1
+    },
+    "by_target": {
+      "all": 17
+    },
+    "dismissed_auto": 1,
+    "dismissed_manual": 15,
+    "actions_triggered": 1,
+    "active_count": 1,
+    "ide_panel_active": true,
+    "timers_active": 1
+  },
+  "active_notifications": [
+    {
+      "id": "notif_1759578936456_16",
+      "message": "Export test",
+      "level": "NotificationLevel.INFO",
+      "target": "NotificationTarget.ALL",
+      "source": "System",
+      "timestamp": "2025-10-04 07:55:36.456073",
+      "auto_dismiss": true,
+      "dismiss_time": 5,
+      "actions": [],
+      "persistent": false,
+      "metadata": {}
+    }
+  ],
+  "notification_history": [
+    {
+      "id": "notif_1759578933769_0",
+      "message": "Test info notification",
+      "level": "NotificationLevel.INFO",
+      "target": "NotificationTarget.ALL",
+      "source": "System",
+      "timestamp": "2025-10-04 07:55:33.769136",
+      "auto_dismiss": true,
+      "dismiss_time": 5,
+      "actions": [],
+      "persistent": false,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1759578933769_1",
+      "message": "Test warning notification",
+      "level": "NotificationLevel.WARNING",
+      "target": "NotificationTarget.ALL",
+      "source": "System",
+      "timestamp": "2025-10-04 07:55:33.769857",
+      "auto_dismiss": true,
+      "dismiss_time": 8,
+      "actions": [],
+      "persistent": false,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1759578933770_2",
+      "message": "Test error notification",
+      "level": "NotificationLevel.ERROR",
+      "target": "NotificationTarget.ALL",
+      "source": "System",
+      "timestamp": "2025-10-04 07:55:33.770084",
+      "auto_dismiss": false,
+      "dismiss_time": 0,
+      "actions": [],
+      "persistent": true,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1759578933770_3",
+      "message": "Test success notification",
+      "level": "NotificationLevel.SUCCESS",
+      "target": "NotificationTarget.ALL",
+      "source": "System",
+      "timestamp": "2025-10-04 07:55:33.770183",
+      "auto_dismiss": true,
+      "dismiss_time": 3,
+      "actions": [],
+      "persistent": false,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1759578933770_4",
+      "message": "Test notification with action",
+      "level": "NotificationLevel.WARNING",
+      "target": "NotificationTarget.ALL",
+      "source": "System",
+      "timestamp": "2025-10-04 07:55:33.770690",
+      "auto_dismiss": true,
+      "dismiss_time": 8,
+      "actions": [
+        {
+          "id": "test",
+          "label": "Test Action",
+          "callback": "<function NotificationSystemTests.test_notification_with_actions.<locals>.test_action at 0x0000015AAD9A7C40>",
+          "style": "primary"
+        }
+      ],
+      "persistent": false,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1759578933771_5",
+      "message": "Auto-dismiss test",
+      "level": "NotificationLevel.INFO",
+      "target": "NotificationTarget.ALL",
+      "source": "System",
+      "timestamp": "2025-10-04 07:55:33.771026",
+      "auto_dismiss": true,
+      "dismiss_time": 1,
+      "actions": [],
+      "persistent": false,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1759578935771_6",
+      "message": "Persistent error",
+      "level": "NotificationLevel.ERROR",
+      "target": "NotificationTarget.ALL",
+      "source": "System",
+      "timestamp": "2025-10-04 07:55:35.771583",
+      "auto_dismiss": false,
+      "dismiss_time": 0,
+      "actions": [],
+      "persistent": true,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1759578935771_7",
+      "message": "Manual dismiss test",
+      "level": "NotificationLevel.WARNING",
+      "target": "NotificationTarget.ALL",
+      "source": "System",
+      "timestamp": "2025-10-04 07:55:35.771874",
+      "auto_dismiss": true,
+      "dismiss_time": 8,
+      "actions": [],
+      "persistent": false,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1759578935772_8",
+      "message": "Recommended fixes available: Test problem",
+      "level": "NotificationLevel.WARNING",
+      "target": "NotificationTarget.ALL",
+      "source": "AI Assistant",
+      "timestamp": "2025-10-04 07:55:35.772282",
+      "auto_dismiss": false,
+      "dismiss_time": 8,
+      "actions": [
+        {
+          "id": "fix_0",
+          "label": "Apply: Fix 1",
+          "callback": "<function UnifiedNotificationSystem.recommendFix.<locals>.<lambda> at 0x0000015AAB748AE0>",
+          "style": "primary"
+        },
+        {
+          "id": "fix_1",
+          "label": "Apply: Fix 2",
+          "callback": "<function UnifiedNotificationSystem.recommendFix.<locals>.<lambda> at 0x0000015AAD9A7B00>",
+          "style": "primary"
+        },
+        {
+          "id": "fix_2",
+          "label": "Apply: Fix 3",
+          "callback": "<function UnifiedNotificationSystem.recommendFix.<locals>.<lambda> at 0x0000015AAD9A7CE0>",
+          "style": "primary"
+        },
+        {
+          "id": "view_all",
+          "label": "View All Recommendations",
+          "callback": "<function UnifiedNotificationSystem.recommendFix.<locals>.<lambda> at 0x0000015AAD9A7D80>",
+          "style": "secondary"
+        }
+      ],
+      "persistent": true,
+      "metadata": {
+        "recommendations": [
+          "Fix 1",
+          "Fix 2",
+          "Fix 3"
+        ],
+        "problem": "Test problem"
+      }
+    },
+    {
+      "id": "notif_1759578935772_9",
+      "message": "Compiler Error: Test compiler error",
+      "level": "NotificationLevel.ERROR",
+      "target": "NotificationTarget.ALL",
+      "source": "Compiler",
+      "timestamp": "2025-10-04 07:55:35.772523",
+      "auto_dismiss": false,
+      "dismiss_time": 0,
+      "actions": [
+        {
+          "id": "fix_-4554938037721865232",
+          "label": "Check the error message carefu...",
+          "callback": "<function CompilerNotificationIntegration.handle_compiler_error.<locals>.create_fix_action.<locals>.fix_action at 0x0000015AAD9A7EC0>",
+          "style": "primary"
+        },
+        {
+          "id": "fix_763936876148686433",
+          "label": "Verify file syntax and structu...",
+          "callback": "<function CompilerNotificationIntegration.handle_compiler_error.<locals>.create_fix_action.<locals>.fix_action at 0x0000015AAD9A7F60>",
+          "style": "primary"
+        },
+        {
+          "id": "fix_-9121245743699468011",
+          "label": "Check for missing dependencies",
+          "callback": "<function CompilerNotificationIntegration.handle_compiler_error.<locals>.create_fix_action.<locals>.fix_action at 0x0000015AAD9B8040>",
+          "style": "primary"
+        },
+        {
+          "id": "view_all_fixes",
+          "label": "View All Fixes",
+          "callback": "<function CompilerNotificationIntegration.handle_compiler_error.<locals>.<lambda> at 0x0000015AAD9B80E0>",
+          "style": "primary"
+        }
+      ],
+      "persistent": true,
+      "metadata": {
+        "error_type": "generic_error",
+        "file_path": null,
+        "line_number": null,
+        "language": "cpp",
+        "all_suggestions": [
+          "Check the error message carefully",
+          "Verify file syntax and structure",
+          "Check for missing dependencies",
+          "Review recent changes"
+        ]
+      }
+    },
+    {
+      "id": "notif_1759578935772_10",
+      "message": "Save Failed: Permission denied",
+      "level": "NotificationLevel.ERROR",
+      "target": "NotificationTarget.ALL",
+      "source": "File System",
+      "timestamp": "2025-10-04 07:55:35.772683",
+      "auto_dismiss": false,
+      "dismiss_time": 0,
+      "actions": [
+        {
+          "id": "retry",
+          "label": "Retry Save",
+          "callback": "<function CompilerNotificationIntegration.handle_save_failure.<locals>.retry_save at 0x0000015AAD9A7E20>",
+          "style": "primary"
+        },
+        {
+          "id": "save_as",
+          "label": "Save As...",
+          "callback": "<function CompilerNotificationIntegration.handle_save_failure.<locals>.save_as at 0x0000015AAD9B8180>",
+          "style": "primary"
+        },
+        {
+          "id": "permissions",
+          "label": "Check Permissions",
+          "callback": "<function CompilerNotificationIntegration.handle_save_failure.<locals>.check_permissions at 0x0000015AAD9B8220>",
+          "style": "primary"
+        },
+        {
+          "id": "info",
+          "label": "File Info",
+          "callback": "<function CompilerNotificationIntegration.handle_save_failure.<locals>.show_file_info at 0x0000015AAD9B82C0>",
+          "style": "primary"
+        }
+      ],
+      "persistent": true,
+      "metadata": {
+        "file_path": "test.py",
+        "error_type": "save_failure",
+        "error_message": "Permission denied"
+      }
+    },
+    {
+      "id": "notif_1759578935772_11",
+      "message": "Missing dependency: requests (Install with: pip install requests)",
+      "level": "NotificationLevel.WARNING",
+      "target": "NotificationTarget.ALL",
+      "source": "Python Runtime",
+      "timestamp": "2025-10-04 07:55:35.772822",
+      "auto_dismiss": false,
+      "dismiss_time": 8,
+      "actions": [
+        {
+          "id": "install",
+          "label": "Install",
+          "callback": "<function CompilerNotificationIntegration.handle_dependency_error.<locals>.install_dependency at 0x0000015AAD9B8360>",
+          "style": "primary"
+        },
+        {
+          "id": "check",
+          "label": "Check Installation",
+          "callback": "<function CompilerNotificationIntegration.handle_dependency_error.<locals>.check_installation at 0x0000015AAD9B8400>",
+          "style": "primary"
+        },
+        {
+          "id": "docs",
+          "label": "Documentation",
+          "callback": "<function CompilerNotificationIntegration.handle_dependency_error.<locals>.show_docs at 0x0000015AAD9B84A0>",
+          "style": "primary"
+        }
+      ],
+      "persistent": true,
+      "metadata": {
+        "dependency": "requests",
+        "language": "python",
+        "install_command": "pip install requests"
+      }
+    },
+    {
+      "id": "notif_1759578935954_12",
+      "message": "IDE panel test",
+      "level": "NotificationLevel.INFO",
+      "target": "NotificationTarget.ALL",
+      "source": "System",
+      "timestamp": "2025-10-04 07:55:35.954757",
+      "auto_dismiss": true,
+      "dismiss_time": 5,
+      "actions": [],
+      "persistent": false,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1759578936455_13",
+      "message": "Stats test 1",
+      "level": "NotificationLevel.INFO",
+      "target": "NotificationTarget.ALL",
+      "source": "System",
+      "timestamp": "2025-10-04 07:55:36.455335",
+      "auto_dismiss": true,
+      "dismiss_time": 5,
+      "actions": [],
+      "persistent": false,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1759578936455_14",
+      "message": "Stats test 2",
+      "level": "NotificationLevel.WARNING",
+      "target": "NotificationTarget.ALL",
+      "source": "System",
+      "timestamp": "2025-10-04 07:55:36.455570",
+      "auto_dismiss": true,
+      "dismiss_time": 8,
+      "actions": [],
+      "persistent": false,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1759578936455_15",
+      "message": "Stats test 3",
+      "level": "NotificationLevel.ERROR",
+      "target": "NotificationTarget.ALL",
+      "source": "System",
+      "timestamp": "2025-10-04 07:55:36.455825",
+      "auto_dismiss": false,
+      "dismiss_time": 0,
+      "actions": [],
+      "persistent": true,
+      "metadata": {}
+    },
+    {
+      "id": "notif_1759578936456_16",
+      "message": "Export test",
+      "level": "NotificationLevel.INFO",
+      "target": "NotificationTarget.ALL",
+      "source": "System",
+      "timestamp": "2025-10-04 07:55:36.456073",
+      "auto_dismiss": true,
+      "dismiss_time": 5,
+      "actions": [],
+      "persistent": false,
+      "metadata": {}
+    }
+  ],
+  "configuration": {
+    "log_file": "D:\\unified_notifications.log",
+    "config_file": "D:\\unified-config.json"
+  }
+}

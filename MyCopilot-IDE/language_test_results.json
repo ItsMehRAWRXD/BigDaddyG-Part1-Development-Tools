@@ -1,0 +1,47 @@
+[
+  {
+    "name": "C (GCC)",
+    "status": "PASS",
+    "output": "C works!"
+  },
+  {
+    "name": "C++ (G++)",
+    "status": "PASS",
+    "output": "C++ works!"
+  },
+  {
+    "name": "Rust",
+    "status": "PASS",
+    "output": "Rust works!"
+  },
+  {
+    "name": "Go",
+    "status": "PASS",
+    "output": "Go works!"
+  },
+  {
+    "name": "C# (.NET)",
+    "status": "PASS",
+    "output": "Microsoft (R) Visual C# Compiler version 4.8.9232.0\r\r\nfor C# 5\r\nCopyright (C) Microsoft Corporation. All rights reserved.\r\r\n\r\r\nThis compiler is provided as part of the Microsoft (R) .NET Framework, but only supports language versions up to C# 5, which is no longer the latest version. For compilers that support newer versions of the C# programming language, see http://go.microsoft.com/fwlink/?LinkID=533240\r\n\r\nC# works!"
+  },
+  {
+    "name": "Java",
+    "status": "PASS",
+    "output": "Java works!"
+  },
+  {
+    "name": "Python",
+    "status": "PASS",
+    "output": "Python works!"
+  },
+  {
+    "name": "Node.js",
+    "status": "PASS",
+    "output": "Node.js works!"
+  },
+  {
+    "name": "NASM (Assembly)",
+    "status": "PASS",
+    "output": "NASM compiled successfully"
+  }
+]

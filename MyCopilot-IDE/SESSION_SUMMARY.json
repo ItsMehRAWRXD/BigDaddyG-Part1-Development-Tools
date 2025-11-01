@@ -1,0 +1,11 @@
+{
+  "timestamp": "2025-10-04T13:42:42.701Z",
+  "counts": {
+    "coreFiles": 3767,
+    "ideFiles": 464,
+    "serverFiles": 340,
+    "webFiles": 1054,
+    "aiFiles": 262,
+    "configFiles": 355
+  }
+}

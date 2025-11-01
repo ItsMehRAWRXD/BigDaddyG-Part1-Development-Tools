@@ -1,0 +1,64 @@
+{
+  "languages": {
+    "javascript": {
+      "extensions": [".js", ".mjs"],
+      "compiler": "node",
+      "compilerArgs": [],
+      "syntax": {
+        "comments": { "line": "//", "block": ["/*", "*/"] },
+        "strings": ["\"", "'", "`"],
+        "keywords": ["function", "const", "let", "var", "if", "else", "for", "while", "return", "class", "import", "export"]
+      },
+      "execution": {
+        "command": "node",
+        "args": ["{file}"]
+      }
+    },
+    "python": {
+      "extensions": [".py"],
+      "compiler": "python",
+      "compilerArgs": ["-m", "py_compile"],
+      "syntax": {
+        "comments": { "line": "#", "block": ["\"\"\"", "\"\"\""] },
+        "strings": ["\"", "'"],
+        "keywords": ["def", "class", "if", "else", "elif", "for", "while", "return", "import", "from", "try", "except"]
+      },
+      "execution": {
+        "command": "python",
+        "args": ["{file}"]
+      }
+    },
+    "powershell": {
+      "extensions": [".ps1"],
+      "compiler": "powershell",
+      "compilerArgs": ["-NoProfile", "-Command", "Test-Path"],
+      "syntax": {
+        "comments": { "line": "#", "block": ["<#", "#>"] },
+        "strings": ["\"", "'"],
+        "keywords": ["function", "param", "if", "else", "foreach", "while", "return", "class"]
+      },
+      "execution": {
+        "command": "powershell",
+        "args": ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", "{file}"]
+      }
+    },
+    "bash": {
+      "extensions": [".sh"],
+      "compiler": "bash",
+      "compilerArgs": ["-n"],
+      "syntax": {
+        "comments": { "line": "#" },
+        "strings": ["\"", "'"],
+        "keywords": ["if", "then", "else", "fi", "for", "while", "do", "done", "function"]
+      },
+      "execution": {
+        "command": "bash",
+        "args": ["{file}"]
+      }
+    }
+  },
+  "meta": {
+    "version": "1.0",
+    "description": "Data-driven compiler registry for meta-compilation"
+  }
+}

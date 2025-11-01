@@ -1,0 +1,32 @@
+{
+  "name": "PowerShell Module",
+  "description": "A PowerShell module template with MyCopilot++ AI integration",
+  "version": "1.0.0",
+  "language": "powershell",
+  "type": "module",
+  "files": [
+    {
+      "name": "{PROJECT_NAME}.psm1",
+      "template": "module_template.psm1"
+    },
+    {
+      "name": "{PROJECT_NAME}.psd1",
+      "template": "manifest_template.psd1"
+    },
+    {
+      "name": "README.md",
+      "template": "readme_template.md"
+    },
+    {
+      "name": "Tests\\{PROJECT_NAME}.Tests.ps1",
+      "template": "test_template.ps1"
+    }
+  ],
+  "buildSystem": "powershell",
+  "dependencies": [],
+  "settings": {
+    "powershellVersion": "5.1",
+    "compatiblePSEditions": ["Desktop", "Core"],
+    "author": "MyCopilot++ AI"
+  }
+}

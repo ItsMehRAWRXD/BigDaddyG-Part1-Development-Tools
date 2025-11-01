@@ -1,0 +1,130 @@
+﻿{
+    "summary":  {
+                    "failed":  0,
+                    "warnings":  1,
+                    "total":  11,
+                    "passed":  10
+                },
+    "recommendations":  [
+                            "Address warnings for optimal performance",
+                            "Replace hardcoded values with environment variables",
+                            "Install Node.js and run npm install",
+                            "Configure .env file with real API keys",
+                            "Run integration tests"
+                        ],
+    "timestamp":  "2025-10-03T01:50:25.413Z",
+    "components":  {
+                       "environment_config":  {
+                                                  "status":  "PASSED",
+                                                  "message":  "Environment configuration found",
+                                                  "details":  [
+                                                                  ".env.example exists"
+                                                              ]
+                                              },
+                       "api_key_manager.js":  {
+                                                  "status":  "PASSED",
+                                                  "fileSize":  15532,
+                                                  "message":  "api_key_manager.js verified",
+                                                  "lines":  480,
+                                                  "details":  [
+                                                                  "Contains real code",
+                                                                  "Has error handling",
+                                                                  "Has security measures"
+                                                              ]
+                                              },
+                       "database.js":  {
+                                           "status":  "PASSED",
+                                           "fileSize":  8565,
+                                           "message":  "database.js verified",
+                                           "lines":  265,
+                                           "details":  [
+                                                           "Contains real code",
+                                                           "Has error handling",
+                                                           "Has security measures"
+                                                       ]
+                                       },
+                       "stripe-integration.js":  {
+                                                     "status":  "PASSED",
+                                                     "fileSize":  10461,
+                                                     "message":  "stripe-integration.js verified",
+                                                     "lines":  307,
+                                                     "details":  [
+                                                                     "Contains real code",
+                                                                     "Has error handling",
+                                                                     "Has security measures"
+                                                                 ]
+                                                 },
+                       "error_handler.js":  {
+                                                "status":  "PASSED",
+                                                "fileSize":  14400,
+                                                "message":  "error_handler.js verified",
+                                                "lines":  425,
+                                                "details":  [
+                                                                "Contains real code",
+                                                                "Has error handling"
+                                                            ]
+                                            },
+                       "api-endpoints.js":  {
+                                                "status":  "PASSED",
+                                                "fileSize":  22982,
+                                                "message":  "api-endpoints.js verified",
+                                                "lines":  668,
+                                                "details":  [
+                                                                "Contains real code",
+                                                                "Has error handling"
+                                                            ]
+                                            },
+                       "kimi_api_enhanced.js":  {
+                                                    "status":  "PASSED",
+                                                    "fileSize":  12165,
+                                                    "message":  "kimi_api_enhanced.js verified",
+                                                    "lines":  379,
+                                                    "details":  [
+                                                                    "Contains real code",
+                                                                    "Has error handling"
+                                                                ]
+                                                },
+                       "local-asset-loader.js":  {
+                                                     "status":  "PASSED",
+                                                     "fileSize":  14808,
+                                                     "message":  "local-asset-loader.js verified",
+                                                     "lines":  442,
+                                                     "details":  [
+                                                                     "Contains real code",
+                                                                     "Has error handling"
+                                                                 ]
+                                                 },
+                       "hardcoded_values":  {
+                                                "status":  "WARNING",
+                                                "message":  "3 potential issues found",
+                                                "details":  [
+                                                                "ai-copilot-server.js contains Bearer tokens",
+                                                                "ai-copilot-server-optimized.js contains potential API keys",
+                                                                "ai-copilot-server-optimized.js contains Bearer tokens"
+                                                            ]
+                                            },
+                       "ai-copilot-server.js":  {
+                                                    "status":  "PASSED",
+                                                    "fileSize":  10826,
+                                                    "message":  "ai-copilot-server.js verified",
+                                                    "lines":  292,
+                                                    "details":  [
+                                                                    "Contains real code",
+                                                                    "Has error handling",
+                                                                    "Has security measures"
+                                                                ]
+                                                },
+                       "ai-copilot-server-optimized.js":  {
+                                                              "status":  "PASSED",
+                                                              "fileSize":  28280,
+                                                              "message":  "ai-copilot-server-optimized.js verified",
+                                                              "lines":  778,
+                                                              "details":  [
+                                                                              "Contains real code",
+                                                                              "Has error handling",
+                                                                              "Has security measures"
+                                                                          ]
+                                                          }
+                   },
+    "overallStatus":  "WARNING"
+}

@@ -1,0 +1,741 @@
+/**
+ * Critical Features CSS
+ * Styles for Search, Git, and Debugger panels
+ */
+
+/* ==================== SHARED PANEL STYLES ==================== */
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: #2d2d30;
+    border-bottom: 1px solid #3c3c3c;
+}
+
+.panel-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #ccc;
+    text-transform: uppercase;
+}
+
+.panel-close {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.panel-close:hover {
+    background: #444;
+    color: #fff;
+}
+
+/* ==================== SEARCH PANEL ==================== */
+
+.search-panel {
+    width: 0;
+    background: #252526;
+    border-left: 1px solid #3c3c3c;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: width 0.3s;
+}
+
+.search-panel.show {
+    width: 350px;
+}
+
+.search-inputs {
+    padding: 12px;
+    border-bottom: 1px solid #3c3c3c;
+}
+
+.search-input-group {
+    margin-bottom: 8px;
+    display: flex;
+    gap: 4px;
+}
+
+.search-text-input {
+    flex: 1;
+    padding: 6px 8px;
+    background: #3c3c3c;
+    border: 1px solid #555;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 13px;
+    outline: none;
+}
+
+.search-text-input:focus {
+    border-color: #007acc;
+}
+
+.search-action-btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0e639c;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    cursor: pointer;
+}
+
+.search-action-btn:hover {
+    background: #1177bb;
+}
+
+.search-options {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.search-options label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #ccc;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.search-results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: #2d2d30;
+    border-bottom: 1px solid #3c3c3c;
+    font-size: 12px;
+    color: #ccc;
+}
+
+.small-action-btn {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.small-action-btn:hover {
+    background: #37373d;
+    color: #fff;
+}
+
+.search-results-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 0;
+}
+
+.search-loading,
+.search-no-results,
+.search-error {
+    padding: 24px;
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+}
+
+.search-error {
+    color: #f48771;
+}
+
+.search-file-group {
+    margin-bottom: 8px;
+}
+
+.search-file-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.search-file-header:hover {
+    background: #2a2d2e;
+}
+
+.search-file-name {
+    flex: 1;
+    color: #ccc;
+    font-size: 13px;
+}
+
+.search-file-count {
+    padding: 2px 6px;
+    background: #094771;
+    border-radius: 10px;
+    font-size: 11px;
+    color: #fff;
+}
+
+.search-file-matches {
+    padding-left: 28px;
+}
+
+.search-match {
+    display: flex;
+    gap: 8px;
+    padding: 4px 12px;
+    cursor: pointer;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 12px;
+}
+
+.search-match:hover {
+    background: #2a2d2e;
+}
+
+.search-line-number {
+    color: #858585;
+    min-width: 40px;
+    text-align: right;
+}
+
+.search-line-content {
+    color: #d4d4d4;
+}
+
+.search-line-content mark {
+    background: #ffa50080;
+    color: #fff;
+    padding: 0 2px;
+}
+
+/* ==================== GIT PANEL ==================== */
+
+.git-panel {
+    width: 0;
+    background: #252526;
+    border-right: 1px solid #3c3c3c;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: width 0.3s;
+}
+
+.git-panel.show {
+    width: 300px;
+}
+
+.git-toolbar {
+    display: flex;
+    gap: 4px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #3c3c3c;
+}
+
+.git-action-btn {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.git-action-btn:hover {
+    background: #37373d;
+    color: #fff;
+}
+
+.git-branch-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #2d2d30;
+    border-bottom: 1px solid #3c3c3c;
+    color: #ccc;
+    font-size: 13px;
+}
+
+.git-commit-section {
+    padding: 12px;
+    border-bottom: 1px solid #3c3c3c;
+}
+
+.git-commit-input {
+    width: 100%;
+    min-height: 60px;
+    padding: 8px;
+    background: #3c3c3c;
+    border: 1px solid #555;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 13px;
+    font-family: 'Segoe UI', sans-serif;
+    resize: vertical;
+    outline: none;
+}
+
+.git-commit-input:focus {
+    border-color: #007acc;
+}
+
+.git-commit-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.git-commit-btn {
+    flex: 1;
+    padding: 8px 12px;
+    background: #0e639c;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.git-commit-btn:hover {
+    background: #1177bb;
+}
+
+.git-changes-header,
+.git-staged-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: #2d2d30;
+    border-bottom: 1px solid #3c3c3c;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ccc;
+}
+
+.git-changes-list,
+.git-staged-list {
+    overflow-y: auto;
+    max-height: 300px;
+}
+
+.git-no-changes {
+    padding: 24px;
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+}
+
+.git-file-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-bottom: 1px solid #2d2d30;
+}
+
+.git-file-item:hover {
+    background: #2a2d2e;
+}
+
+.git-file-status {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.status-modified {
+    background: #1e90ff40;
+    color: #1e90ff;
+}
+
+.status-added {
+    background: #00ff0040;
+    color: #00ff00;
+}
+
+.status-deleted {
+    background: #ff000040;
+    color: #ff0000;
+}
+
+.status-untracked {
+    background: #ffa50040;
+    color: #ffa500;
+}
+
+.status-renamed {
+    background: #ff00ff40;
+    color: #ff00ff;
+}
+
+.status-conflict {
+    background: #ff000080;
+    color: #fff;
+}
+
+.git-file-path {
+    flex: 1;
+    color: #d4d4d4;
+    font-size: 13px;
+    cursor: pointer;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.git-file-path:hover {
+    text-decoration: underline;
+}
+
+.git-file-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.git-file-action-btn {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.git-file-action-btn:hover {
+    background: #37373d;
+    color: #fff;
+}
+
+/* ==================== DEBUGGER PANEL ==================== */
+
+.debugger-panel {
+    width: 0;
+    background: #252526;
+    border-left: 1px solid #3c3c3c;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: width 0.3s;
+}
+
+.debugger-panel.show {
+    width: 350px;
+}
+
+.debug-controls {
+    display: flex;
+    gap: 4px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #3c3c3c;
+    flex-wrap: wrap;
+}
+
+.debug-control-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    background: #0e639c;
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.debug-control-btn:hover:not(:disabled) {
+    background: #1177bb;
+}
+
+.debug-control-btn:disabled {
+    background: #3c3c3c;
+    color: #888;
+    cursor: not-allowed;
+}
+
+.debug-divider {
+    width: 1px;
+    background: #555;
+    margin: 0 4px;
+}
+
+.debug-tabs {
+    display: flex;
+    border-bottom: 1px solid #3c3c3c;
+}
+
+.debug-tab {
+    flex: 1;
+    padding: 8px 12px;
+    text-align: center;
+    font-size: 12px;
+    color: #ccc;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+}
+
+.debug-tab:hover {
+    background: #2a2d2e;
+}
+
+.debug-tab.active {
+    color: #fff;
+    border-bottom-color: #007acc;
+}
+
+.debug-content {
+    display: none;
+    flex-direction: column;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.debug-content.active {
+    display: flex;
+}
+
+.debug-section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 12px;
+    background: #2d2d30;
+    border-bottom: 1px solid #3c3c3c;
+    font-size: 12px;
+    font-weight: 600;
+    color: #ccc;
+}
+
+.debug-action-btn {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.debug-action-btn:hover {
+    background: #37373d;
+    color: #fff;
+}
+
+.debug-empty {
+    padding: 24px;
+    text-align: center;
+    color: #888;
+    font-size: 13px;
+}
+
+/* Variables */
+.debug-variables-list {
+    padding: 8px 0;
+}
+
+.debug-variable-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-bottom: 1px solid #2d2d30;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 12px;
+}
+
+.debug-var-name {
+    color: #9cdcfe;
+    min-width: 100px;
+}
+
+.debug-var-type {
+    color: #4ec9b0;
+    font-size: 11px;
+}
+
+.debug-var-value {
+    color: #ce9178;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Watch */
+.debug-watch-list {
+    padding: 8px 0;
+}
+
+.debug-watch-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-bottom: 1px solid #2d2d30;
+    font-family: 'Consolas', 'Monaco', monospace;
+    font-size: 12px;
+}
+
+.debug-watch-expr {
+    color: #9cdcfe;
+    min-width: 120px;
+}
+
+.debug-watch-value {
+    color: #ce9178;
+    flex: 1;
+}
+
+.debug-watch-remove {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.debug-watch-remove:hover {
+    background: #444;
+    color: #f48771;
+}
+
+/* Call Stack */
+.debug-callstack-list {
+    padding: 8px 0;
+}
+
+.debug-stack-frame {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 12px;
+    border-bottom: 1px solid #2d2d30;
+    cursor: pointer;
+}
+
+.debug-stack-frame:hover {
+    background: #2a2d2e;
+}
+
+.debug-frame-function {
+    color: #dcdcaa;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.debug-frame-location {
+    color: #888;
+    font-size: 11px;
+    font-family: 'Consolas', 'Monaco', monospace;
+}
+
+/* Breakpoints */
+.debug-breakpoints-list {
+    padding: 8px 0;
+}
+
+.debug-breakpoint-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-bottom: 1px solid #2d2d30;
+}
+
+.debug-bp-location {
+    flex: 1;
+    color: #d4d4d4;
+    font-size: 12px;
+    font-family: 'Consolas', 'Monaco', monospace;
+    cursor: pointer;
+}
+
+.debug-bp-location:hover {
+    text-decoration: underline;
+}
+
+.debug-bp-remove {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    border-radius: 2px;
+}
+
+.debug-bp-remove:hover {
+    background: #444;
+    color: #f48771;
+}
+
+/* Editor Decorations */
+.debug-breakpoint-line {
+    background: rgba(255, 0, 0, 0.1);
+}
+
+.debug-breakpoint-glyph {
+    background: #e51400;
+    border-radius: 50%;
+    width: 10px;
+    height: 10px;
+    margin-left: 3px;
+}
+
+.debug-current-line {
+    background: rgba(255, 255, 0, 0.2);
+}
+
+.debug-current-line-glyph {
+    background: #ffff00;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent;
+    border-right: 6px solid transparent;
+    border-top: 10px solid #ffff00;
+    margin-left: 4px;
+}
+

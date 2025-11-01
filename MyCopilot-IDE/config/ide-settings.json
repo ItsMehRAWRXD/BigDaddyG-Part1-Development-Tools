@@ -1,0 +1,50 @@
+{
+  "Performance": {
+    "ide.performance.thread_pool": 8,
+    "ide.performance.gc_mode": "Optimized",
+    "ide.performance.cache_size": "512MB",
+    "ide.performance.max_memory": "2GB",
+    "ide.compiler.optimization": "Maximum"
+  },
+  "CodeGeneration": {
+    "codegen.syntax_highlight": true,
+    "codegen.realtime_validation": true,
+    "codegen.autocomplete": true,
+    "codegen.default_language": "cpp",
+    "codegen.error_detection": true,
+    "codegen.smart_indent": true
+  },
+  "AI": {
+    "ai.fallback.mode": "Always",
+    "ai.auto_switch.threshold": 3,
+    "ai.concurrent.max": 4,
+    "ai.bigdaddyg.enabled": true,
+    "ai.response.timeout": 5000,
+    "ai.agents.count": 6
+  },
+  "Development": {
+    "dev.verbose_logging": false,
+    "dev.live_preview": true,
+    "dev.auto_format": true,
+    "dev.debug_mode": false,
+    "dev.performance_metrics": true,
+    "dev.hot_reload": true
+  },
+  "Stability": {
+    "stability.resource_monitoring": true,
+    "stability.auto_save": true,
+    "stability.crash_prevention": true,
+    "stability.memory_leak_detection": true,
+    "stability.backup_frequency": 300,
+    "stability.error_recovery": "Automatic"
+  },
+  "Interface": {
+    "ui.command_palette": true,
+    "ui.font_size": 12,
+    "ui.minimap": true,
+    "ui.status_bar": true,
+    "ui.breadcrumbs": true,
+    "ui.theme": "Dark",
+    "ui.line_numbers": true
+  }
+}

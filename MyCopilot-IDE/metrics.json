@@ -1,0 +1,1670 @@
+{
+  "system.initialization_success_rate": {
+    "values": [
+      {
+        "timestamp": 1760780207534,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780299899,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780488477,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782649517,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782763323,
+        "value": 1
+      }
+    ],
+    "count": 5,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "model.trainer.initialized": {
+    "values": [
+      {
+        "timestamp": 1760780207646,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300010,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780488583,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782649629,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782763437,
+        "value": 1
+      }
+    ],
+    "count": 5,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.local_model_trainer.startup_time": {
+    "values": [
+      {
+        "timestamp": 1760780207646,
+        "value": 111
+      },
+      {
+        "timestamp": 1760780300011,
+        "value": 110
+      },
+      {
+        "timestamp": 1760780488584,
+        "value": 106
+      },
+      {
+        "timestamp": 1760782649629,
+        "value": 111
+      },
+      {
+        "timestamp": 1760782763438,
+        "value": 113
+      }
+    ],
+    "count": 5,
+    "avg": 110.2,
+    "max": 113,
+    "min": 106
+  },
+  "model.compiler.initialized": {
+    "values": [
+      {
+        "timestamp": 1760780207801,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300164,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780488740,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782649785,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782763592,
+        "value": 1
+      }
+    ],
+    "count": 5,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.model_compiler.startup_time": {
+    "values": [
+      {
+        "timestamp": 1760780207802,
+        "value": 155
+      },
+      {
+        "timestamp": 1760780300164,
+        "value": 153
+      },
+      {
+        "timestamp": 1760780488741,
+        "value": 155
+      },
+      {
+        "timestamp": 1760782649786,
+        "value": 156
+      },
+      {
+        "timestamp": 1760782763593,
+        "value": 155
+      }
+    ],
+    "count": 5,
+    "avg": 154.8,
+    "max": 156,
+    "min": 153
+  },
+  "system.ui_framework.initialized": {
+    "values": [
+      {
+        "timestamp": 1760780207865,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300223,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780488809,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782649848,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782763655,
+        "value": 1
+      }
+    ],
+    "count": 5,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.ui_framework.startup_time": {
+    "values": [
+      {
+        "timestamp": 1760780207865,
+        "value": 62
+      },
+      {
+        "timestamp": 1760780300224,
+        "value": 58
+      },
+      {
+        "timestamp": 1760780488810,
+        "value": 69
+      },
+      {
+        "timestamp": 1760782649849,
+        "value": 61
+      },
+      {
+        "timestamp": 1760782763655,
+        "value": 61
+      }
+    ],
+    "count": 5,
+    "avg": 62.2,
+    "max": 69,
+    "min": 58
+  },
+  "system.package_manager.initialized": {
+    "values": [
+      {
+        "timestamp": 1760780207927,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300284,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780488867,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782649911,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782763717,
+        "value": 1
+      }
+    ],
+    "count": 5,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.package_manager.startup_time": {
+    "values": [
+      {
+        "timestamp": 1760780207927,
+        "value": 61
+      },
+      {
+        "timestamp": 1760780300285,
+        "value": 60
+      },
+      {
+        "timestamp": 1760780488868,
+        "value": 56
+      },
+      {
+        "timestamp": 1760782649912,
+        "value": 62
+      },
+      {
+        "timestamp": 1760782763718,
+        "value": 61
+      }
+    ],
+    "count": 5,
+    "avg": 60,
+    "max": 62,
+    "min": 56
+  },
+  "ide.initialized": {
+    "values": [
+      {
+        "timestamp": 1760780208131,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300499,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489071,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650114,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782763920,
+        "value": 1
+      }
+    ],
+    "count": 5,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.ide.startup_time": {
+    "values": [
+      {
+        "timestamp": 1760780208131,
+        "value": 203
+      },
+      {
+        "timestamp": 1760780300500,
+        "value": 214
+      },
+      {
+        "timestamp": 1760780489072,
+        "value": 203
+      },
+      {
+        "timestamp": 1760782650114,
+        "value": 202
+      },
+      {
+        "timestamp": 1760782763921,
+        "value": 203
+      }
+    ],
+    "count": 5,
+    "avg": 205,
+    "max": 214,
+    "min": 202
+  },
+  "system.quill_editor.initialized": {
+    "values": [
+      {
+        "timestamp": 1760780208192,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300561,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489133,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650178,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782763985,
+        "value": 1
+      }
+    ],
+    "count": 5,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.quill_editor.startup_time": {
+    "values": [
+      {
+        "timestamp": 1760780208192,
+        "value": 59
+      },
+      {
+        "timestamp": 1760780300561,
+        "value": 61
+      },
+      {
+        "timestamp": 1760780489134,
+        "value": 62
+      },
+      {
+        "timestamp": 1760782650179,
+        "value": 64
+      },
+      {
+        "timestamp": 1760782763985,
+        "value": 64
+      }
+    ],
+    "count": 5,
+    "avg": 62,
+    "max": 64,
+    "min": 59
+  },
+  "system.build_system.initialized": {
+    "values": [
+      {
+        "timestamp": 1760780208255,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300622,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489197,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650241,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764047,
+        "value": 1
+      }
+    ],
+    "count": 5,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.build_system.startup_time": {
+    "values": [
+      {
+        "timestamp": 1760780208255,
+        "value": 62
+      },
+      {
+        "timestamp": 1760780300623,
+        "value": 61
+      },
+      {
+        "timestamp": 1760780489197,
+        "value": 63
+      },
+      {
+        "timestamp": 1760782650242,
+        "value": 62
+      },
+      {
+        "timestamp": 1760782764047,
+        "value": 61
+      }
+    ],
+    "count": 5,
+    "avg": 61.8,
+    "max": 63,
+    "min": 61
+  },
+  "system.monitoring.initialized": {
+    "values": [
+      {
+        "timestamp": 1760780208317,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300684,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489258,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650304,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764109,
+        "value": 1
+      }
+    ],
+    "count": 5,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.monitoring.startup_time": {
+    "values": [
+      {
+        "timestamp": 1760780208318,
+        "value": 61
+      },
+      {
+        "timestamp": 1760780300684,
+        "value": 60
+      },
+      {
+        "timestamp": 1760780489259,
+        "value": 60
+      },
+      {
+        "timestamp": 1760782650305,
+        "value": 61
+      },
+      {
+        "timestamp": 1760782764110,
+        "value": 61
+      }
+    ],
+    "count": 5,
+    "avg": 60.6,
+    "max": 61,
+    "min": 60
+  },
+  "system.deployment.initialized": {
+    "values": [
+      {
+        "timestamp": 1760780208381,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300744,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489322,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650365,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764172,
+        "value": 1
+      }
+    ],
+    "count": 5,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.deployment.startup_time": {
+    "values": [
+      {
+        "timestamp": 1760780208382,
+        "value": 63
+      },
+      {
+        "timestamp": 1760780300745,
+        "value": 59
+      },
+      {
+        "timestamp": 1760780489323,
+        "value": 63
+      },
+      {
+        "timestamp": 1760782650366,
+        "value": 61
+      },
+      {
+        "timestamp": 1760782764173,
+        "value": 62
+      }
+    ],
+    "count": 5,
+    "avg": 61.6,
+    "max": 63,
+    "min": 59
+  },
+  "system.aws_integration.initialized": {
+    "values": [
+      {
+        "timestamp": 1760780208441,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300807,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489385,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650430,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764234,
+        "value": 1
+      }
+    ],
+    "count": 5,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.aws_integration.startup_time": {
+    "values": [
+      {
+        "timestamp": 1760780208442,
+        "value": 60
+      },
+      {
+        "timestamp": 1760780300807,
+        "value": 62
+      },
+      {
+        "timestamp": 1760780489386,
+        "value": 62
+      },
+      {
+        "timestamp": 1760782650430,
+        "value": 63
+      },
+      {
+        "timestamp": 1760782764234,
+        "value": 61
+      }
+    ],
+    "count": 5,
+    "avg": 61.6,
+    "max": 63,
+    "min": 60
+  },
+  "system.database.initialized": {
+    "values": [
+      {
+        "timestamp": 1760780208505,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300867,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489448,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650494,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764298,
+        "value": 1
+      }
+    ],
+    "count": 5,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.database.startup_time": {
+    "values": [
+      {
+        "timestamp": 1760780208506,
+        "value": 63
+      },
+      {
+        "timestamp": 1760780300867,
+        "value": 59
+      },
+      {
+        "timestamp": 1760780489448,
+        "value": 62
+      },
+      {
+        "timestamp": 1760782650494,
+        "value": 63
+      },
+      {
+        "timestamp": 1760782764299,
+        "value": 63
+      }
+    ],
+    "count": 5,
+    "avg": 62,
+    "max": 63,
+    "min": 59
+  },
+  "system.testing_framework.initialized": {
+    "values": [
+      {
+        "timestamp": 1760780208569,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300928,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489508,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650558,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764361,
+        "value": 1
+      }
+    ],
+    "count": 5,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.testing_framework.startup_time": {
+    "values": [
+      {
+        "timestamp": 1760780208570,
+        "value": 64
+      },
+      {
+        "timestamp": 1760780300928,
+        "value": 60
+      },
+      {
+        "timestamp": 1760780489509,
+        "value": 60
+      },
+      {
+        "timestamp": 1760782650558,
+        "value": 63
+      },
+      {
+        "timestamp": 1760782764362,
+        "value": 63
+      }
+    ],
+    "count": 5,
+    "avg": 62,
+    "max": 64,
+    "min": 60
+  },
+  "system.local_model_trainer.healthy": {
+    "values": [
+      {
+        "timestamp": 1760780208571,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780238623,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300930,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780330963,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780360965,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780390975,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780420987,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489510,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650559,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782680601,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782710615,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764363,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782794394,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782824399,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782854406,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782884414,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782914415,
+        "value": 1
+      }
+    ],
+    "count": 17,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.model_compiler.healthy": {
+    "values": [
+      {
+        "timestamp": 1760780208572,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780238623,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300930,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780330963,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780360965,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780390976,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780420988,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489510,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650560,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782680601,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782710616,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764364,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782794394,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782824400,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782854406,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782884415,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782914416,
+        "value": 1
+      }
+    ],
+    "count": 17,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.ide.healthy": {
+    "values": [
+      {
+        "timestamp": 1760780208572,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780238624,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300931,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780330964,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780360966,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780390976,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780420989,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489511,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650561,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782680602,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782710616,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764364,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782794395,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782824401,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782854407,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782884415,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782914416,
+        "value": 1
+      }
+    ],
+    "count": 17,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.quill_editor.healthy": {
+    "values": [
+      {
+        "timestamp": 1760780208573,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780238624,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300931,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780330965,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780360966,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780390977,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780420989,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489512,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650561,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782680602,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782710617,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764365,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782794396,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782824402,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782854408,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782884416,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782914417,
+        "value": 1
+      }
+    ],
+    "count": 17,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.aws_integration.healthy": {
+    "values": [
+      {
+        "timestamp": 1760780208573,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780238625,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300932,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780330965,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780360967,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780390977,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780420990,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489512,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650562,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782680603,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782710618,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764365,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782794396,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782824402,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782854408,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782884417,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782914418,
+        "value": 1
+      }
+    ],
+    "count": 17,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.database.healthy": {
+    "values": [
+      {
+        "timestamp": 1760780208574,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780238625,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300933,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780330966,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780360967,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780390978,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780420990,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489513,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650562,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782680604,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782710618,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764366,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782794397,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782824403,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782854409,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782884417,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782914419,
+        "value": 1
+      }
+    ],
+    "count": 17,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.ui_framework.healthy": {
+    "values": [
+      {
+        "timestamp": 1760780208574,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780238626,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300933,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780330966,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780360968,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780390978,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780420991,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489513,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650563,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782680604,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782710619,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764366,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782794398,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782824404,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782854409,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782884418,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782914419,
+        "value": 1
+      }
+    ],
+    "count": 17,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.package_manager.healthy": {
+    "values": [
+      {
+        "timestamp": 1760780208575,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780238626,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300934,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780330967,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780360969,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780390979,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780420992,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489514,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650564,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782680605,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782710619,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764367,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782794398,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782824404,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782854410,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782884419,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782914420,
+        "value": 1
+      }
+    ],
+    "count": 17,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.testing_framework.healthy": {
+    "values": [
+      {
+        "timestamp": 1760780208576,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780238627,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300934,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780330968,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780360969,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780390980,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780420992,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489515,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650564,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782680605,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782710620,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764368,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782794399,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782824405,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782854411,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782884419,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782914421,
+        "value": 1
+      }
+    ],
+    "count": 17,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.build_system.healthy": {
+    "values": [
+      {
+        "timestamp": 1760780208576,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780238627,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300935,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780330968,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780360970,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780390980,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780420993,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489515,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650565,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782680606,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782710621,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764368,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782794400,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782824406,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782854411,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782884420,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782914421,
+        "value": 1
+      }
+    ],
+    "count": 17,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.deployment.healthy": {
+    "values": [
+      {
+        "timestamp": 1760780208577,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780238627,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300936,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780330969,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780360970,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780390981,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780420993,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489516,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650565,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782680607,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782710621,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764369,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782794400,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782824408,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782854412,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782884421,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782914422,
+        "value": 1
+      }
+    ],
+    "count": 17,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.monitoring.healthy": {
+    "values": [
+      {
+        "timestamp": 1760780208577,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780238628,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780300936,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780330969,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780360971,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780390981,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780420994,
+        "value": 1
+      },
+      {
+        "timestamp": 1760780489516,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782650566,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782680607,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782710622,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782764370,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782794401,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782824408,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782854413,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782884421,
+        "value": 1
+      },
+      {
+        "timestamp": 1760782914423,
+        "value": 1
+      }
+    ],
+    "count": 17,
+    "avg": 1,
+    "max": 1,
+    "min": 1
+  },
+  "system.health_percentage": {
+    "values": [
+      {
+        "timestamp": 1760780208578,
+        "value": 100
+      },
+      {
+        "timestamp": 1760780300937,
+        "value": 100
+      },
+      {
+        "timestamp": 1760780489517,
+        "value": 100
+      },
+      {
+        "timestamp": 1760782650567,
+        "value": 100
+      },
+      {
+        "timestamp": 1760782764370,
+        "value": 100
+      }
+    ],
+    "count": 5,
+    "avg": 100,
+    "max": 100,
+    "min": 100
+  },
+  "system.startup_time": {
+    "values": [
+      {
+        "timestamp": 1760780208579,
+        "value": 1053
+      },
+      {
+        "timestamp": 1760780300938,
+        "value": 1045
+      },
+      {
+        "timestamp": 1760780489518,
+        "value": 1047
+      },
+      {
+        "timestamp": 1760782650568,
+        "value": 1056
+      },
+      {
+        "timestamp": 1760782764371,
+        "value": 1054
+      }
+    ],
+    "count": 5,
+    "avg": 1051,
+    "max": 1056,
+    "min": 1045
+  }
+}

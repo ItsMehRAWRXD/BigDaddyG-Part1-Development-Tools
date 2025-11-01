@@ -1,0 +1,42 @@
+{
+  "totalRequests": 21,
+  "modelStats": {
+    "your-custom-model_error": {
+      "model": "your-custom-model",
+      "task": "error",
+      "requests": 5,
+      "successes": 0,
+      "totalResponseTime": 0,
+      "totalOutputLength": 0,
+      "lastUpdated": "2025-10-19T05:44:55.256Z"
+    },
+    "mock-model_analyze": {
+      "model": "mock-model",
+      "task": "analyze",
+      "requests": 1,
+      "successes": 1,
+      "totalResponseTime": 19,
+      "totalOutputLength": 207,
+      "lastUpdated": "2025-10-18T17:28:00.469Z"
+    },
+    "mock-model_generate": {
+      "model": "mock-model",
+      "task": "generate",
+      "requests": 1,
+      "successes": 1,
+      "totalResponseTime": 0,
+      "totalOutputLength": 179,
+      "lastUpdated": "2025-10-19T05:45:04.206Z"
+    },
+    "mock-model_explain": {
+      "model": "mock-model",
+      "task": "explain",
+      "requests": 1,
+      "successes": 1,
+      "totalResponseTime": 1,
+      "totalOutputLength": 176,
+      "lastUpdated": "2025-10-19T05:57:48.702Z"
+    }
+  },
+  "savedAt": "2025-10-19T05:57:48.702Z"
+}

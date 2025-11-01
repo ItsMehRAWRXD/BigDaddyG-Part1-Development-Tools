@@ -1,0 +1,65 @@
+{
+  "timestamp": "2025-10-04 08:18:47",
+  "base_directory": "D:\\portable_toolchains",
+  "summary": {
+    "total_toolchains": 3,
+    "successful_toolchains": 3,
+    "success_rate": 100.0
+  },
+  "toolchains": [
+    {
+      "name": "gcc",
+      "toolchain_type": "ToolchainType.GCC",
+      "version": "unknown",
+      "source_path": "D:\\portable_toolchains\\sources\\gcc",
+      "portable_path": "D:\\portable_toolchains\\builds\\gcc",
+      "build_status": "BuildStatus.SUCCESS",
+      "executable_path": "D:\\portable_toolchains\\builds\\gcc\\gcc.exe",
+      "dependencies": [],
+      "build_time": 0.006311893463134766,
+      "size_mb": 10.835835456848145,
+      "details": {
+        "build_time": 0.006311893463134766,
+        "size_mb": 10.835835456848145,
+        "executable_path": "D:\\portable_toolchains\\builds\\gcc\\gcc.exe",
+        "launcher_script": "D:\\portable_toolchains\\builds\\gcc\\launch_gcc.bat"
+      }
+    },
+    {
+      "name": "clang",
+      "toolchain_type": "ToolchainType.CLANG",
+      "version": "unknown",
+      "source_path": "D:\\portable_toolchains\\sources\\clang",
+      "portable_path": "D:\\portable_toolchains\\builds\\clang",
+      "build_status": "BuildStatus.SUCCESS",
+      "executable_path": "D:\\portable_toolchains\\builds\\clang\\clang.exe",
+      "dependencies": [],
+      "build_time": 0.06637310981750488,
+      "size_mb": 216.66176319122314,
+      "details": {
+        "build_time": 0.06637310981750488,
+        "size_mb": 216.66176319122314,
+        "executable_path": "D:\\portable_toolchains\\builds\\clang\\clang.exe",
+        "launcher_script": "D:\\portable_toolchains\\builds\\clang\\launch_clang.bat"
+      }
+    },
+    {
+      "name": "node",
+      "toolchain_type": "ToolchainType.NODE",
+      "version": "v24.9.0",
+      "source_path": "D:\\portable_toolchains\\sources\\node",
+      "portable_path": "D:\\portable_toolchains\\builds\\node",
+      "build_status": "BuildStatus.SUCCESS",
+      "executable_path": "D:\\portable_toolchains\\builds\\node\\node.exe",
+      "dependencies": [],
+      "build_time": 1.1153717041015625,
+      "size_mb": 98.0874195098877,
+      "details": {
+        "build_time": 1.1153717041015625,
+        "size_mb": 98.0874195098877,
+        "executable_path": "D:\\portable_toolchains\\builds\\node\\node.exe",
+        "launcher_script": "D:\\portable_toolchains\\builds\\node\\launch_node.bat"
+      }
+    }
+  ]
+}

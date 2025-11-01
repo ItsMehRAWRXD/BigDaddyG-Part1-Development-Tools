@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Phase 1 Advanced Features Test</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1e1e1e; color: #0f0; }
+        .test { margin: 10px 0; padding: 10px; background: #2d2d2d; border-left: 4px solid #0f0; }
+        .pass { border-left-color: #0f0; }
+        .fail { border-left-color: #f00; color: #f00; }
+        h1 { color: #ff9900; }
+        .summary { margin-top: 20px; padding: 15px; background: #2d2d2d; border: 2px solid #ff9900; }
+    </style>
+</head>
+<body>
+    <h1>Phase 1 Advanced Features - Test Results</h1>
+    <div id="results"></div>
+    <div class="summary" id="summary"></div>
+
+    <script src="mycopilot-plus-plus-ide/js/tools/dependencyMonitor.js"></script>
+    <script src="mycopilot-plus-plus-ide/js/security/securityScanner.js"></script>
+    <script src="mycopilot-plus-plus-ide/js/tools/projectTemplates.js"></script>
+    <script src="mycopilot-plus-plus-ide/js/tools/apiDocGenerator.js"></script>
+    <script src="mycopilot-plus-plus-ide/js/tools/performancePredictor.js"></script>
+    <script src="mycopilot-plus-plus-ide/js/tools/codeReviewLearning.js"></script>
+    <script src="mycopilot-plus-plus-ide/js/tools/licenseManager.js"></script>
+    <script src="mycopilot-plus-plus-ide/js/tools/architectureSuggestions.js"></script>
+
+    <script>
+        const results = document.getElementById('results');
+        const summary = document.getElementById('summary');
+        let passed = 0;
+        let failed = 0;
+
+        function test(name, fn) {
+            try {
+                fn();
+                results.innerHTML += `<div class="test pass">✓ ${name}</div>`;
+                passed++;
+            } catch (e) {
+                results.innerHTML += `<div class="test fail">✗ ${name}: ${e.message}</div>`;
+                failed++;
+            }
+        }
+
+        // Test 1: Dependency Monitor
+        test('DependencyMonitor class exists', () => {
+            if (typeof DependencyMonitor === 'undefined') throw new Error('Not loaded');
+            const dm = new DependencyMonitor({ fileManager: {} });
+            if (!dm.checkProject) throw new Error('Missing checkProject method');
+        });
+
+        // Test 2: Security Scanner
+        test('SecurityScanner class exists', () => {
+            if (typeof SecurityScanner === 'undefined') throw new Error('Not loaded');
+            const ss = new SecurityScanner({});
+            if (!ss.scanFile) throw new Error('Missing scanFile method');
+        });
+
+        // Test 3: Project Templates
+        test('ProjectTemplates class exists', () => {
+            if (typeof ProjectTemplates === 'undefined') throw new Error('Not loaded');
+            const pt = new ProjectTemplates({ fileManager: {} });
+            const templates = pt.listTemplates();
+            if (templates.length !== 7) throw new Error(`Expected 7 templates, got ${templates.length}`);
+        });
+
+        // Test 4: API Doc Generator
+        test('ApiDocGenerator class exists', () => {
+            if (typeof ApiDocGenerator === 'undefined') throw new Error('Not loaded');
+            const api = new ApiDocGenerator({ fileManager: {} });
+            if (!api.generateDocs) throw new Error('Missing generateDocs method');
+        });
+
+        // Test 5: Performance Predictor
+        test('PerformancePredictor class exists', () => {
+            if (typeof PerformancePredictor === 'undefined') throw new Error('Not loaded');
+            const pp = new PerformancePredictor({});
+            if (!pp.analyzeCode) throw new Error('Missing analyzeCode method');
+        });
+
+        // Test 6: Code Review Learning
+        test('CodeReviewLearning class exists', () => {
+            if (typeof CodeReviewLearning === 'undefined') throw new Error('Not loaded');
+            const crl = new CodeReviewLearning({});
+            if (!crl.reviewCode) throw new Error('Missing reviewCode method');
+        });
+
+        // Test 7: License Manager
+        test('LicenseManager class exists', () => {
+            if (typeof LicenseManager === 'undefined') throw new Error('Not loaded');
+            const lm = new LicenseManager({ fileManager: {} });
+            if (!lm.scanProject) throw new Error('Missing scanProject method');
+        });
+
+        // Test 8: Architecture Suggestions
+        test('ArchitectureSuggestions class exists', () => {
+            if (typeof ArchitectureSuggestions === 'undefined') throw new Error('Not loaded');
+            const as = new ArchitectureSuggestions({ fileManager: {} });
+            if (!as.analyzeProject) throw new Error('Missing analyzeProject method');
+        });
+
+        // Summary
+        const total = passed + failed;
+        const percentage = Math.round((passed / total) * 100);
+        summary.innerHTML = `
+            <h2>Test Summary</h2>
+            <div>Total Tests: ${total}</div>
+            <div style="color: #0f0;">Passed: ${passed}</div>
+            <div style="color: ${failed > 0 ? '#f00' : '#0f0'};">Failed: ${failed}</div>
+            <div style="font-size: 24px; margin-top: 10px;">Success Rate: ${percentage}%</div>
+            <div style="margin-top: 10px; color: ${percentage === 100 ? '#0f0' : '#ff9900'};">
+                ${percentage === 100 ? '✓ ALL TESTS PASSED - Phase 1 COMPLETE' : '⚠ Some tests failed'}
+            </div>
+        `;
+    </script>
+</body>
+</html>

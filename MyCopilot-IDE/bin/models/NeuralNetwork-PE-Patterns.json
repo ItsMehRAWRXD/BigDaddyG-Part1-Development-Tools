@@ -1,0 +1,33 @@
+﻿{
+    "learning_rate":  0.001,
+    "accuracy":  0.98340606411611942,
+    "layers":  [
+                   {
+                       "neurons":  256,
+                       "activation":  "relu",
+                       "type":  "input"
+                   },
+                   {
+                       "neurons":  128,
+                       "activation":  "relu",
+                       "type":  "hidden"
+                   },
+                   {
+                       "neurons":  64,
+                       "activation":  "relu",
+                       "type":  "hidden"
+                   },
+                   {
+                       "neurons":  32,
+                       "activation":  "sigmoid",
+                       "type":  "output"
+                   }
+               ],
+    "biases":  [
+
+               ],
+    "weights":  [
+
+                ],
+    "epochs":  1000
+}

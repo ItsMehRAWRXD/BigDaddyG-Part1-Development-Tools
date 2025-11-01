@@ -1,0 +1,43 @@
+{
+  "custom_models": {
+    "custom-agentic-coder": {
+      "path": "models\\custom-agentic-coder.gguf",
+      "type": "gguf",
+      "features": [
+        "pattern_generation",
+        "reversed_languages",
+        "advanced_algorithms"
+      ],
+      "description": "Custom agentic coding model",
+      "languages": [
+        "cpp",
+        "javascript",
+        "python",
+        "rust",
+        "go"
+      ]
+    }
+  },
+  "built_in_models": {
+    "codellama": {
+      "languages": [
+        "cpp",
+        "javascript",
+        "python",
+        "rust",
+        "go"
+      ],
+      "description": "Code Llama model via built-in algorithms",
+      "features": [
+        "llama_style",
+        "pattern_based"
+      ]
+    }
+  },
+  "settings": {
+    "max_pattern_value": 68,
+    "reversed_languages": true,
+    "reversed_includes": true,
+    "advanced_algorithms": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "Components": {
+    "GoCompiler": true,
+    "IDE": true,
+    "HandCraftedPE": true
+  },
+  "VerifiedWorking": true,
+  "ExitCodeSupport": true,
+  "Name": "Omega Working Toolchain",
+  "BuildDate": "2025-10-13 12:19:16",
+  "TestedLanguages": [
+    "Go"
+  ],
+  "Version": "1.0.0"
+}

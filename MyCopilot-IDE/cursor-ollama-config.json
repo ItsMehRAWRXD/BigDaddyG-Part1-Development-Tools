@@ -1,0 +1,138 @@
+{
+  "name": "Local Ollama Models",
+  "description": "Configuration for connecting Cursor to local Ollama models",
+  "version": "1.0.0",
+  "settings": {
+    "ai.provider": "custom",
+    "ai.customProvider": {
+      "baseUrl": "http://localhost:11438",
+      "apiKey": "ollama-local",
+      "models": [
+        {
+          "id": "llama2",
+          "name": "Llama 2",
+          "description": "Meta's Llama 2 model via Ollama",
+          "maxTokens": 4096,
+          "temperature": 0.7
+        },
+        {
+          "id": "llama3.2",
+          "name": "Llama 3.2",
+          "description": "Meta's Llama 3.2 model via Ollama",
+          "maxTokens": 4096,
+          "temperature": 0.7
+        },
+        {
+          "id": "qwen2.5",
+          "name": "Qwen 2.5",
+          "description": "Alibaba's Qwen 2.5 model via Ollama",
+          "maxTokens": 4096,
+          "temperature": 0.7
+        },
+        {
+          "id": "phi3",
+          "name": "Phi 3",
+          "description": "Microsoft's Phi 3 model via Ollama",
+          "maxTokens": 4096,
+          "temperature": 0.7
+        },
+        {
+          "id": "mistral",
+          "name": "Mistral",
+          "description": "Mistral AI model via Ollama",
+          "maxTokens": 4096,
+          "temperature": 0.7
+        },
+        {
+          "id": "codellama",
+          "name": "Code Llama",
+          "description": "Meta's Code Llama model via Ollama",
+          "maxTokens": 4096,
+          "temperature": 0.3
+        },
+        {
+          "id": "qwen2.5-coder",
+          "name": "Qwen 2.5 Coder",
+          "description": "Alibaba's Qwen 2.5 Coder model via Ollama",
+          "maxTokens": 4096,
+          "temperature": 0.3
+        },
+        {
+          "id": "deepseek-coder",
+          "name": "DeepSeek Coder",
+          "description": "DeepSeek's Coder model via Ollama",
+          "maxTokens": 4096,
+          "temperature": 0.3
+        },
+        {
+          "id": "your-custom-model",
+          "name": "Your Custom Model",
+          "description": "Custom model trained on your codebase via Ollama",
+          "maxTokens": 4096,
+          "temperature": 0.7
+        },
+        {
+          "id": "bigdaddyg-assembly",
+          "name": "BigDaddyG Assembly Model",
+          "description": "Pure assembly model for reverse engineering",
+          "maxTokens": 4096,
+          "temperature": 0.3
+        },
+        {
+          "id": "bigdaddyg-ensemble",
+          "name": "BigDaddyG Ensemble Model",
+          "description": "Ensemble model combining multiple capabilities",
+          "maxTokens": 4096,
+          "temperature": 0.5
+        },
+        {
+          "id": "bigdaddyg-pe",
+          "name": "BigDaddyG PE Model",
+          "description": "PE analysis and generation model",
+          "maxTokens": 4096,
+          "temperature": 0.3
+        },
+        {
+          "id": "bigdaddyg-reverse",
+          "name": "BigDaddyG Reverse Model",
+          "description": "Reverse engineering and analysis model",
+          "maxTokens": 4096,
+          "temperature": 0.3
+        }
+      ]
+    },
+    "ai.defaultModel": "qwen2.5-coder",
+    "ai.enableCodeCompletion": true,
+    "ai.enableChat": true,
+    "ai.enableInlineCompletion": true,
+    "ai.maxTokens": 4096,
+    "ai.temperature": 0.7,
+    "ai.timeout": 300000,
+    "ai.retryAttempts": 3,
+    "ai.retryDelay": 1000
+  },
+  "endpoints": {
+    "chat": "/v1/chat/completions",
+    "completion": "/v1/completions",
+    "models": "/v1/models",
+    "health": "/health"
+  },
+  "features": {
+    "streaming": true,
+    "contextManagement": true,
+    "codeCompletion": true,
+    "chat": true,
+    "inlineCompletion": true
+  },
+  "requirements": {
+    "ollama": {
+      "version": ">=0.1.0",
+      "port": 11434,
+      "status": "required"
+    },
+    "node": {
+      "version": ">=16.0.0",
+      "status": "required"
+    }
+  }
+}

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>IDE Test - Minimal</title>
+    <style>
+        body { background: #1e1e1e; color: #fff; font-family: Arial; padding: 20px; }
+        .status { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .ok { background: #28a745; }
+        .error { background: #dc3545; }
+        button { background: #007acc; color: #fff; border: none; padding: 10px 20px; margin: 5px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>IDE Loading Test</h1>
+    <div id="status"></div>
+    <button onclick="testPhases()">Test Phase Sidebars</button>
+    <div id="results"></div>
+
+    <script src="js/community/communitySidebar.js"></script>
+    <script src="js/ai/automationSidebar.js"></script>
+    <script src="js/cloud/cloudSidebar.js"></script>
+    <script src="js/packages/packageTestingSidebar.js"></script>
+    <script src="js/polish/polishSidebar.js"></script>
+    <script src="js/enterprise/enterpriseSidebar.js"></script>
+    <script src="js/advanced/advancedSidebar.js"></script>
+
+    <script>
+        const status = document.getElementById('status');
+        const results = document.getElementById('results');
+        
+        const classes = [
+            'CommunitySidebar',
+            'AutomationSidebar',
+            'CloudSidebar',
+            'PackageTestingSidebar',
+            'PolishSidebar',
+            'EnterpriseSidebar',
+            'AdvancedSidebar'
+        ];
+        
+        let html = '<h2>Class Loading Status:</h2>';
+        classes.forEach(cls => {
+            const exists = typeof window[cls] !== 'undefined';
+            html += `<div class="status ${exists ? 'ok' : 'error'}">${cls}: ${exists ? 'LOADED' : 'MISSING'}</div>`;
+        });
+        status.innerHTML = html;
+        
+        function testPhases() {
+            results.innerHTML = '<h2>Testing Phase Sidebars:</h2>';
+            classes.forEach(cls => {
+                try {
+                    const instance = new window[cls]({ addAIMessage: () => {} });
+                    results.innerHTML += `<div class="status ok">${cls}: Created successfully</div>`;
+                } catch (e) {
+                    results.innerHTML += `<div class="status error">${cls}: ${e.message}</div>`;
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,712 @@
+{
+  "export_timestamp": "2025-10-04T07:41:04.759105",
+  "dashboard": {
+    "timestamp": "2025-10-04T07:41:04.759107",
+    "system_status": "OPERATIONAL",
+    "notifications": {
+      "total_sent": 7,
+      "active_warnings": 3,
+      "recommendations_available": 7
+    },
+    "recommendations": {
+      "total_analyses": 4,
+      "successful_fixes": 0,
+      "success_rate": 0.0
+    },
+    "integration": {
+      "total_processed": 4,
+      "last_processed": "2025-10-04T07:41:04.759087"
+    },
+    "recent_activity": [
+      {
+        "timestamp": "2025-10-04T07:41:04.757783",
+        "error_message": "ModuleNotFoundError: No module named 'requests'",
+        "analysis": {
+          "timestamp": "2025-10-04T07:41:04.757121",
+          "error_message": "ModuleNotFoundError: No module named 'requests'",
+          "file_path": null,
+          "problem_type": "dependency_issues",
+          "recommendations": [
+            {
+              "type": "RecommendationType.QUICK_FIX",
+              "priority": "RecommendationPriority.HIGH",
+              "title": "Install missing dependency",
+              "description": "Install the required package or check import paths",
+              "steps": [
+                "Run npm install <package-name>",
+                "Check package.json dependencies",
+                "Verify import/require statements",
+                "Clear node_modules and reinstall"
+              ],
+              "code_examples": [
+                "npm install requests\n# or\npip install requests"
+              ]
+            },
+            {
+              "type": "RecommendationType.BEST_PRACTICE",
+              "priority": "RecommendationPriority.MEDIUM",
+              "title": "Use exact version numbers",
+              "description": "Pin dependency versions for stability",
+              "steps": [
+                "Update package.json with exact versions",
+                "Use package-lock.json",
+                "Consider using yarn for better dependency management"
+              ]
+            }
+          ],
+          "confidence_score": 0.3,
+          "quick_fixes": [
+            {
+              "type": "RecommendationType.QUICK_FIX",
+              "priority": "RecommendationPriority.HIGH",
+              "title": "Install missing dependency",
+              "description": "Install the required package or check import paths",
+              "steps": [
+                "Run npm install <package-name>",
+                "Check package.json dependencies",
+                "Verify import/require statements",
+                "Clear node_modules and reinstall"
+              ],
+              "code_examples": [
+                "npm install requests\n# or\npip install requests"
+              ]
+            }
+          ],
+          "best_practices": [
+            {
+              "type": "RecommendationType.BEST_PRACTICE",
+              "priority": "RecommendationPriority.MEDIUM",
+              "title": "Use exact version numbers",
+              "description": "Pin dependency versions for stability",
+              "steps": [
+                "Update package.json with exact versions",
+                "Use package-lock.json",
+                "Consider using yarn for better dependency management"
+              ]
+            }
+          ],
+          "optimizations": [],
+          "security_concerns": []
+        },
+        "notifications_sent": [
+          "1759578064757"
+        ],
+        "comprehensive_report": "\n=== AI RECOMMENDATION REPORT ===\nProblem: ModuleNotFoundError: No module named 'requests'\nType: dependency_issues\nConfidence: 0.30\nTimestamp: 2025-10-04T07:41:04.757121\n\nQUICK FIXES (1):\n\n1. Install missing dependency (Priority: high)\n   Install the required package or check import paths\n   Steps:\n     - Run npm install <package-name>\n     - Check package.json dependencies\n     - Verify import/require statements\n     - Clear node_modules and reinstall\n   Examples: npm install requests\n# or\npip install requests\n\nBEST PRACTICES (1):\n1. Use exact version numbers\n   Pin dependency versions for stability\n\n=== END REPORT ===",
+        "processing_time": 1759578064.7577848
+      },
+      {
+        "timestamp": "2025-10-04T07:41:04.757947",
+        "error_message": "SyntaxError: Unexpected token '{' at line 15",
+        "analysis": {
+          "timestamp": "2025-10-04T07:41:04.757796",
+          "error_message": "SyntaxError: Unexpected token '{' at line 15",
+          "file_path": null,
+          "problem_type": "syntax_errors",
+          "recommendations": [
+            {
+              "type": "RecommendationType.QUICK_FIX",
+              "priority": "RecommendationPriority.HIGH",
+              "title": "Fix syntax error",
+              "description": "Check for missing semicolons, brackets, or quotes",
+              "steps": [
+                "Use IDE auto-format feature",
+                "Check for matching brackets/parentheses",
+                "Verify string quote consistency",
+                "Look for typos in keywords"
+              ],
+              "code_examples": [
+                "// Fix missing semicolon\nconsole.log('Hello')\n// Should be:\nconsole.log('Hello');"
+              ]
+            }
+          ],
+          "confidence_score": 0.6,
+          "quick_fixes": [
+            {
+              "type": "RecommendationType.QUICK_FIX",
+              "priority": "RecommendationPriority.HIGH",
+              "title": "Fix syntax error",
+              "description": "Check for missing semicolons, brackets, or quotes",
+              "steps": [
+                "Use IDE auto-format feature",
+                "Check for matching brackets/parentheses",
+                "Verify string quote consistency",
+                "Look for typos in keywords"
+              ],
+              "code_examples": [
+                "// Fix missing semicolon\nconsole.log('Hello')\n// Should be:\nconsole.log('Hello');"
+              ]
+            }
+          ],
+          "best_practices": [],
+          "optimizations": [],
+          "security_concerns": []
+        },
+        "notifications_sent": [
+          "1759578064757"
+        ],
+        "comprehensive_report": "\n=== AI RECOMMENDATION REPORT ===\nProblem: SyntaxError: Unexpected token '{' at line 15\nType: syntax_errors\nConfidence: 0.60\nTimestamp: 2025-10-04T07:41:04.757796\n\nQUICK FIXES (1):\n\n1. Fix syntax error (Priority: high)\n   Check for missing semicolons, brackets, or quotes\n   Steps:\n     - Use IDE auto-format feature\n     - Check for matching brackets/parentheses\n     - Verify string quote consistency\n     - Look for typos in keywords\n   Examples: // Fix missing semicolon\nconsole.log('Hello')\n// Should be:\nconsole.log('Hello');\n\n=== END REPORT ===",
+        "processing_time": 1759578064.7579486
+      },
+      {
+        "timestamp": "2025-10-04T07:41:04.758987",
+        "error_message": "Warning: SQL injection vulnerability in user input",
+        "analysis": {
+          "timestamp": "2025-10-04T07:41:04.757959",
+          "error_message": "Warning: SQL injection vulnerability in user input",
+          "file_path": null,
+          "problem_type": "security_issues",
+          "recommendations": [
+            {
+              "type": "RecommendationType.SECURITY",
+              "priority": "RecommendationPriority.CRITICAL",
+              "title": "Fix SQL injection vulnerability",
+              "description": "Use parameterized queries to prevent SQL injection",
+              "steps": [
+                "Replace string concatenation with parameterized queries",
+                "Validate and sanitize all user inputs",
+                "Use ORM with built-in protection",
+                "Implement proper error handling"
+              ],
+              "code_examples": [
+                "// Vulnerable:\nquery = \"SELECT * FROM users WHERE id = \" + userId\n// Secure:\nquery = \"SELECT * FROM users WHERE id = ?\"\nparams = [userId]"
+              ]
+            }
+          ],
+          "confidence_score": 0.3,
+          "quick_fixes": [],
+          "best_practices": [],
+          "optimizations": [],
+          "security_concerns": [
+            {
+              "type": "RecommendationType.SECURITY",
+              "priority": "RecommendationPriority.CRITICAL",
+              "title": "Fix SQL injection vulnerability",
+              "description": "Use parameterized queries to prevent SQL injection",
+              "steps": [
+                "Replace string concatenation with parameterized queries",
+                "Validate and sanitize all user inputs",
+                "Use ORM with built-in protection",
+                "Implement proper error handling"
+              ],
+              "code_examples": [
+                "// Vulnerable:\nquery = \"SELECT * FROM users WHERE id = \" + userId\n// Secure:\nquery = \"SELECT * FROM users WHERE id = ?\"\nparams = [userId]"
+              ]
+            }
+          ]
+        },
+        "notifications_sent": [
+          "1759578064757"
+        ],
+        "comprehensive_report": "\n=== AI RECOMMENDATION REPORT ===\nProblem: Warning: SQL injection vulnerability in user input\nType: security_issues\nConfidence: 0.30\nTimestamp: 2025-10-04T07:41:04.757959\n\nQUICK FIXES (0):\n\n\nSECURITY CONCERNS (1):\n1. Fix SQL injection vulnerability (CRITICAL)\n   Use parameterized queries to prevent SQL injection\n\n=== END REPORT ===",
+        "processing_time": 1759578064.75899
+      },
+      {
+        "timestamp": "2025-10-04T07:41:04.759087",
+        "error_message": "Performance: Slow database query taking 5+ seconds",
+        "analysis": {
+          "timestamp": "2025-10-04T07:41:04.758999",
+          "error_message": "Performance: Slow database query taking 5+ seconds",
+          "file_path": null,
+          "problem_type": "unknown",
+          "recommendations": [],
+          "confidence_score": 0.0,
+          "quick_fixes": [],
+          "best_practices": [],
+          "optimizations": [],
+          "security_concerns": []
+        },
+        "notifications_sent": [
+          "1759578064759"
+        ],
+        "comprehensive_report": "\n=== AI RECOMMENDATION REPORT ===\nProblem: Performance: Slow database query taking 5+ seconds\nType: unknown\nConfidence: 0.00\nTimestamp: 2025-10-04T07:41:04.758999\n\nQUICK FIXES (0):\n\n\n=== END REPORT ===",
+        "processing_time": 1759578064.759089
+      }
+    ]
+  },
+  "integration_log": [
+    {
+      "timestamp": "2025-10-04T07:41:04.757783",
+      "error_message": "ModuleNotFoundError: No module named 'requests'",
+      "analysis": {
+        "timestamp": "2025-10-04T07:41:04.757121",
+        "error_message": "ModuleNotFoundError: No module named 'requests'",
+        "file_path": null,
+        "problem_type": "dependency_issues",
+        "recommendations": [
+          {
+            "type": "RecommendationType.QUICK_FIX",
+            "priority": "RecommendationPriority.HIGH",
+            "title": "Install missing dependency",
+            "description": "Install the required package or check import paths",
+            "steps": [
+              "Run npm install <package-name>",
+              "Check package.json dependencies",
+              "Verify import/require statements",
+              "Clear node_modules and reinstall"
+            ],
+            "code_examples": [
+              "npm install requests\n# or\npip install requests"
+            ]
+          },
+          {
+            "type": "RecommendationType.BEST_PRACTICE",
+            "priority": "RecommendationPriority.MEDIUM",
+            "title": "Use exact version numbers",
+            "description": "Pin dependency versions for stability",
+            "steps": [
+              "Update package.json with exact versions",
+              "Use package-lock.json",
+              "Consider using yarn for better dependency management"
+            ]
+          }
+        ],
+        "confidence_score": 0.3,
+        "quick_fixes": [
+          {
+            "type": "RecommendationType.QUICK_FIX",
+            "priority": "RecommendationPriority.HIGH",
+            "title": "Install missing dependency",
+            "description": "Install the required package or check import paths",
+            "steps": [
+              "Run npm install <package-name>",
+              "Check package.json dependencies",
+              "Verify import/require statements",
+              "Clear node_modules and reinstall"
+            ],
+            "code_examples": [
+              "npm install requests\n# or\npip install requests"
+            ]
+          }
+        ],
+        "best_practices": [
+          {
+            "type": "RecommendationType.BEST_PRACTICE",
+            "priority": "RecommendationPriority.MEDIUM",
+            "title": "Use exact version numbers",
+            "description": "Pin dependency versions for stability",
+            "steps": [
+              "Update package.json with exact versions",
+              "Use package-lock.json",
+              "Consider using yarn for better dependency management"
+            ]
+          }
+        ],
+        "optimizations": [],
+        "security_concerns": []
+      },
+      "notifications_sent": [
+        "1759578064757"
+      ],
+      "comprehensive_report": "\n=== AI RECOMMENDATION REPORT ===\nProblem: ModuleNotFoundError: No module named 'requests'\nType: dependency_issues\nConfidence: 0.30\nTimestamp: 2025-10-04T07:41:04.757121\n\nQUICK FIXES (1):\n\n1. Install missing dependency (Priority: high)\n   Install the required package or check import paths\n   Steps:\n     - Run npm install <package-name>\n     - Check package.json dependencies\n     - Verify import/require statements\n     - Clear node_modules and reinstall\n   Examples: npm install requests\n# or\npip install requests\n\nBEST PRACTICES (1):\n1. Use exact version numbers\n   Pin dependency versions for stability\n\n=== END REPORT ===",
+      "processing_time": 1759578064.7577848
+    },
+    {
+      "timestamp": "2025-10-04T07:41:04.757947",
+      "error_message": "SyntaxError: Unexpected token '{' at line 15",
+      "analysis": {
+        "timestamp": "2025-10-04T07:41:04.757796",
+        "error_message": "SyntaxError: Unexpected token '{' at line 15",
+        "file_path": null,
+        "problem_type": "syntax_errors",
+        "recommendations": [
+          {
+            "type": "RecommendationType.QUICK_FIX",
+            "priority": "RecommendationPriority.HIGH",
+            "title": "Fix syntax error",
+            "description": "Check for missing semicolons, brackets, or quotes",
+            "steps": [
+              "Use IDE auto-format feature",
+              "Check for matching brackets/parentheses",
+              "Verify string quote consistency",
+              "Look for typos in keywords"
+            ],
+            "code_examples": [
+              "// Fix missing semicolon\nconsole.log('Hello')\n// Should be:\nconsole.log('Hello');"
+            ]
+          }
+        ],
+        "confidence_score": 0.6,
+        "quick_fixes": [
+          {
+            "type": "RecommendationType.QUICK_FIX",
+            "priority": "RecommendationPriority.HIGH",
+            "title": "Fix syntax error",
+            "description": "Check for missing semicolons, brackets, or quotes",
+            "steps": [
+              "Use IDE auto-format feature",
+              "Check for matching brackets/parentheses",
+              "Verify string quote consistency",
+              "Look for typos in keywords"
+            ],
+            "code_examples": [
+              "// Fix missing semicolon\nconsole.log('Hello')\n// Should be:\nconsole.log('Hello');"
+            ]
+          }
+        ],
+        "best_practices": [],
+        "optimizations": [],
+        "security_concerns": []
+      },
+      "notifications_sent": [
+        "1759578064757"
+      ],
+      "comprehensive_report": "\n=== AI RECOMMENDATION REPORT ===\nProblem: SyntaxError: Unexpected token '{' at line 15\nType: syntax_errors\nConfidence: 0.60\nTimestamp: 2025-10-04T07:41:04.757796\n\nQUICK FIXES (1):\n\n1. Fix syntax error (Priority: high)\n   Check for missing semicolons, brackets, or quotes\n   Steps:\n     - Use IDE auto-format feature\n     - Check for matching brackets/parentheses\n     - Verify string quote consistency\n     - Look for typos in keywords\n   Examples: // Fix missing semicolon\nconsole.log('Hello')\n// Should be:\nconsole.log('Hello');\n\n=== END REPORT ===",
+      "processing_time": 1759578064.7579486
+    },
+    {
+      "timestamp": "2025-10-04T07:41:04.758987",
+      "error_message": "Warning: SQL injection vulnerability in user input",
+      "analysis": {
+        "timestamp": "2025-10-04T07:41:04.757959",
+        "error_message": "Warning: SQL injection vulnerability in user input",
+        "file_path": null,
+        "problem_type": "security_issues",
+        "recommendations": [
+          {
+            "type": "RecommendationType.SECURITY",
+            "priority": "RecommendationPriority.CRITICAL",
+            "title": "Fix SQL injection vulnerability",
+            "description": "Use parameterized queries to prevent SQL injection",
+            "steps": [
+              "Replace string concatenation with parameterized queries",
+              "Validate and sanitize all user inputs",
+              "Use ORM with built-in protection",
+              "Implement proper error handling"
+            ],
+            "code_examples": [
+              "// Vulnerable:\nquery = \"SELECT * FROM users WHERE id = \" + userId\n// Secure:\nquery = \"SELECT * FROM users WHERE id = ?\"\nparams = [userId]"
+            ]
+          }
+        ],
+        "confidence_score": 0.3,
+        "quick_fixes": [],
+        "best_practices": [],
+        "optimizations": [],
+        "security_concerns": [
+          {
+            "type": "RecommendationType.SECURITY",
+            "priority": "RecommendationPriority.CRITICAL",
+            "title": "Fix SQL injection vulnerability",
+            "description": "Use parameterized queries to prevent SQL injection",
+            "steps": [
+              "Replace string concatenation with parameterized queries",
+              "Validate and sanitize all user inputs",
+              "Use ORM with built-in protection",
+              "Implement proper error handling"
+            ],
+            "code_examples": [
+              "// Vulnerable:\nquery = \"SELECT * FROM users WHERE id = \" + userId\n// Secure:\nquery = \"SELECT * FROM users WHERE id = ?\"\nparams = [userId]"
+            ]
+          }
+        ]
+      },
+      "notifications_sent": [
+        "1759578064757"
+      ],
+      "comprehensive_report": "\n=== AI RECOMMENDATION REPORT ===\nProblem: Warning: SQL injection vulnerability in user input\nType: security_issues\nConfidence: 0.30\nTimestamp: 2025-10-04T07:41:04.757959\n\nQUICK FIXES (0):\n\n\nSECURITY CONCERNS (1):\n1. Fix SQL injection vulnerability (CRITICAL)\n   Use parameterized queries to prevent SQL injection\n\n=== END REPORT ===",
+      "processing_time": 1759578064.75899
+    },
+    {
+      "timestamp": "2025-10-04T07:41:04.759087",
+      "error_message": "Performance: Slow database query taking 5+ seconds",
+      "analysis": {
+        "timestamp": "2025-10-04T07:41:04.758999",
+        "error_message": "Performance: Slow database query taking 5+ seconds",
+        "file_path": null,
+        "problem_type": "unknown",
+        "recommendations": [],
+        "confidence_score": 0.0,
+        "quick_fixes": [],
+        "best_practices": [],
+        "optimizations": [],
+        "security_concerns": []
+      },
+      "notifications_sent": [
+        "1759578064759"
+      ],
+      "comprehensive_report": "\n=== AI RECOMMENDATION REPORT ===\nProblem: Performance: Slow database query taking 5+ seconds\nType: unknown\nConfidence: 0.00\nTimestamp: 2025-10-04T07:41:04.758999\n\nQUICK FIXES (0):\n\n\n=== END REPORT ===",
+      "processing_time": 1759578064.759089
+    }
+  ],
+  "notification_history": [
+    {
+      "timestamp": "2025-10-04T07:41:04.757490",
+      "message": "Problem detected: ModuleNotFoundError: No module named 'requests'",
+      "level": "error",
+      "target": "all",
+      "source": "AI_Integration_System",
+      "recommendations": [
+        "Install missing dependency",
+        "Use exact version numbers"
+      ],
+      "metadata": {
+        "problem_type": "dependency_issues",
+        "confidence_score": 0.3,
+        "file_path": null,
+        "line_number": null
+      },
+      "id": "1759578064757"
+    },
+    {
+      "timestamp": "2025-10-04T07:41:04.757652",
+      "message": "Quick fixes available for immediate implementation",
+      "level": "recommendation",
+      "target": "ai_copilot",
+      "source": "AI_Integration_System",
+      "recommendations": [
+        "Install missing dependency: Install the required package or check import paths"
+      ],
+      "metadata": {
+        "analysis_id": "2025-10-04T07:41:04.757121"
+      },
+      "id": "1759578064757"
+    },
+    {
+      "timestamp": "2025-10-04T07:41:04.757725",
+      "message": "Best practices recommended for long-term improvement",
+      "level": "recommendation",
+      "target": "user",
+      "source": "AI_Integration_System",
+      "recommendations": [
+        "Use exact version numbers: Pin dependency versions for stability"
+      ],
+      "metadata": {
+        "analysis_id": "2025-10-04T07:41:04.757121"
+      },
+      "id": "1759578064757"
+    },
+    {
+      "timestamp": "2025-10-04T07:41:04.757819",
+      "message": "Problem detected: SyntaxError: Unexpected token '{' at line 15",
+      "level": "error",
+      "target": "all",
+      "source": "AI_Integration_System",
+      "recommendations": [
+        "Fix syntax error"
+      ],
+      "metadata": {
+        "problem_type": "syntax_errors",
+        "confidence_score": 0.6,
+        "file_path": null,
+        "line_number": null
+      },
+      "id": "1759578064757"
+    },
+    {
+      "timestamp": "2025-10-04T07:41:04.757895",
+      "message": "Quick fixes available for immediate implementation",
+      "level": "recommendation",
+      "target": "ai_copilot",
+      "source": "AI_Integration_System",
+      "recommendations": [
+        "Fix syntax error: Check for missing semicolons, brackets, or quotes"
+      ],
+      "metadata": {
+        "analysis_id": "2025-10-04T07:41:04.757796"
+      },
+      "id": "1759578064757"
+    },
+    {
+      "timestamp": "2025-10-04T07:41:04.757981",
+      "message": "Problem detected: Warning: SQL injection vulnerability in user input",
+      "level": "critical",
+      "target": "all",
+      "source": "AI_Integration_System",
+      "recommendations": [
+        "Fix SQL injection vulnerability"
+      ],
+      "metadata": {
+        "problem_type": "security_issues",
+        "confidence_score": 0.3,
+        "file_path": null,
+        "line_number": null
+      },
+      "id": "1759578064757"
+    },
+    {
+      "timestamp": "2025-10-04T07:41:04.759021",
+      "message": "Problem detected: Performance: Slow database query taking 5+ seconds",
+      "level": "info",
+      "target": "all",
+      "source": "AI_Integration_System",
+      "recommendations": [],
+      "metadata": {
+        "problem_type": "unknown",
+        "confidence_score": 0.0,
+        "file_path": null,
+        "line_number": null
+      },
+      "id": "1759578064759"
+    }
+  ],
+  "recommendation_history": [
+    {
+      "timestamp": "2025-10-04T07:41:04.757121",
+      "error_message": "ModuleNotFoundError: No module named 'requests'",
+      "file_path": null,
+      "problem_type": "dependency_issues",
+      "recommendations": [
+        {
+          "type": "RecommendationType.QUICK_FIX",
+          "priority": "RecommendationPriority.HIGH",
+          "title": "Install missing dependency",
+          "description": "Install the required package or check import paths",
+          "steps": [
+            "Run npm install <package-name>",
+            "Check package.json dependencies",
+            "Verify import/require statements",
+            "Clear node_modules and reinstall"
+          ],
+          "code_examples": [
+            "npm install requests\n# or\npip install requests"
+          ]
+        },
+        {
+          "type": "RecommendationType.BEST_PRACTICE",
+          "priority": "RecommendationPriority.MEDIUM",
+          "title": "Use exact version numbers",
+          "description": "Pin dependency versions for stability",
+          "steps": [
+            "Update package.json with exact versions",
+            "Use package-lock.json",
+            "Consider using yarn for better dependency management"
+          ]
+        }
+      ],
+      "confidence_score": 0.3,
+      "quick_fixes": [
+        {
+          "type": "RecommendationType.QUICK_FIX",
+          "priority": "RecommendationPriority.HIGH",
+          "title": "Install missing dependency",
+          "description": "Install the required package or check import paths",
+          "steps": [
+            "Run npm install <package-name>",
+            "Check package.json dependencies",
+            "Verify import/require statements",
+            "Clear node_modules and reinstall"
+          ],
+          "code_examples": [
+            "npm install requests\n# or\npip install requests"
+          ]
+        }
+      ],
+      "best_practices": [
+        {
+          "type": "RecommendationType.BEST_PRACTICE",
+          "priority": "RecommendationPriority.MEDIUM",
+          "title": "Use exact version numbers",
+          "description": "Pin dependency versions for stability",
+          "steps": [
+            "Update package.json with exact versions",
+            "Use package-lock.json",
+            "Consider using yarn for better dependency management"
+          ]
+        }
+      ],
+      "optimizations": [],
+      "security_concerns": []
+    },
+    {
+      "timestamp": "2025-10-04T07:41:04.757796",
+      "error_message": "SyntaxError: Unexpected token '{' at line 15",
+      "file_path": null,
+      "problem_type": "syntax_errors",
+      "recommendations": [
+        {
+          "type": "RecommendationType.QUICK_FIX",
+          "priority": "RecommendationPriority.HIGH",
+          "title": "Fix syntax error",
+          "description": "Check for missing semicolons, brackets, or quotes",
+          "steps": [
+            "Use IDE auto-format feature",
+            "Check for matching brackets/parentheses",
+            "Verify string quote consistency",
+            "Look for typos in keywords"
+          ],
+          "code_examples": [
+            "// Fix missing semicolon\nconsole.log('Hello')\n// Should be:\nconsole.log('Hello');"
+          ]
+        }
+      ],
+      "confidence_score": 0.6,
+      "quick_fixes": [
+        {
+          "type": "RecommendationType.QUICK_FIX",
+          "priority": "RecommendationPriority.HIGH",
+          "title": "Fix syntax error",
+          "description": "Check for missing semicolons, brackets, or quotes",
+          "steps": [
+            "Use IDE auto-format feature",
+            "Check for matching brackets/parentheses",
+            "Verify string quote consistency",
+            "Look for typos in keywords"
+          ],
+          "code_examples": [
+            "// Fix missing semicolon\nconsole.log('Hello')\n// Should be:\nconsole.log('Hello');"
+          ]
+        }
+      ],
+      "best_practices": [],
+      "optimizations": [],
+      "security_concerns": []
+    },
+    {
+      "timestamp": "2025-10-04T07:41:04.757959",
+      "error_message": "Warning: SQL injection vulnerability in user input",
+      "file_path": null,
+      "problem_type": "security_issues",
+      "recommendations": [
+        {
+          "type": "RecommendationType.SECURITY",
+          "priority": "RecommendationPriority.CRITICAL",
+          "title": "Fix SQL injection vulnerability",
+          "description": "Use parameterized queries to prevent SQL injection",
+          "steps": [
+            "Replace string concatenation with parameterized queries",
+            "Validate and sanitize all user inputs",
+            "Use ORM with built-in protection",
+            "Implement proper error handling"
+          ],
+          "code_examples": [
+            "// Vulnerable:\nquery = \"SELECT * FROM users WHERE id = \" + userId\n// Secure:\nquery = \"SELECT * FROM users WHERE id = ?\"\nparams = [userId]"
+          ]
+        }
+      ],
+      "confidence_score": 0.3,
+      "quick_fixes": [],
+      "best_practices": [],
+      "optimizations": [],
+      "security_concerns": [
+        {
+          "type": "RecommendationType.SECURITY",
+          "priority": "RecommendationPriority.CRITICAL",
+          "title": "Fix SQL injection vulnerability",
+          "description": "Use parameterized queries to prevent SQL injection",
+          "steps": [
+            "Replace string concatenation with parameterized queries",
+            "Validate and sanitize all user inputs",
+            "Use ORM with built-in protection",
+            "Implement proper error handling"
+          ],
+          "code_examples": [
+            "// Vulnerable:\nquery = \"SELECT * FROM users WHERE id = \" + userId\n// Secure:\nquery = \"SELECT * FROM users WHERE id = ?\"\nparams = [userId]"
+          ]
+        }
+      ]
+    },
+    {
+      "timestamp": "2025-10-04T07:41:04.758999",
+      "error_message": "Performance: Slow database query taking 5+ seconds",
+      "file_path": null,
+      "problem_type": "unknown",
+      "recommendations": [],
+      "confidence_score": 0.0,
+      "quick_fixes": [],
+      "best_practices": [],
+      "optimizations": [],
+      "security_concerns": []
+    }
+  ],
+  "successful_fixes": []
+}

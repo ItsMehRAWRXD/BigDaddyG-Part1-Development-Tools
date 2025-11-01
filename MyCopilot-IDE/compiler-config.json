@@ -1,0 +1,67 @@
+{
+    "WindowSize": {
+        "Width": 1400,
+        "Height": 900
+    },
+    "Font": {
+        "Name": "Consolas",
+        "Size": 10
+    },
+    "Theme": "Dark",
+    "Compiler": {
+        "OptimizeLevel": 2,
+        "EnableWarnings": true,
+        "GenerateDebugInfo": false,
+        "TargetArchitecture": "x64",
+        "EnableExtensions": true
+    },
+    "Security": {
+        "SanitizeInputs": true,
+        "MaxFileSize": "10MB",
+        "AllowedExtensions": [".cpp", ".c", ".h", ".hpp", ".cc", ".cxx"],
+        "ValidateFilePaths": true,
+        "EnableSandboxing": false
+    },
+    "Performance": {
+        "EnableLazyLoading": true,
+        "BackgroundProcessing": true,
+        "MaxConcurrentTasks": 4,
+        "CacheSize": "100MB",
+        "EnableOptimizations": true
+    },
+    "Features": {
+        "SyntaxHighlighting": true,
+        "CodeCompletion": true,
+        "ErrorHighlighting": true,
+        "AutoFormatting": true,
+        "IntelliSense": true,
+        "Debugging": true
+    },
+    "Logging": {
+        "Level": "INFO",
+        "MaxLogSize": "10MB",
+        "LogRotation": true,
+        "EnableConsoleOutput": true,
+        "EnableFileOutput": true
+    },
+    "AI": {
+        "EnableAIAssistance": true,
+        "ModelPath": "CPU-Only-Model-Inference-Simple.ps1",
+        "ContextLength": 256000,
+        "TargetTPS": 100,
+        "EnableAgenticCoding": true,
+        "AutoComplete": true
+    },
+    "Extensions": {
+        "EnablePluginSystem": true,
+        "PluginDirectory": "extensions",
+        "AutoLoadPlugins": true,
+        "PluginSecurity": "strict"
+    },
+    "Terminal": {
+        "DefaultShell": "PowerShell",
+        "EnableSyntaxHighlighting": true,
+        "HistorySize": 1000,
+        "AutoComplete": true
+    }
+}

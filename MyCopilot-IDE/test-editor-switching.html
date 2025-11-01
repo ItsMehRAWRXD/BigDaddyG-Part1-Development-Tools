@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor Switching Test - MyCopilot-IDE</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #2d2d30;
+            padding: 15px;
+            border-bottom: 1px solid #3e3e42;
+        }
+
+        .header h1 {
+            color: #007acc;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #cccccc;
+            font-size: 14px;
+        }
+
+        .test-controls {
+            background: #252526;
+            padding: 15px;
+            border-bottom: 1px solid #3e3e42;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .test-button {
+            padding: 8px 16px;
+            background: #007acc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .test-button:hover {
+            background: #1177bb;
+        }
+
+        .test-button.secondary {
+            background: #3e3e42;
+        }
+
+        .test-button.secondary:hover {
+            background: #464647;
+        }
+
+        .test-button.danger {
+            background: #f44747;
+        }
+
+        .test-button.danger:hover {
+            background: #d73a3a;
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: #252526;
+            border-right: 1px solid #3e3e42;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .editor-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .editor-container {
+            flex: 1;
+            position: relative;
+            background: #1e1e1e;
+        }
+
+        .editor {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            padding: 20px;
+            outline: none;
+            resize: none;
+        }
+
+        .status-bar {
+            background: #007acc;
+            color: #ffffff;
+            padding: 8px 15px;
+            font-size: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .log-panel {
+            background: #252526;
+            border-top: 1px solid #3e3e42;
+            height: 200px;
+            overflow-y: auto;
+            padding: 10px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 12px;
+        }
+
+        .log-entry {
+            margin-bottom: 5px;
+            padding: 2px 0;
+        }
+
+        .log-entry.info {
+            color: #4ec9b0;
+        }
+
+        .log-entry.warning {
+            color: #ffcc02;
+        }
+
+        .log-entry.error {
+            color: #f44747;
+        }
+
+        .log-entry.success {
+            color: #4ec9b0;
+        }
+
+        .test-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #2d2d30;
+            border-radius: 4px;
+        }
+
+        .test-section h3 {
+            color: #007acc;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .test-section p {
+            color: #cccccc;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .test-results {
+            background: #1e1e1e;
+            border-radius: 3px;
+            padding: 10px;
+            font-family: 'Consolas', 'Courier New', monospace;
+            font-size: 11px;
+            color: #d4d4d4;
+            white-space: pre-wrap;
+            max-height: 150px;
+            overflow-y: auto;
+        }
+
+        .editor-info {
+            background: #2d2d30;
+            border-radius: 4px;
+            padding: 10px;
+            margin-bottom: 15px;
+        }
+
+        .editor-info h4 {
+            color: #007acc;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .editor-info p {
+            color: #cccccc;
+            font-size: 11px;
+            margin-bottom: 3px;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+
+        .status-indicator.ok {
+            background: #4ec9b0;
+        }
+
+        .status-indicator.warning {
+            background: #ffcc02;
+        }
+
+        .status-indicator.error {
+            background: #f44747;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Editor Switching Test</h1>
+        <p>Test the editor conflict prevention system and safe editor switching</p>
+    </div>
+
+    <div class="test-controls">
+        <button class="test-button" onclick="runBasicTests()">Run Basic Tests</button>
+        <button class="test-button" onclick="testEditorSwitching()">Test Editor Switching</button>
+        <button class="test-button" onclick="testConflictPrevention()">Test Conflict Prevention</button>
+        <button class="test-button secondary" onclick="clearLog()">Clear Log</button>
+        <button class="test-button danger" onclick="forceConflicts()">Force Conflicts (Test Recovery)</button>
+    </div>
+
+    <div class="main-content">
+        <div class="sidebar">
+            <div class="editor-info">
+                <h4>Current Editor Status</h4>
+                <p id="current-editor-status">Loading...</p>
+                <p id="editor-availability">Checking availability...</p>
+                <p id="conflict-status">No conflicts detected</p>
+            </div>
+
+            <div class="test-section">
+                <h3>Editor Availability</h3>
+                <p>Check which editors are available and working</p>
+                <div class="test-results" id="availability-results">Click "Run Basic Tests" to check</div>
+            </div>
+
+            <div class="test-section">
+                <h3>Conflict Prevention</h3>
+                <p>Test the conflict prevention system</p>
+                <div class="test-results" id="conflict-results">Click "Test Conflict Prevention" to run</div>
+            </div>
+
+            <div class="test-section">
+                <h3>Editor Switching</h3>
+                <p>Test safe editor switching</p>
+                <div class="test-results" id="switching-results">Click "Test Editor Switching" to run</div>
+            </div>
+        </div>
+
+        <div class="editor-area">
+            <div class="editor-container" id="editor-container">
+                <textarea id="editor" class="editor" placeholder="Test editor content will appear here...">// Test content for editor switching
+function testEditor() {
+    console.log("Testing editor switching...");
+    return "Editor test successful";
+}
+
+// This content should persist across editor switches
+const testData = {
+    message: "Hello from the test editor!",
+    timestamp: new Date().toISOString()
+};</textarea>
+            </div>
+
+            <div class="status-bar">
+                <div>
+                    <span id="status-editor">Simple Editor</span> | 
+                    <span id="status-content">Content: 0 chars</span> | 
+                    <span id="status-conflicts">Conflicts: 0</span>
+                </div>
+                <div>
+                    <span id="status-time">Ready</span>
+                </div>
+            </div>
+
+            <div class="log-panel" id="log-panel">
+                <div class="log-entry info">[INFO] Editor switching test page loaded</div>
+                <div class="log-entry info">[INFO] Waiting for editor system initialization...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Test variables
+        let testResults = {
+            basic: null,
+            switching: null,
+            conflicts: null
+        };
+
+        // Logging system
+        function log(message, type = 'info') {
+            const logPanel = document.getElementById('log-panel');
+            const timestamp = new Date().toLocaleTimeString();
+            const logEntry = document.createElement('div');
+            logEntry.className = `log-entry ${type}`;
+            logEntry.textContent = `[${timestamp}] [${type.toUpperCase()}] ${message}`;
+            logPanel.appendChild(logEntry);
+            logPanel.scrollTop = logPanel.scrollHeight;
+        }
+
+        function clearLog() {
+            document.getElementById('log-panel').innerHTML = '';
+            log('Log cleared', 'info');
+        }
+
+        // Update status
+        function updateStatus() {
+            const editorInfo = window.editorConflictFixer?.getEditorInfo();
+            if (editorInfo) {
+                document.getElementById('current-editor-status').innerHTML = 
+                    `<span class="status-indicator ok"></span>${editorInfo.activeEditor || 'None'}`;
+                
+                const available = editorInfo.availableEditors.map(e => e.type).join(', ');
+                document.getElementById('editor-availability').textContent = `Available: ${available}`;
+                
+                document.getElementById('status-editor').textContent = editorInfo.activeEditor || 'None';
+            }
+
+            // Update content status
+            const content = window.editorConflictFixer?.getEditorContent() || '';
+            document.getElementById('status-content').textContent = `Content: ${content.length} chars`;
+
+            // Update time
+            document.getElementById('status-time').textContent = new Date().toLocaleTimeString();
+        }
+
+        // Basic tests
+        async function runBasicTests() {
+            log('Starting basic tests...', 'info');
+            
+            const results = {
+                editorSystemLoaded: false,
+                conflictFixerAvailable: false,
+                editorSwitcherAvailable: false,
+                domContainerFound: false,
+                editorsAvailable: []
+            };
+
+            try {
+                // Test 1: Editor system loaded
+                if (window.editorConflictFixer) {
+                    results.editorSystemLoaded = true;
+                    results.conflictFixerAvailable = true;
+                    log('✓ Editor conflict fixer loaded', 'success');
+                } else {
+                    log('✗ Editor conflict fixer not loaded', 'error');
+                }
+
+                // Test 2: Editor switcher available
+                if (window.editorSwitcherUI) {
+                    results.editorSwitcherAvailable = true;
+                    log('✓ Editor switcher UI loaded', 'success');
+                } else {
+                    log('✗ Editor switcher UI not loaded', 'error');
+                }
+
+                // Test 3: DOM container found
+                const container = document.getElementById('editor-container');
+                if (container) {
+                    results.domContainerFound = true;
+                    log('✓ Editor container found', 'success');
+                } else {
+                    log('✗ Editor container not found', 'error');
+                }
+
+                // Test 4: Check available editors
+                if (window.editorConflictFixer) {
+                    const editorInfo = window.editorConflictFixer.getEditorInfo();
+                    results.editorsAvailable = editorInfo.availableEditors;
+                    log(`✓ Found ${results.editorsAvailable.length} available editors`, 'success');
+                }
+
+                testResults.basic = results;
+                displayTestResults('availability-results', results);
+
+            } catch (error) {
+                log(`Basic tests failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Test editor switching
+        async function testEditorSwitching() {
+            log('Testing editor switching...', 'info');
+            
+            if (!window.editorConflictFixer) {
+                log('Editor conflict fixer not available', 'error');
+                return;
+            }
+
+            const results = {
+                simpleEditor: false,
+                editorSwitching: false,
+                contentPreservation: false,
+                domCleanup: false
+            };
+
+            try {
+                // Test simple editor
+                log('Testing simple editor...', 'info');
+                await window.editorConflictFixer.switchEditor('simple');
+                results.simpleEditor = true;
+                log('✓ Simple editor loaded', 'success');
+
+                // Test content preservation
+                const testContent = '// Test content for preservation\nconsole.log("Hello World");';
+                window.editorConflictFixer.setEditorContent(testContent);
+                
+                const retrievedContent = window.editorConflictFixer.getEditorContent();
+                if (retrievedContent.includes('Test content for preservation')) {
+                    results.contentPreservation = true;
+                    log('✓ Content preservation working', 'success');
+                } else {
+                    log('✗ Content preservation failed', 'error');
+                }
+
+                // Test DOM cleanup
+                const container = document.getElementById('editor-container');
+                const editorCount = container.querySelectorAll('#editor, #quill-editor, #monaco-editor').length;
+                if (editorCount <= 1) {
+                    results.domCleanup = true;
+                    log('✓ DOM cleanup working (no multiple editors)', 'success');
+                } else {
+                    log(`✗ DOM cleanup failed (${editorCount} editors found)`, 'error');
+                }
+
+                results.editorSwitching = true;
+                testResults.switching = results;
+                displayTestResults('switching-results', results);
+
+            } catch (error) {
+                log(`Editor switching test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Test conflict prevention
+        async function testConflictPrevention() {
+            log('Testing conflict prevention...', 'info');
+            
+            const results = {
+                multipleEditorDetection: false,
+                automaticCleanup: false,
+                fallbackSystem: false,
+                errorHandling: false
+            };
+
+            try {
+                // Test multiple editor detection
+                const container = document.getElementById('editor-container');
+                
+                // Simulate multiple editors
+                const fakeEditor1 = document.createElement('div');
+                fakeEditor1.id = 'fake-editor-1';
+                container.appendChild(fakeEditor1);
+                
+                const fakeEditor2 = document.createElement('div');
+                fakeEditor2.id = 'fake-editor-2';
+                container.appendChild(fakeEditor2);
+
+                // Check if system detects multiple editors
+                setTimeout(() => {
+                    const editorCount = container.querySelectorAll('#editor, #quill-editor, #monaco-editor, #fake-editor-1, #fake-editor-2').length;
+                    if (editorCount > 1) {
+                        results.multipleEditorDetection = true;
+                        log('✓ Multiple editor detection working', 'success');
+                    } else {
+                        log('✗ Multiple editor detection failed', 'error');
+                    }
+                }, 100);
+
+                // Test error handling
+                try {
+                    await window.editorConflictFixer.switchEditor('nonexistent-editor');
+                } catch (error) {
+                    results.errorHandling = true;
+                    log('✓ Error handling working', 'success');
+                }
+
+                // Test fallback system
+                if (window.editorConflictFixer.isEditorAvailable('simple')) {
+                    results.fallbackSystem = true;
+                    log('✓ Fallback system available', 'success');
+                } else {
+                    log('✗ Fallback system not available', 'error');
+                }
+
+                testResults.conflicts = results;
+                displayTestResults('conflict-results', results);
+
+            } catch (error) {
+                log(`Conflict prevention test failed: ${error.message}`, 'error');
+            }
+        }
+
+        // Force conflicts for testing recovery
+        async function forceConflicts() {
+            log('Forcing conflicts to test recovery...', 'warning');
+            
+            const container = document.getElementById('editor-container');
+            
+            // Create multiple conflicting editors
+            const conflictingEditors = [
+                { id: 'conflict-editor-1', type: 'textarea' },
+                { id: 'conflict-editor-2', type: 'div' },
+                { id: 'conflict-editor-3', type: 'textarea' }
+            ];
+
+            conflictingEditors.forEach((editor, index) => {
+                const element = document.createElement(editor.type);
+                element.id = editor.id;
+                element.style.cssText = 'width: 100%; height: 100%; background: #ff0000; color: white;';
+                element.textContent = `Conflicting Editor ${index + 1}`;
+                container.appendChild(element);
+            });
+
+            log(`Created ${conflictingEditors.length} conflicting editors`, 'warning');
+            
+            // Test recovery
+            setTimeout(async () => {
+                try {
+                    await window.editorConflictFixer.switchEditor('simple');
+                    log('✓ Recovery successful - conflicts resolved', 'success');
+                } catch (error) {
+                    log(`✗ Recovery failed: ${error.message}`, 'error');
+                }
+            }, 1000);
+        }
+
+        // Display test results
+        function displayTestResults(elementId, results) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+
+            let output = '';
+            for (const [key, value] of Object.entries(results)) {
+                const status = value ? '✓' : '✗';
+                const statusClass = value ? 'success' : 'error';
+                output += `${status} ${key.replace(/([A-Z])/g, ' $1').toLowerCase()}\n`;
+            }
+
+            element.textContent = output;
+        }
+
+        // Initialize test page
+        document.addEventListener('DOMContentLoaded', () => {
+            log('Test page initialized', 'info');
+            
+            // Load editor system
+            loadEditorSystem();
+            
+            // Update status every second
+            setInterval(updateStatus, 1000);
+        });
+
+        async function loadEditorSystem() {
+            try {
+                // Load editor conflict fixer
+                await loadScript('src/settings/editor-conflict-fixer.js');
+                log('Editor conflict fixer loaded', 'success');
+                
+                // Load editor switcher UI
+                await loadScript('src/settings/editor-switcher-ui.js');
+                log('Editor switcher UI loaded', 'success');
+                
+                // Wait for initialization
+                setTimeout(() => {
+                    if (window.editorConflictFixer) {
+                        log('Editor system ready for testing', 'success');
+                        updateStatus();
+                    } else {
+                        log('Editor system failed to initialize', 'error');
+                    }
+                }, 500);
+                
+            } catch (error) {
+                log(`Failed to load editor system: ${error.message}`, 'error');
+            }
+        }
+
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = () => resolve();
+                script.onerror = () => reject(new Error(`Failed to load ${src}`));
+                document.head.appendChild(script);
+            });
+        }
+    </script>
+</body>
+</html>

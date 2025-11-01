@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-Powered Text Editor</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            background: #252526;
+            padding: 10px 20px;
+            border-bottom: 1px solid #3e3e42;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .header h1 {
+            color: #ffffff;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .api-key-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .api-key-input {
+            background: #3c3c3c;
+            color: #d4d4d4;
+            border: 1px solid #555;
+            padding: 6px 10px;
+            border-radius: 4px;
+            width: 300px;
+            font-size: 12px;
+        }
+
+        .api-key-input:focus {
+            outline: none;
+            border-color: #0e639c;
+        }
+
+        .save-key-btn {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .save-key-btn:hover {
+            background: #1177bb;
+        }
+
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .editor-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #3e3e42;
+        }
+
+        .editor-toolbar {
+            background: #2d2d30;
+            padding: 8px 15px;
+            border-bottom: 1px solid #3e3e42;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .toolbar-btn {
+            background: #3c3c3c;
+            color: #d4d4d4;
+            border: 1px solid #555;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            transition: background 0.2s;
+        }
+
+        .toolbar-btn:hover {
+            background: #4c4c4c;
+        }
+
+        .toolbar-btn.primary {
+            background: #0e639c;
+            border-color: #0e639c;
+        }
+
+        .toolbar-btn.primary:hover {
+            background: #1177bb;
+        }
+
+        .editor-container {
+            flex: 1;
+            position: relative;
+        }
+
+        #text-editor {
+            width: 100%;
+            height: 100%;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            border: none;
+            padding: 20px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+            resize: none;
+            outline: none;
+        }
+
+        .chat-panel {
+            width: 400px;
+            display: flex;
+            flex-direction: column;
+            background: #252526;
+            border-left: 1px solid #3e3e42;
+        }
+
+        .chat-header {
+            background: #2d2d30;
+            padding: 15px;
+            border-bottom: 1px solid #3e3e42;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header h3 {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        .clear-chat-btn {
+            background: none;
+            border: none;
+            color: #d4d4d4;
+            cursor: pointer;
+            padding: 4px;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+
+        .clear-chat-btn:hover {
+            background: #3c3c3c;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .message {
+            max-width: 90%;
+            padding: 12px 16px;
+            border-radius: 12px;
+            word-wrap: break-word;
+            line-height: 1.4;
+        }
+
+        .message.user {
+            background: #0e639c;
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.assistant {
+            background: #2d2d30;
+            color: #d4d4d4;
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+            border: 1px solid #3e3e42;
+        }
+
+        .message.system {
+            background: #1e1e1e;
+            color: #888;
+            align-self: center;
+            text-align: center;
+            font-style: italic;
+            border: 1px solid #3e3e42;
+        }
+
+        .message pre {
+            background: #1e1e1e;
+            padding: 10px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 8px 0;
+            border: 1px solid #3e3e42;
+        }
+
+        .message code {
+            background: #1e1e1e;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            border: 1px solid #3e3e42;
+        }
+
+        .chat-input-container {
+            padding: 15px;
+            border-top: 1px solid #3e3e42;
+            background: #2d2d30;
+        }
+
+        .chat-input-wrapper {
+            display: flex;
+            gap: 10px;
+            align-items: flex-end;
+        }
+
+        #chat-input {
+            flex: 1;
+            background: #3c3c3c;
+            color: #d4d4d4;
+            border: 1px solid #555;
+            padding: 10px 12px;
+            border-radius: 6px;
+            resize: none;
+            font-family: inherit;
+            font-size: 14px;
+            line-height: 1.4;
+            min-height: 40px;
+            max-height: 120px;
+        }
+
+        #chat-input:focus {
+            outline: none;
+            border-color: #0e639c;
+        }
+
+        #send-btn {
+            background: #0e639c;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        #send-btn:hover:not(:disabled) {
+            background: #1177bb;
+        }
+
+        #send-btn:disabled {
+            background: #555;
+            cursor: not-allowed;
+        }
+
+        .loading {
+            opacity: 0.6;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-indicator.connected {
+            background: #4caf50;
+        }
+
+        .status-indicator.disconnected {
+            background: #f44336;
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 20px;
+            color: #888;
+        }
+
+        .welcome-message h4 {
+            color: #d4d4d4;
+            margin-bottom: 10px;
+        }
+
+        .welcome-message ul {
+            text-align: left;
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+
+        .welcome-message li {
+            margin: 5px 0;
+        }
+
+        .welcome-message kbd {
+            background: #3c3c3c;
+            padding: 2px 6px;
+            border-radius: 3px;
+            border: 1px solid #555;
+            font-family: monospace;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            
+            .chat-panel {
+                width: 100%;
+                height: 300px;
+            }
+            
+            .api-key-input {
+                width: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🤖 AI-Powered Text Editor</h1>
+        <div class="api-key-section">
+            <input type="password" id="api-key-input" class="api-key-input" placeholder="Enter your OpenAI API key...">
+            <button id="save-key-btn" class="save-key-btn">Save Key</button>
+            <span class="status-indicator disconnected" id="status-indicator"></span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="editor-panel">
+            <div class="editor-toolbar">
+                <button class="toolbar-btn" id="new-file-btn">New</button>
+                <button class="toolbar-btn" id="save-file-btn">Save</button>
+                <button class="toolbar-btn primary" id="ai-improve-btn">AI Improve</button>
+            </div>
+            <div class="editor-container">
+                <textarea id="text-editor" placeholder="Start typing or ask AI for help..."></textarea>
+            </div>
+        </div>
+
+        <div class="chat-panel">
+            <div class="chat-header">
+                <h3>AI Assistant</h3>
+                <button class="clear-chat-btn" id="clear-chat-btn" title="Clear chat">🗑️</button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="welcome-message">
+                    <h4>Welcome!</h4>
+                    <p>I can help you with:</p>
+                    <ul>
+                        <li>Writing and editing text</li>
+                        <li>Code generation and debugging</li>
+                        <li>Answering questions</li>
+                        <li>Improving your content</li>
+                    </ul>
+                    <p><kbd>Ctrl+Enter</kbd> to send messages</p>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <textarea id="chat-input" placeholder="Ask AI anything..."></textarea>
+                    <button id="send-btn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let apiKey = localStorage.getItem('openai_api_key') || '';
+        const editor = document.getElementById('text-editor');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendBtn = document.getElementById('send-btn');
+        const apiKeyInput = document.getElementById('api-key-input');
+        const saveKeyBtn = document.getElementById('save-key-btn');
+        const statusIndicator = document.getElementById('status-indicator');
+        const clearChatBtn = document.getElementById('clear-chat-btn');
+        const aiImproveBtn = document.getElementById('ai-improve-btn');
+        const newFileBtn = document.getElementById('new-file-btn');
+        const saveFileBtn = document.getElementById('save-file-btn');
+
+        let conversationHistory = [];
+
+        function updateStatus() {
+            if (apiKey) {
+                statusIndicator.className = 'status-indicator connected';
+                apiKeyInput.value = '••••••••••••••••';
+            } else {
+                statusIndicator.className = 'status-indicator disconnected';
+            }
+        }
+
+        saveKeyBtn.addEventListener('click', () => {
+            const key = apiKeyInput.value.trim();
+            if (key && !key.includes('•')) {
+                apiKey = key;
+                localStorage.setItem('openai_api_key', key);
+                updateStatus();
+                addMessage('system', 'API key saved successfully!');
+            }
+        });
+
+        function addMessage(role, content) {
+            const welcome = chatMessages.querySelector('.welcome-message');
+            if (welcome) welcome.remove();
+
+            const msg = document.createElement('div');
+            msg.className = `message ${role}`;
+            msg.textContent = content;
+            chatMessages.appendChild(msg);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        async function sendToAI(userMessage) {
+            if (!apiKey) {
+                addMessage('system', 'Please set your OpenAI API key first.');
+                return;
+            }
+
+            conversationHistory.push({ role: 'user', content: userMessage });
+            addMessage('user', userMessage);
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'Sending...';
+
+            try {
+                const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${apiKey}`
+                    },
+                    body: JSON.stringify({
+                        model: 'gpt-3.5-turbo',
+                        messages: conversationHistory,
+                        max_tokens: 1000
+                    })
+                });
+
+                const data = await response.json();
+                if (data.choices && data.choices[0]) {
+                    const aiResponse = data.choices[0].message.content;
+                    conversationHistory.push({ role: 'assistant', content: aiResponse });
+                    addMessage('assistant', aiResponse);
+                } else {
+                    addMessage('system', 'Error: ' + (data.error?.message || 'Unknown error'));
+                }
+            } catch (error) {
+                addMessage('system', 'Error: ' + error.message);
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'Send';
+            }
+        }
+
+        sendBtn.addEventListener('click', () => {
+            const msg = chatInput.value.trim();
+            if (msg) {
+                sendToAI(msg);
+                chatInput.value = '';
+            }
+        });
+
+        chatInput.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') {
+                sendBtn.click();
+            }
+        });
+
+        clearChatBtn.addEventListener('click', () => {
+            conversationHistory = [];
+            chatMessages.innerHTML = '<div class="welcome-message"><h4>Chat cleared</h4></div>';
+        });
+
+        aiImproveBtn.addEventListener('click', () => {
+            const text = editor.value.trim();
+            if (text) {
+                sendToAI(`Please improve this text:\n\n${text}`);
+            } else {
+                addMessage('system', 'Editor is empty. Write something first.');
+            }
+        });
+
+        newFileBtn.addEventListener('click', () => {
+            if (confirm('Clear editor?')) {
+                editor.value = '';
+            }
+        });
+
+        saveFileBtn.addEventListener('click', () => {
+            const blob = new Blob([editor.value], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'document.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+
+        updateStatus();
+    </script>
+</body>
+</html>connected" id="status-indicator"></span>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <div class="editor-panel">
+            <div class="editor-toolbar">
+                <button class="toolbar-btn" onclick="newFile()">📄 New</button>
+                <button class="toolbar-btn" onclick="openFile()">📂 Open</button>
+                <button class="toolbar-btn" onclick="saveFile()">💾 Save</button>
+                <div style="width: 1px; height: 20px; background: #555; margin: 0 10px;"></div>
+                <button class="toolbar-btn primary" onclick="explainCode()">🔍 Explain Code</button>
+                <button class="toolbar-btn primary" onclick="fixCode()">🔧 Fix Code</button>
+                <button class="toolbar-btn primary" onclick="optimizeCode()">⚡ Optimize</button>
+            </div>
+            <div class="editor-container">
+                <textarea id="text-editor" placeholder="Start typing your code here...&#10;&#10;Use the AI chat panel on the right to get help, or select code and use the toolbar buttons above."></textarea>
+            </div>
+        </div>
+
+        <div class="chat-panel">
+            <div class="chat-header">
+                <h3>AI Assistant</h3>
+                <button class="clear-chat-btn" onclick="clearChat()" title="Clear Chat">🗑️</button>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <div class="welcome-message">
+                    <h4>👋 Welcome to AI-Powered Editor!</h4>
+                    <p>I'm your coding assistant. Here's what I can help with:</p>
+                    <ul>
+                        <li>Explain code and concepts</li>
+                        <li>Fix bugs and errors</li>
+                        <li>Optimize performance</li>
+                        <li>Generate new code</li>
+                        <li>Answer programming questions</li>
+                    </ul>
+                    <p><strong>Quick Tips:</strong></p>
+                    <ul>
+                        <li>Select code and click toolbar buttons</li>
+                        <li>Type questions in the chat below</li>
+                        <li>Use <kbd>Ctrl+Enter</kbd> to send messages</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="chat-input-container">
+                <div class="chat-input-wrapper">
+                    <textarea id="chat-input" placeholder="Ask me anything about your code..." rows="2"></textarea>
+                    <button id="send-btn" onclick="sendMessage()">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let apiKey = localStorage.getItem('openai-api-key') || '';
+        let chatHistory = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            const apiKeyInput = document.getElementById('api-key-input');
+            const statusIndicator = document.getElementById('status-indicator');
+            const chatInput = document.getElementById('chat-input');
+
+            // Load saved API key
+            if (apiKey) {
+                apiKeyInput.value = apiKey;
+                updateStatus(true);
+            }
+
+            // Auto-resize chat input
+            chatInput.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 120) + 'px';
+            });
+
+            // Send message on Ctrl+Enter
+            chatInput.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'Enter') {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+
+            // Load saved content
+            const savedContent = localStorage.getItem('editor-content');
+            if (savedContent) {
+                document.getElementById('text-editor').value = savedContent;
+            }
+
+            // Auto-save content
+            document.getElementById('text-editor').addEventListener('input', function() {
+                localStorage.setItem('editor-content', this.value);
+            });
+        });
+
+        // API Key Management
+        document.getElementById('save-key-btn').addEventListener('click', function() {
+            const apiKeyInput = document.getElementById('api-key-input');
+            apiKey = apiKeyInput.value.trim();
+            
+            if (apiKey) {
+                localStorage.setItem('openai-api-key', apiKey);
+                updateStatus(true);
+                addMessage('system', 'API key saved successfully! You can now chat with the AI.');
+            } else {
+                updateStatus(false);
+                addMessage('system', 'Please enter a valid API key.');
+            }
+        });
+
+        function updateStatus(connected) {
+            const statusIndicator = document.getElementById('status-indicator');
+            statusIndicator.className = `status-indicator ${connected ? 'connected' : 'disconnected'}`;
+        }
+
+        // Chat Functions
+        async function sendMessage() {
+            const chatInput = document.getElementById('chat-input');
+            const message = chatInput.value.trim();
+            
+            if (!message) return;
+            
+            if (!apiKey) {
+                addMessage('system', 'Please enter your OpenAI API key first.');
+                return;
+            }
+
+            // Add user message
+            addMessage('user', message);
+            chatInput.value = '';
+            chatInput.style.height = 'auto';
+
+            // Show loading
+            const loadingId = addMessage('assistant', 'Thinking...', true);
+            setButtonLoading(true);
+
+            try {
+                const response = await callOpenAI(message);
+                updateMessage(loadingId, 'assistant', response);
+            } catch (error) {
+                updateMessage(loadingId, 'assistant', `Error: ${error.message}`);
+            } finally {
+                setButtonLoading(false);
+            }
+        }
+
+        async function callOpenAI(message) {
+            // Add current code context if available
+            const editorContent = document.getElementById('text-editor').value;
+            let fullMessage = message;
+            
+            if (editorContent.trim()) {
+                fullMessage = `${message}\n\nCurrent code:\n\`\`\`\n${editorContent}\n\`\`\``;
+            }
+
+            const response = await fetch('https://api.openai.com/v1/chat/completions', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${apiKey}`
+                },
+                body: JSON.stringify({
+                    model: 'gpt-3.5-turbo',
+                    messages: [
+                        {
+                            role: 'system',
+                            content: 'You are a helpful coding assistant. Provide clear, concise answers and code examples when appropriate. Format code blocks with proper syntax highlighting.'
+                        },
+                        ...chatHistory,
+                        {
+                            role: 'user',
+                            content: fullMessage
+                        }
+                    ],
+                    max_tokens: 1000,
+                    temperature: 0.7
+                })
+            });
+
+            if (!response.ok) {
+                const error = await response.json();
+                throw new Error(error.error?.message || 'API request failed');
+            }
+
+            const data = await response.json();
+            const assistantMessage = data.choices[0].message.content;
+
+            // Update chat history
+            chatHistory.push({ role: 'user', content: message });
+            chatHistory.push({ role: 'assistant', content: assistantMessage });
+
+            // Keep only last 10 messages to avoid token limits
+            if (chatHistory.length > 10) {
+                chatHistory = chatHistory.slice(-10);
+            }
+
+            return assistantMessage;
+        }
+
+        function addMessage(role, content, isLoading = false) {
+            const messagesContainer = document.getElementById('chat-messages');
+            const messageId = 'msg-' + Date.now() + '-' + Math.random().toString(36).substr(2, 9);
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${role} ${isLoading ? 'loading' : ''}`;
+            messageDiv.id = messageId;
+            messageDiv.innerHTML = formatMessage(content);
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            
+            return messageId;
+        }
+
+        function updateMessage(messageId, role, content) {
+            const messageDiv = document.getElementById(messageId);
+            if (messageDiv) {
+                messageDiv.className = `message ${role}`;
+                messageDiv.innerHTML = formatMessage(content);
+            }
+        }
+
+        function formatMessage(content) {
+            // Simple markdown-like formatting
+            return content
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/`(.*?)`/g, '<code>$1</code>')
+                .replace(/```([\s\S]*?)```/g, '<pre>$1</pre>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function setButtonLoading(loading) {
+            const sendBtn = document.getElementById('send-btn');
+            sendBtn.disabled = loading;
+            sendBtn.textContent = loading ? 'Sending...' : 'Send';
+        }
+
+        function clearChat() {
+            const messagesContainer = document.getElementById('chat-messages');
+            messagesContainer.innerHTML = `
+                <div class="welcome-message">
+                    <h4>👋 Chat cleared!</h4>
+                    <p>Ready for a fresh conversation.</p>
+                </div>
+            `;
+            chatHistory = [];
+        }
+
+        // Editor Functions
+        function newFile() {
+            if (confirm('Are you sure you want to create a new file? Unsaved changes will be lost.')) {
+                document.getElementById('text-editor').value = '';
+                localStorage.removeItem('editor-content');
+            }
+        }
+
+        function openFile() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.txt,.js,.py,.html,.css,.json,.md';
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        document.getElementById('text-editor').value = e.target.result;
+                        localStorage.setItem('editor-content', e.target.result);
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            input.click();
+        }
+
+        function saveFile() {
+            const content = document.getElementById('text-editor').value;
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'code.txt';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // AI Code Functions
+        async function explainCode() {
+            const editor = document.getElementById('text-editor');
+            const selectedText = editor.value.substring(editor.selectionStart, editor.selectionEnd);
+            const code = selectedText || editor.value;
+            
+            if (!code.trim()) {
+                addMessage('system', 'Please select some code to explain or add code to the editor.');
+                return;
+            }
+
+            const message = `Please explain this code:\n\n\`\`\`\n${code}\n\`\`\``;
+            document.getElementById('chat-input').value = message;
+            await sendMessage();
+        }
+
+        async function fixCode() {
+            const editor = document.getElementById('text-editor');
+            const selectedText = editor.value.substring(editor.selectionStart, editor.selectionEnd);
+            const code = selectedText || editor.value;
+            
+            if (!code.trim()) {
+                addMessage('system', 'Please select some code to fix or add code to the editor.');
+                return;
+            }
+
+            const message = `Please fix any bugs or issues in this code:\n\n\`\`\`\n${code}\n\`\`\``;
+            document.getElementById('chat-input').value = message;
+            await sendMessage();
+        }
+
+        async function optimizeCode() {
+            const editor = document.getElementById('text-editor');
+            const selectedText = editor.value.substring(editor.selectionStart, editor.selectionEnd);
+            const code = selectedText || editor.value;
+            
+            if (!code.trim()) {
+                addMessage('system', 'Please select some code to optimize or add code to the editor.');
+                return;
+            }
+
+            const message = `Please optimize this code for better performance and readability:\n\n\`\`\`\n${code}\n\`\`\``;
+            document.getElementById('chat-input').value = message;
+            await sendMessage();
+        }
+    </script>
+</body>
+</html>

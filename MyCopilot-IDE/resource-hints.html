@@ -1,0 +1,28 @@
+<!-- Resource Hints for Performance Optimization -->
+<!-- Add this to the <head> of MyCopilot-Complete-IDE.html -->
+
+<!-- DNS Prefetch - Resolve DNS early for external resources -->
+<link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+<link rel="dns-prefetch" href="//fonts.googleapis.com">
+<link rel="dns-prefetch" href="//unpkg.com">
+
+<!-- Preconnect - Establish early connection (DNS + TCP + TLS) -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+
+<!-- Preload - Load critical resources immediately -->
+<link rel="preload" href="lazy-loader.js" as="script">
+<link rel="preload" href="monaco-cache-loader.js" as="script">
+<link rel="preload" href="ide-startup-animation.js" as="script">
+<link rel="preload" href="ide-startup-animation.css" as="style">
+<link rel="preload" href="critical-features.css" as="style">
+
+<!-- Prefetch - Low priority fetch for next navigation -->
+<link rel="prefetch" href="settings-manager.js">
+<link rel="prefetch" href="ai-chat-history.js">
+<link rel="prefetch" href="keyboard-shortcuts.js">
+
+<!-- Modulepreload - Preload ES modules -->
+<link rel="modulepreload" href="lazy-loader.js">
+<link rel="modulepreload" href="monaco-lazy-languages.js">
+

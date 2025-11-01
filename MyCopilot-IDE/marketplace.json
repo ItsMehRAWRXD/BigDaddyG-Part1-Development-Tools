@@ -1,0 +1,184 @@
+{
+  "sdks": [
+    {
+      "id": "python",
+      "name": "Python",
+      "version": "3.12",
+      "description": "Python interpreter",
+      "downloadUrl": "https://www.python.org/ftp/python/3.12.0/python-3.12.0-embed-amd64.zip",
+      "command": "python",
+      "installed": false
+    },
+    {
+      "id": "nodejs",
+      "name": "Node.js",
+      "version": "20.10",
+      "description": "JavaScript runtime",
+      "downloadUrl": "https://nodejs.org/dist/v20.10.0/node-v20.10.0-win-x64.zip",
+      "command": "node",
+      "installed": false
+    },
+    {
+      "id": "java-jdk",
+      "name": "Java JDK",
+      "version": "21",
+      "description": "Java Development Kit",
+      "downloadUrl": "https://download.oracle.com/java/21/latest/jdk-21_windows-x64_bin.zip",
+      "command": "javac",
+      "installed": false
+    },
+    {
+      "id": "dotnet-sdk",
+      "name": ".NET SDK",
+      "version": "8.0",
+      "description": "Microsoft .NET SDK with Roslyn",
+      "downloadUrl": "https://download.visualstudio.microsoft.com/download/pr/dotnet-sdk-8.0-win-x64.zip",
+      "command": "csc",
+      "installed": false
+    },
+    {
+      "id": "mingw",
+      "name": "MinGW-w64",
+      "version": "13.2",
+      "description": "GCC for Windows (C/C++)",
+      "downloadUrl": "https://github.com/niXman/mingw-builds-binaries/releases/download/13.2.0-rt_v11-rev1/x86_64-13.2.0-release-posix-seh-msvcrt-rt_v11-rev1.7z",
+      "command": "g++",
+      "installed": false
+    },
+    {
+      "id": "nasm",
+      "name": "NASM",
+      "version": "2.16",
+      "description": "Netwide Assembler",
+      "downloadUrl": "https://www.nasm.us/pub/nasm/releasebuilds/2.16.01/win64/nasm-2.16.01-win64.zip",
+      "command": "nasm",
+      "installed": false
+    },
+    {
+      "id": "go",
+      "name": "Go",
+      "version": "1.21",
+      "description": "Go programming language",
+      "downloadUrl": "https://go.dev/dl/go1.21.5.windows-amd64.zip",
+      "command": "go",
+      "installed": false
+    },
+    {
+      "id": "rust",
+      "name": "Rust",
+      "version": "1.75",
+      "description": "Rust compiler",
+      "downloadUrl": "https://static.rust-lang.org/dist/rust-1.75.0-x86_64-pc-windows-msvc.zip",
+      "command": "rustc",
+      "installed": false
+    },
+    {
+      "id": "kotlin",
+      "name": "Kotlin",
+      "version": "1.9",
+      "description": "Kotlin compiler",
+      "downloadUrl": "https://github.com/JetBrains/kotlin/releases/download/v1.9.21/kotlin-compiler-1.9.21.zip",
+      "command": "kotlinc",
+      "installed": false
+    },
+    {
+      "id": "swift",
+      "name": "Swift",
+      "version": "5.9",
+      "description": "Swift for Windows",
+      "downloadUrl": "https://download.swift.org/swift-5.9-release/windows10/swift-5.9-RELEASE/swift-5.9-RELEASE-windows10.exe",
+      "command": "swiftc",
+      "installed": false
+    },
+    {
+      "id": "ruby",
+      "name": "Ruby",
+      "version": "3.2",
+      "description": "Ruby interpreter",
+      "downloadUrl": "https://github.com/oneclick/rubyinstaller2/releases/download/RubyInstaller-3.2.2-1/rubyinstaller-3.2.2-1-x64.7z",
+      "command": "ruby",
+      "installed": false
+    },
+    {
+      "id": "php",
+      "name": "PHP",
+      "version": "8.3",
+      "description": "PHP interpreter",
+      "downloadUrl": "https://windows.php.net/downloads/releases/php-8.3.0-Win32-vs16-x64.zip",
+      "command": "php",
+      "installed": false
+    },
+    {
+      "id": "perl",
+      "name": "Perl",
+      "version": "5.38",
+      "description": "Perl interpreter",
+      "downloadUrl": "https://strawberryperl.com/download/5.38.0.1/strawberry-perl-5.38.0.1-64bit-portable.zip",
+      "command": "perl",
+      "installed": false
+    },
+    {
+      "id": "lua",
+      "name": "Lua",
+      "version": "5.4",
+      "description": "Lua interpreter",
+      "downloadUrl": "https://sourceforge.net/projects/luabinaries/files/5.4.2/Tools%20Executables/lua-5.4.2_Win64_bin.zip",
+      "command": "lua",
+      "installed": false
+    },
+    {
+      "id": "dart",
+      "name": "Dart",
+      "version": "3.2",
+      "description": "Dart SDK",
+      "downloadUrl": "https://storage.googleapis.com/dart-archive/channels/stable/release/3.2.0/sdk/dartsdk-windows-x64-release.zip",
+      "command": "dart",
+      "installed": false
+    },
+    {
+      "id": "scala",
+      "name": "Scala",
+      "version": "3.3",
+      "description": "Scala compiler",
+      "downloadUrl": "https://github.com/lampepfl/dotty/releases/download/3.3.1/scala3-3.3.1.zip",
+      "command": "scala",
+      "installed": false
+    },
+    {
+      "id": "haskell",
+      "name": "Haskell",
+      "version": "9.4",
+      "description": "GHC Haskell compiler",
+      "downloadUrl": "https://downloads.haskell.org/~ghc/9.4.8/ghc-9.4.8-x86_64-unknown-mingw32.tar.xz",
+      "command": "ghc",
+      "installed": false
+    },
+    {
+      "id": "elixir",
+      "name": "Elixir",
+      "version": "1.15",
+      "description": "Elixir language",
+      "downloadUrl": "https://github.com/elixir-lang/elixir/releases/download/v1.15.7/elixir-otp-26.zip",
+      "command": "elixir",
+      "installed": false
+    },
+    {
+      "id": "clang",
+      "name": "Clang/LLVM",
+      "version": "17.0",
+      "description": "LLVM C/C++ compiler",
+      "downloadUrl": "https://github.com/llvm/llvm-project/releases/download/llvmorg-17.0.6/LLVM-17.0.6-win64.exe",
+      "command": "clang",
+      "installed": false
+    },
+    {
+      "id": "zig",
+      "name": "Zig",
+      "version": "0.11",
+      "description": "Zig compiler",
+      "downloadUrl": "https://ziglang.org/download/0.11.0/zig-windows-x86_64-0.11.0.zip",
+      "command": "zig",
+      "installed": false
+    }
+  ]
+}

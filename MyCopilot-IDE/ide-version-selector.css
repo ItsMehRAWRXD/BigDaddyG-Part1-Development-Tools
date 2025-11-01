@@ -1,0 +1,488 @@
+/**
+ * IDE Version Selector & Transparency Controls CSS
+ * Styling for version switcher and transparency sliders
+ */
+
+.ide-version-selector-panel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 700px;
+    max-width: 90vw;
+    max-height: 85vh;
+    background: #252526ee;
+    border: 1px solid #454545;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8);
+    z-index: 10000;
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.ide-version-selector-panel.show {
+    display: flex;
+}
+
+.ide-version-selector-panel .panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+    background: #2d2d30;
+    border-bottom: 1px solid #3c3c3c;
+}
+
+.ide-version-selector-panel .panel-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.ide-version-selector-panel .panel-close {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.ide-version-selector-panel .panel-close:hover {
+    background: #444;
+    color: #fff;
+}
+
+/* Scrollable content */
+.ide-version-selector-panel > div:not(.panel-header) {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+/* Version Selector Section */
+.version-selector-section h3 {
+    margin: 0 0 16px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.version-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.version-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px;
+    background: #1e1e1e;
+    border: 2px solid #3c3c3c;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.version-btn:hover {
+    background: #2a2d2e;
+    border-color: #007acc;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 122, 204, 0.3);
+}
+
+.version-btn.active {
+    background: #094771;
+    border-color: #0e639c;
+    box-shadow: 0 4px 16px rgba(0, 122, 204, 0.5);
+}
+
+.version-btn svg {
+    color: #007acc;
+    transition: transform 0.3s ease;
+}
+
+.version-btn:hover svg,
+.version-btn.active svg {
+    transform: scale(1.1);
+}
+
+.version-btn span {
+    font-size: 16px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.version-btn small {
+    font-size: 11px;
+    color: #888;
+    text-align: center;
+}
+
+.version-btn.active small {
+    color: #9cdcfe;
+}
+
+/* Transparency Section */
+.transparency-section {
+    margin-top: 24px;
+}
+
+.transparency-section h3 {
+    margin: 0 0 8px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.section-description {
+    margin: 0 0 20px 0;
+    font-size: 12px;
+    color: #9cdcfe;
+    line-height: 1.5;
+    padding: 12px;
+    background: #094771;
+    border-left: 3px solid #007acc;
+    border-radius: 4px;
+}
+
+.component-controls {
+    margin-bottom: 20px;
+    padding: 16px;
+    background: #1e1e1e;
+    border: 1px solid #3c3c3c;
+    border-radius: 8px;
+}
+
+.component-controls h4 {
+    margin: 0 0 12px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #4ec9b0;
+}
+
+.controls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+
+.slider-control {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.slider-control label {
+    font-size: 11px;
+    color: #ccc;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.slider-control input[type="color"] {
+    width: 100%;
+    height: 40px;
+    border: 1px solid #555;
+    border-radius: 6px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.slider-with-value {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.slider-with-value input[type="range"] {
+    flex: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: #3c3c3c;
+    outline: none;
+    -webkit-appearance: none;
+}
+
+.slider-with-value input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #007acc, #0e639c);
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 122, 204, 0.5);
+    transition: transform 0.2s ease;
+}
+
+.slider-with-value input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.slider-with-value input[type="range"]::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #007acc, #0e639c);
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 2px 6px rgba(0, 122, 204, 0.5);
+}
+
+.slider-value {
+    min-width: 45px;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 600;
+    color: #007acc;
+}
+
+/* Shader Section */
+.shader-section {
+    margin-top: 24px;
+    padding: 16px;
+    background: #1e1e1e;
+    border: 1px solid #3c3c3c;
+    border-radius: 8px;
+}
+
+.shader-section h3 {
+    margin: 0 0 16px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.checkbox-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    color: #d4d4d4;
+    cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+/* Presets Section */
+.presets-section {
+    margin-top: 24px;
+}
+
+.presets-section h3 {
+    margin: 0 0 16px 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.preset-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+}
+
+.preset-btn {
+    padding: 12px 16px;
+    background: #2d2d30;
+    border: 1px solid #3c3c3c;
+    border-radius: 6px;
+    color: #d4d4d4;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.preset-btn:hover {
+    background: #37373d;
+    border-color: #007acc;
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.preset-btn:active {
+    transform: translateY(0);
+}
+
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #3c3c3c;
+}
+
+.btn-primary,
+.btn-secondary {
+    flex: 1;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #0e639c, #007acc);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 122, 204, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #1177bb, #0e8ced);
+    box-shadow: 0 6px 16px rgba(0, 122, 204, 0.5);
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: #3c3c3c;
+    color: #d4d4d4;
+}
+
+.btn-secondary:hover {
+    background: #505050;
+    color: #fff;
+}
+
+/* OpenGL Shader Canvas */
+#ideShaderCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    animation: fadeIn 1s ease-in forwards;
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+    }
+}
+
+/* Backdrop blur when panel is open */
+.ide-version-selector-panel.show::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: -1;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    animation: fadeIn 0.3s ease;
+}
+
+/* Scrollbar styling */
+.ide-version-selector-panel > div:not(.panel-header)::-webkit-scrollbar {
+    width: 8px;
+}
+
+.ide-version-selector-panel > div:not(.panel-header)::-webkit-scrollbar-track {
+    background: #1e1e1e;
+}
+
+.ide-version-selector-panel > div:not(.panel-header)::-webkit-scrollbar-thumb {
+    background: #424242;
+    border-radius: 4px;
+}
+
+.ide-version-selector-panel > div:not(.panel-header)::-webkit-scrollbar-thumb:hover {
+    background: #4e4e4e;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .ide-version-selector-panel {
+        width: 95vw;
+        max-height: 90vh;
+    }
+    
+    .version-buttons {
+        grid-template-columns: 1fr;
+    }
+    
+    .controls-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .preset-buttons {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .action-buttons {
+        flex-direction: column;
+    }
+}
+
+/* Animations */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.ide-version-selector-panel.show {
+    animation: slideUp 0.3s ease;
+}
+
+/* Vibe coding mode indicator */
+.component-controls.transparent {
+    border-left: 3px solid #4ec9b0;
+}
+
+.component-controls.transparent h4::after {
+    content: " 🌊 Vibe Mode";
+    font-size: 10px;
+    color: #4ec9b0;
+}
+
+/* Glow effects for active sliders */
+.slider-with-value input[type="range"]:active::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px rgba(0, 122, 204, 0.3),
+                0 2px 6px rgba(0, 122, 204, 0.5);
+}
+
+/* Color picker hover effect */
+.slider-control input[type="color"]:hover {
+    border-color: #007acc;
+    box-shadow: 0 0 0 2px rgba(0, 122, 204, 0.2);
+}
+

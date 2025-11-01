@@ -1,0 +1,185 @@
+{
+  "SystemInfo": {
+    "OS": "Microsoft Windows 10.0.26100",
+    "PowerShell": "7.5.3"
+  },
+  "Timestamp": "10/11/2025 2:41:12 PM",
+  "Results": {
+    "Perl": {
+      "Functional": {
+        "Score": 18.43515067048643,
+        "Duration": 54.2442,
+        "Success": true
+      },
+      "Numerical": {
+        "Score": 20.50344150265622,
+        "Duration": 48.7723,
+        "Success": true
+      },
+      "Text": {
+        "Score": 21.13132909720623,
+        "Duration": 47.3231,
+        "Success": true
+      },
+      "UI": {
+        "Score": 77.10754188867213,
+        "Duration": 12.9689,
+        "Success": true
+      }
+    },
+    "Nim": {
+      "Functional": {
+        "Score": 31.863674455210823,
+        "Duration": 31.3837,
+        "Success": true
+      },
+      "Numerical": {
+        "Score": 21.96489131771776,
+        "Duration": 45.5272,
+        "Success": true
+      },
+      "Text": {
+        "Score": 19.498650693372017,
+        "Duration": 51.2856,
+        "Success": true
+      },
+      "UI": {
+        "Score": 21.06300788177755,
+        "Duration": 47.4766,
+        "Success": true
+      }
+    },
+    "Ruby": {
+      "Functional": {
+        "Score": 20.904976429639074,
+        "Duration": 47.8355,
+        "Success": true
+      },
+      "Numerical": {
+        "Score": 92.20243967655384,
+        "Duration": 10.8457,
+        "Success": true
+      },
+      "Text": {
+        "Score": 34.6940333201496,
+        "Duration": 28.8234,
+        "Success": true
+      },
+      "UI": {
+        "Score": 25.984082151274126,
+        "Duration": 38.4851,
+        "Success": true
+      }
+    },
+    "Haskell": {
+      "Functional": {
+        "Score": 53.53175771526458,
+        "Duration": 18.6805,
+        "Success": true
+      },
+      "Numerical": {
+        "Score": 34.60830322410953,
+        "Duration": 28.8948,
+        "Success": true
+      },
+      "Text": {
+        "Score": 32.61036161629996,
+        "Duration": 30.6651,
+        "Success": true
+      },
+      "UI": {
+        "Score": 43.57336447376448,
+        "Duration": 22.9498,
+        "Success": true
+      }
+    },
+    "JavaScript": {
+      "Functional": {
+        "Score": 27.74871870291389,
+        "Duration": 36.0377,
+        "Success": true
+      },
+      "Numerical": {
+        "Score": 110.58643989074059,
+        "Duration": 9.0427,
+        "Success": true
+      },
+      "Text": {
+        "Score": 17.948713346483757,
+        "Duration": 55.7143,
+        "Success": true
+      },
+      "UI": {
+        "Score": 30.565336463223787,
+        "Duration": 32.7168,
+        "Success": true
+      }
+    },
+    "Python": {
+      "Functional": {
+        "Score": 68.09345145277378,
+        "Duration": 14.6857,
+        "Success": true
+      },
+      "Numerical": {
+        "Score": 19.1247372739217,
+        "Duration": 52.2883,
+        "Success": true
+      },
+      "Text": {
+        "Score": 23.80481952376078,
+        "Duration": 42.0083,
+        "Success": true
+      },
+      "UI": {
+        "Score": 21.558832977253275,
+        "Duration": 46.3847,
+        "Success": true
+      }
+    },
+    "Rust": {
+      "Functional": {
+        "Score": 58.79724358522073,
+        "Duration": 17.0076,
+        "Success": true
+      },
+      "Numerical": {
+        "Score": 27.4777361642729,
+        "Duration": 36.3931,
+        "Success": true
+      },
+      "Text": {
+        "Score": 23.300464145245773,
+        "Duration": 42.9176,
+        "Success": true
+      },
+      "UI": {
+        "Score": 47.97267476445417,
+        "Duration": 20.8452,
+        "Success": true
+      }
+    },
+    "Fortran": {
+      "Functional": {
+        "Score": 26.1820542963442,
+        "Duration": 38.1941,
+        "Success": true
+      },
+      "Numerical": {
+        "Score": 66.18834555611448,
+        "Duration": 15.1084,
+        "Success": true
+      },
+      "Text": {
+        "Score": 22.87774590145182,
+        "Duration": 43.7106,
+        "Success": true
+      },
+      "UI": {
+        "Score": 21.793044531907196,
+        "Duration": 45.8862,
+        "Success": true
+      }
+    }
+  }
+}

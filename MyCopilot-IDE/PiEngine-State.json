@@ -1,0 +1,31 @@
+{
+  "LastUpdated": "10/11/2025 2:36:48 PM",
+  "ExecutionCount": 2,
+  "SuccessRates": {
+    "JavaScript": {
+      "Failures": 0,
+      "Successes": 1
+    },
+    "Fortran": {
+      "Failures": 0,
+      "Successes": 1
+    }
+  },
+  "Version": "2.1",
+  "ProfileHistory": {},
+  "AverageTimes": {
+    "JavaScript": {
+      "Count": 1,
+      "Total": 22.3498
+    },
+    "Fortran": {
+      "Count": 1,
+      "Total": 1.8276
+    }
+  },
+  "Checksum": "EFCAAFE9F7E2E64A6E186C5F1F9FDEBDE4713EFECD44317ADCF54C7A4CABC83B",
+  "BackendWeights": {
+    "Fortran": 1.4990862,
+    "JavaScript": 1.4888251000000001
+  }
+}

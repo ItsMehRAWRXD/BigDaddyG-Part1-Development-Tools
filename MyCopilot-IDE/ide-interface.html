@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI IDE - Multi-Template Interface</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        /* Theme Variables */
+        .theme-vscode {
+            --bg-primary: #1e1e1e;
+            --bg-secondary: #252526;
+            --bg-tertiary: #2d2d30;
+            --text-primary: #cccccc;
+            --text-secondary: #969696;
+            --accent: #007acc;
+            --border: #3e3e42;
+        }
+        
+        .theme-cursor {
+            --bg-primary: #0d1117;
+            --bg-secondary: #161b22;
+            --bg-tertiary: #21262d;
+            --text-primary: #f0f6fc;
+            --text-secondary: #8b949e;
+            --accent: #58a6ff;
+            --border: #30363d;
+        }
+        
+        .theme-vs2022 {
+            --bg-primary: #1c1c1c;
+            --bg-secondary: #2d2d30;
+            --bg-tertiary: #3f3f46;
+            --text-primary: #ffffff;
+            --text-secondary: #b4b4b4;
+            --accent: #0078d4;
+            --border: #464647;
+        }
+        
+        .theme-jetbrains {
+            --bg-primary: #2b2b2b;
+            --bg-secondary: #313335;
+            --bg-tertiary: #3c3f41;
+            --text-primary: #a9b7c6;
+            --text-secondary: #808080;
+            --accent: #4a9eff;
+            --border: #555555;
+        }
+        
+        /* Layout */
+        .ide-container {
+            display: grid;
+            grid-template-areas: 
+                "titlebar titlebar titlebar"
+                "sidebar editor panel";
+            grid-template-rows: 30px 1fr;
+            grid-template-columns: 250px 1fr 300px;
+            height: 100vh;
+        }
+        
+        /* Title Bar */
+        .titlebar {
+            grid-area: titlebar;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            padding: 0 10px;
+            justify-content: space-between;
+        }
+        
+        .theme-selector {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .theme-btn {
+            padding: 2px 8px;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 11px;
+            border-radius: 3px;
+        }
+        
+        .theme-btn.active {
+            background: var(--accent);
+            color: white;
+        }
+        
+        /* Sidebar */
+        .sidebar {
+            grid-area: sidebar;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .sidebar-header {
+            padding: 10px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .file-tree {
+            flex: 1;
+            padding: 5px;
+        }
+        
+        .file-item {
+            padding: 4px 8px;
+            cursor: pointer;
+            font-size: 13px;
+            border-radius: 3px;
+        }
+        
+        .file-item:hover {
+            background: var(--bg-tertiary);
+        }
+        
+        /* Editor Area */
+        .editor-area {
+            grid-area: editor;
+            background: var(--bg-primary);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .tab-bar {
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            min-height: 35px;
+        }
+        
+        .tab {
+            padding: 8px 15px;
+            background: var(--bg-tertiary);
+            border-right: 1px solid var(--border);
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .tab.active {
+            background: var(--bg-primary);
+            border-bottom: 2px solid var(--accent);
+        }
+        
+        .tab-close {
+            opacity: 0.6;
+            cursor: pointer;
+        }
+        
+        .tab-close:hover {
+            opacity: 1;
+        }
+        
+        .editor-content {
+            flex: 1;
+            padding: 20px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        /* Right Panel */
+        .right-panel {
+            grid-area: panel;
+            background: var(--bg-secondary);
+            border-left: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .panel-tabs {
+            display: flex;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .panel-tab {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 12px;
+            border-right: 1px solid var(--border);
+        }
+        
+        .panel-tab.active {
+            background: var(--bg-primary);
+        }
+        
+        .panel-content {
+            flex: 1;
+            padding: 10px;
+            font-size: 12px;
+        }
+        
+        /* Template Specific Layouts */
+        .layout-minimal .sidebar { display: none; }
+        .layout-minimal .ide-container { grid-template-columns: 0 1fr 300px; }
+        
+        .layout-fullscreen .right-panel { display: none; }
+        .layout-fullscreen .ide-container { grid-template-columns: 250px 1fr 0; }
+        
+        .layout-focus .sidebar,
+        .layout-focus .right-panel { display: none; }
+        .layout-focus .ide-container { grid-template-columns: 0 1fr 0; }
+        
+        /* Status indicators */
+        .status-indicator {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+        }
+        
+        .status-online { background: #4caf50; }
+        .status-offline { background: #f44336; }
+        .status-warning { background: #ff9800; }
+    </style>
+</head>
+<body class="theme-vscode">
+    <div class="ide-container">
+        <!-- Title Bar -->
+        <div class="titlebar">
+            <div>
+                <span>AI IDE</span>
+                <span class="status-indicator status-online"></span>
+                <span style="font-size: 11px; color: var(--text-secondary);">Backend Online</span>
+            </div>
+            
+            <div class="theme-selector">
+                <button class="theme-btn active" onclick="setTheme('vscode')">VS Code</button>
+                <button class="theme-btn" onclick="setTheme('cursor')">Cursor</button>
+                <button class="theme-btn" onclick="setTheme('vs2022')">VS 2022</button>
+                <button class="theme-btn" onclick="setTheme('jetbrains')">JetBrains</button>
+            </div>
+            
+            <div style="display: flex; gap: 5px;">
+                <button class="theme-btn" onclick="setLayout('default')">Default</button>
+                <button class="theme-btn" onclick="setLayout('minimal')">Minimal</button>
+                <button class="theme-btn" onclick="setLayout('fullscreen')">Fullscreen</button>
+                <button class="theme-btn" onclick="setLayout('focus')">Focus</button>
+            </div>
+        </div>
+        
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">Explorer</div>
+            <div class="file-tree">
+                <!-- Files loaded dynamically -->
+            </div>
+        </div>
+        
+        <!-- Editor Area -->
+        <div class="editor-area">
+            <div class="tab-bar">
+                <!-- Tabs added dynamically -->
+            </div>
+            
+            <div class="editor-content">
+                <div style="color: var(--text-secondary); text-align: center; margin-top: 50px;">
+                    Select a file to start editing
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <div class="panel-tabs">
+                <div class="panel-tab active">AI Chat</div>
+                <div class="panel-tab">Terminal</div>
+                <div class="panel-tab">Debug</div>
+            </div>
+            
+            <div class="panel-content">
+                <div style="margin-bottom: 10px;">
+                    <strong>AI Assistant</strong>
+                    <div style="color: var(--text-secondary); font-size: 11px;">CodeLlama 7B Ready</div>
+                </div>
+                
+                <div style="background: var(--bg-tertiary); padding: 8px; border-radius: 4px; margin-bottom: 10px;">
+                    <div style="font-size: 11px; color: var(--text-secondary);">System</div>
+                    <div>Backend healthy, Ollama online</div>
+                </div>
+                
+                <div style="background: var(--bg-tertiary); padding: 8px; border-radius: 4px; margin-bottom: 10px;">
+                    <div style="font-size: 11px; color: var(--text-secondary);">AI</div>
+                    <div>Ready to assist with code generation, debugging, and optimization.</div>
+                </div>
+                
+                <input type="text" placeholder="Ask AI..." style="width: 100%; padding: 8px; background: var(--bg-tertiary); border: 1px solid var(--border); color: var(--text-primary); border-radius: 4px;">
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        class AIIDE {
+            constructor() {
+                this.backend = 'http://localhost:8080';
+                this.currentFile = null;
+                this.files = new Map();
+                this.init();
+            }
+            
+            async init() {
+                await this.checkBackend();
+                await this.loadFiles();
+                this.setupEventListeners();
+            }
+            
+            async checkBackend() {
+                try {
+                    const response = await fetch(`${this.backend}/health`);
+                    const status = await response.json();
+                    this.updateStatus(true, 'Backend');
+                    this.offline = false;
+                } catch (e) {
+                    this.updateStatus(false, 'Backend - Offline Mode');
+                    this.offline = true;
+                }
+            }
+            
+            async loadFiles() {
+                if (this.offline) {
+                    const mockFiles = [
+                        { name: 'main.js', path: 'main.js' },
+                        { name: 'utils.js', path: 'utils.js' },
+                        { name: 'package.json', path: 'package.json' },
+                        { name: 'README.md', path: 'README.md' }
+                    ];
+                    this.renderFileTree(mockFiles);
+                    return;
+                }
+                try {
+                    const response = await fetch(`${this.backend}/api/files/list`);
+                    const files = await response.json();
+                    this.renderFileTree(files);
+                } catch (e) {
+                    console.error('Failed to load files:', e);
+                }
+            }
+            
+            async openFile(path) {
+                if (this.offline) {
+                    const mockContent = {
+                        'main.js': '// Main application file\nconsole.log("Hello World");\n\nfunction main() {\n    // Your code here\n}',
+                        'utils.js': '// Utility functions\nexport function helper() {\n    return "Helper function";\n}',
+                        'package.json': '{\n  "name": "my-project",\n  "version": "1.0.0",\n  "main": "main.js"\n}',
+                        'README.md': '# My Project\n\nThis is a sample project.\n\n## Features\n- Feature 1\n- Feature 2'
+                    };
+                    this.files.set(path, mockContent[path] || '// New file');
+                    this.addTab(path);
+                    this.showFile(path);
+                    return;
+                }
+                try {
+                    const response = await fetch(`${this.backend}/api/files/read`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ path })
+                    });
+                    const data = await response.json();
+                    this.files.set(path, data.content);
+                    this.addTab(path);
+                    this.showFile(path);
+                } catch (e) {
+                    console.error('Failed to open file:', e);
+                }
+            }
+            
+            async saveFile(path, content) {
+                this.files.set(path, content);
+                if (this.offline) {
+                    console.log('Saved locally:', path);
+                    return;
+                }
+                try {
+                    await fetch(`${this.backend}/api/files/write`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ path, content })
+                    });
+                } catch (e) {
+                    console.error('Failed to save file:', e);
+                }
+            }
+            
+            async askAI(prompt) {
+                if (this.offline) {
+                    const mockResponses = {
+                        'hello': 'Hello! I\'m running in offline mode. Backend connection needed for real AI responses.',
+                        'help': 'Available commands:\n- Edit files in the editor\n- Switch themes and layouts\n- Files are saved locally in offline mode',
+                        'default': `I understand you asked: "${prompt}"\n\nI'm in offline mode. Start the backend server to enable AI features.`
+                    };
+                    const response = mockResponses[prompt.toLowerCase()] || mockResponses.default;
+                    this.addChatMessage('AI (Offline)', response);
+                    return;
+                }
+                try {
+                    const response = await fetch(`${this.backend}/api/ollama`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            model: 'codellama:7b',
+                            prompt,
+                            stream: false
+                        })
+                    });
+                    const data = await response.json();
+                    this.addChatMessage('AI', data.response);
+                } catch (e) {
+                    this.addChatMessage('Error', 'AI request failed');
+                }
+            }
+            
+            renderFileTree(files) {
+                const tree = document.querySelector('.file-tree');
+                tree.innerHTML = '';
+                files.forEach(f => {
+                    const div = document.createElement('div');
+                    div.className = 'file-item';
+                    div.textContent = `📄 ${f.name}`;
+                    div.onclick = () => this.openFile(f.path);
+                    tree.appendChild(div);
+                });
+            }
+            
+            addTab(path) {
+                const name = path.split('/').pop();
+                const tabBar = document.querySelector('.tab-bar');
+                if (!document.querySelector(`[data-path="${path}"]`)) {
+                    const tab = document.createElement('div');
+                    tab.className = 'tab';
+                    tab.dataset.path = path;
+                    tab.innerHTML = `<span>${name}</span><span class="tab-close" onclick="ide.closeTab('${path}')">×</span>`;
+                    tab.onclick = () => this.showFile(path);
+                    tabBar.appendChild(tab);
+                }
+                this.setActiveTab(path);
+            }
+            
+            showFile(path) {
+                const content = this.files.get(path) || '';
+                document.querySelector('.editor-content').innerHTML = 
+                    `<textarea style="width:100%;height:100%;background:transparent;border:none;color:var(--text-primary);font-family:Consolas,Monaco,monospace;resize:none;outline:none;" 
+                     onchange="ide.saveFile('${path}', this.value)">${content}</textarea>`;
+                this.currentFile = path;
+                this.setActiveTab(path);
+            }
+            
+            setActiveTab(path) {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                document.querySelector(`[data-path="${path}"]`)?.classList.add('active');
+            }
+            
+            closeTab(path) {
+                document.querySelector(`[data-path="${path}"]`)?.remove();
+                this.files.delete(path);
+                if (this.currentFile === path) {
+                    const remaining = document.querySelector('.tab');
+                    if (remaining) this.showFile(remaining.dataset.path);
+                }
+            }
+            
+            addChatMessage(sender, message) {
+                const chat = document.querySelector('.panel-content');
+                const msg = document.createElement('div');
+                msg.style.cssText = 'background:var(--bg-tertiary);padding:8px;border-radius:4px;margin-bottom:10px;';
+                msg.innerHTML = `<div style="font-size:11px;color:var(--text-secondary);">${sender}</div><div>${message}</div>`;
+                chat.insertBefore(msg, chat.lastElementChild);
+            }
+            
+            updateStatus(online, service) {
+                const indicator = document.querySelector('.status-indicator');
+                const text = indicator.nextElementSibling;
+                indicator.className = `status-indicator ${online ? 'status-online' : 'status-offline'}`;
+                text.textContent = `${service} ${online ? 'Online' : 'Offline'}`;
+            }
+            
+            async askAI(prompt) {
+                try {
+                    // Build context like Amazon Q
+                    const context = await this.buildContext();
+                    const fullPrompt = `${context}\n\nUser: ${prompt}`;
+                    
+                    const response = await fetch(`${this.backend}/api/ollama`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            model: 'codellama:7b',
+                            prompt: fullPrompt,
+                            stream: false
+                        })
+                    });
+                    const data = await response.json();
+                    this.addChatMessage('AI', data.response);
+                } catch (e) {
+                    this.addChatMessage('Error', 'AI request failed');
+                }
+            }
+            
+            async buildContext() {
+                let context = 'Context:\n';
+                
+                // Current file
+                if (this.currentFile) {
+                    const content = document.querySelector('.editor-content textarea')?.value || '';
+                    context += `Active File: ${this.currentFile}\n${content}\n\n`;
+                }
+                
+                // Open files
+                const openFiles = Array.from(document.querySelectorAll('.tab')).map(tab => {
+                    const path = tab.dataset.path;
+                    const content = this.files.get(path) || '';
+                    return `File: ${path}\n${content.substring(0, 500)}...\n`;
+                }).join('\n');
+                
+                context += `Open Files:\n${openFiles}\n`;
+                
+                // Project structure
+                const fileList = Array.from(this.files.keys()).join(', ');
+                context += `Project Files: ${fileList}\n\n`;
+                
+                return context;
+            }
+            
+            setupEventListeners() {
+                const input = document.querySelector('input[placeholder="Ask AI..."]');
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter' && input.value.trim()) {
+                        this.addChatMessage('You', input.value);
+                        this.askAI(input.value);
+                        input.value = '';
+                    }
+                });
+            }
+        }
+        
+        function setTheme(theme) {
+            document.body.className = document.body.className.replace(/theme-\w+/g, '') + ` theme-${theme}`;
+            document.querySelectorAll('.theme-selector .theme-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+        
+        function setLayout(layout) {
+            document.body.className = document.body.className.replace(/layout-\w+/g, '');
+            if (layout !== 'default') {
+                document.body.classList.add(`layout-${layout}`);
+            }
+        }
+        
+        let ide;
+        document.addEventListener('DOMContentLoaded', () => {
+            ide = new AIIDE();
+        });
+    </script>
+</body>
+</html>

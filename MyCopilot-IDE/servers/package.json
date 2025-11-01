@@ -1,0 +1,19 @@
+{
+  "name": "cursor-local-model-servers",
+  "version": "1.0.0",
+  "description": "Local model servers for Cursor IDE integration",
+  "main": "ollama-server.js",
+  "scripts": {
+    "start": "node ollama-server.js",
+    "context": "node context-engine.js",
+    "install-deps": "npm install express axios cors"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.0",
+    "cors": "^2.8.5"
+  },
+  "keywords": ["cursor", "ollama", "local-models", "ai"],
+  "author": "Your Name",
+  "license": "MIT"
+}

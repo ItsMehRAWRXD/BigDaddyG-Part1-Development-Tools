@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu Test Fix</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #1e1e1e;
+            color: #d4d4d4;
+            margin: 0;
+            padding: 20px;
+        }
+        .menu-bar {
+            display: flex;
+            gap: 20px;
+            background: #2d2d30;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .menu-item {
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 3px;
+            transition: background 0.2s;
+            position: relative;
+        }
+        .menu-item:hover {
+            background: #3e3e42;
+        }
+        .menu-item.active {
+            background: #007acc;
+        }
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #252526;
+            border: 1px solid #3e3e42;
+            border-radius: 3px;
+            min-width: 200px;
+            display: none;
+            z-index: 1000;
+        }
+        .dropdown-menu.show {
+            display: block;
+        }
+        .dropdown-item {
+            padding: 8px 15px;
+            cursor: pointer;
+            color: #ccc;
+            font-size: 13px;
+        }
+        .dropdown-item:hover {
+            background: #3e3e42;
+        }
+        .test-result {
+            background: #2d2d30;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>Menu Test Fix</h1>
+    
+    <div class="menu-bar">
+        <div class="menu-item" data-menu="file">
+            File
+            <div class="dropdown-menu" id="fileMenu">
+                <div class="dropdown-item" onclick="testAction('New File')">New File</div>
+                <div class="dropdown-item" onclick="testAction('Open File')">Open File</div>
+                <div class="dropdown-item" onclick="testAction('Save')">Save</div>
+            </div>
+        </div>
+        <div class="menu-item" data-menu="edit">
+            Edit
+            <div class="dropdown-menu" id="editMenu">
+                <div class="dropdown-item" onclick="testAction('Undo')">Undo</div>
+                <div class="dropdown-item" onclick="testAction('Redo')">Redo</div>
+                <div class="dropdown-item" onclick="testAction('Cut')">Cut</div>
+                <div class="dropdown-item" onclick="testAction('Copy')">Copy</div>
+                <div class="dropdown-item" onclick="testAction('Paste')">Paste</div>
+            </div>
+        </div>
+        <div class="menu-item" data-menu="selection">
+            Selection
+            <div class="dropdown-menu" id="selectionMenu">
+                <div class="dropdown-item" onclick="testAction('Select All')">Select All</div>
+                <div class="dropdown-item" onclick="testAction('Expand Selection')">Expand Selection</div>
+                <div class="dropdown-item" onclick="testAction('Shrink Selection')">Shrink Selection</div>
+            </div>
+        </div>
+    </div>
+    
+    <div id="testResults"></div>
+    
+    <script>
+        function testAction(action) {
+            const results = document.getElementById('testResults');
+            results.innerHTML += `<div class="test-result">✅ ${action} clicked successfully!</div>`;
+            closeAllMenus();
+        }
+        
+        function closeAllMenus() {
+            document.querySelectorAll('.dropdown-menu.show').forEach(m => m.classList.remove('show'));
+            document.querySelectorAll('.menu-item.active').forEach(m => m.classList.remove('active'));
+        }
+        
+        // Menu bar interactions
+        const menuItems = document.querySelectorAll('.menu-item');
+        console.log(`Setting up ${menuItems.length} menu items`);
+        
+        menuItems.forEach(item => {
+            item.addEventListener('click', (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                
+                const menuName = item.dataset.menu;
+                const dropdown = item.querySelector('.dropdown-menu');
+                
+                console.log(`Menu clicked: ${menuName}`, { dropdown: !!dropdown, hasItems: dropdown?.children.length });
+                
+                if (!dropdown) {
+                    console.error(`No dropdown menu found for: ${menuName}`);
+                    return;
+                }
+                
+                // Close other menus
+                document.querySelectorAll('.dropdown-menu.show').forEach(m => {
+                    if (m !== dropdown) {
+                        m.classList.remove('show');
+                    }
+                });
+                document.querySelectorAll('.menu-item.active').forEach(m => {
+                    if (m !== item) {
+                        m.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current menu
+                const isShowing = dropdown.classList.contains('show');
+                dropdown.classList.toggle('show');
+                item.classList.toggle('active');
+                
+                console.log(`Menu ${menuName} is now ${isShowing ? 'hidden' : 'visible'}`);
+            });
+        });
+        
+        // Close menus on click outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.menu-item') && !e.target.closest('.dropdown-menu')) {
+                closeAllMenus();
+            }
+        });
+        
+        console.log('Menu test page loaded successfully!');
+    </script>
+</body>
+</html>

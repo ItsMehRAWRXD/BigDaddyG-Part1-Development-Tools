@@ -1,0 +1,311 @@
+﻿{
+    "patterns":  [
+                     {
+                         "pattern":  "PUSH_EBP",
+                         "description":  "Push base pointer",
+                         "bytes":  [
+                                       85
+                                   ]
+                     },
+                     {
+                         "pattern":  "MOV_EBP_ESP",
+                         "description":  "Move stack pointer to base pointer",
+                         "bytes":  [
+                                       139,
+                                       236
+                                   ]
+                     },
+                     {
+                         "pattern":  "PUSH_IMM",
+                         "description":  "Push immediate value",
+                         "bytes":  [
+                                       106,
+                                       0
+                                   ]
+                     },
+                     {
+                         "pattern":  "CALL_ABS",
+                         "description":  "Call absolute address",
+                         "bytes":  [
+                                       255,
+                                       21
+                                   ]
+                     },
+                     {
+                         "pattern":  "POP_EBP",
+                         "description":  "Pop base pointer",
+                         "bytes":  [
+                                       93
+                                   ]
+                     },
+                     {
+                         "pattern":  "RET",
+                         "description":  "Return from function",
+                         "bytes":  [
+                                       195
+                                   ]
+                     }
+                 ],
+    "version":  "1.0",
+    "last_trained":  {
+                         "value":  "\/Date(1760836576340)\/",
+                         "DisplayHint":  2,
+                         "DateTime":  "Saturday, October 18, 2025 9:16:16 PM"
+                     },
+    "samples":  [
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.95115356707533527,
+                        "output":  64
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.9919598887078277,
+                        "output":  236
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.934441496010144,
+                        "output":  4
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.92382901199340306,
+                        "output":  0
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.96495159691430232,
+                        "output":  255
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.93717659885863613,
+                        "output":  21
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.951977513801296,
+                        "output":  4
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.96554593408738543,
+                        "output":  0
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.92446133204012237,
+                        "output":  255
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.96159578004926249,
+                        "output":  64
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.93195622545292423,
+                        "output":  0
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.96263858307275851,
+                        "output":  236
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.88624572240107025,
+                        "output":  21
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.88756231705078958,
+                        "output":  106
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.88992275659456976,
+                        "output":  0
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.95891315400549826,
+                        "output":  106
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.8852084997134323,
+                        "output":  106
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.89415557008895818,
+                        "output":  85
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.9861536391573742,
+                        "output":  4
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.88589249832830042,
+                        "output":  106
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.95693865952870749,
+                        "output":  48
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.96370659662583225,
+                        "output":  0
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.88303367786250719,
+                        "output":  0
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.94249672825564479,
+                        "output":  0
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.92159388313144164,
+                        "output":  0
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.97790192269622433,
+                        "output":  195
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.99894302613984,
+                        "output":  236
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.95440172023810521,
+                        "output":  0
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.9869302904358741,
+                        "output":  85
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.99454607832922881,
+                        "output":  236
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.98153531259928606,
+                        "output":  0
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.90604373227155011,
+                        "output":  106
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.94891790339207183,
+                        "output":  0
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.9419613948752924,
+                        "output":  21
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.90166342924426468,
+                        "output":  21
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.92985554131206849,
+                        "output":  139
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.91816438699055669,
+                        "output":  0
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.92215672245349578,
+                        "output":  0
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.95642981156540563,
+                        "output":  48
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.93437362617551056,
+                        "output":  195
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.97252438452678,
+                        "output":  93
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.8891013884214225,
+                        "output":  4
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.94298111089644077,
+                        "output":  21
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.9552722178750076,
+                        "output":  0
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.88451950263442447,
+                        "output":  21
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.96018614560374349,
+                        "output":  236
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.9698562357061804,
+                        "output":  236
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.97513181567896712,
+                        "output":  139
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.99432852150608253,
+                        "output":  106
+                    },
+                    {
+                        "input":  "Generate assembly code for: ",
+                        "confidence":  0.91098107121464844,
+                        "output":  21
+                    }
+                ],
+    "accuracy":  0.92,
+    "training_samples":  500,
+    "name":  "BigDaddyG-Assembly-Model",
+    "type":  "assembly_patterns"
+}

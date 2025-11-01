@@ -1,0 +1,76 @@
+{
+  "compression": {
+    "enabled": true,
+    "algorithms": ["gzip", "brotli"],
+    "default": "brotli",
+    "levels": {
+      "gzip": 9,
+      "brotli": 11
+    },
+    "extensions": [
+      ".js",
+      ".css",
+      ".html",
+      ".json",
+      ".svg",
+      ".xml",
+      ".txt",
+      ".md"
+    ],
+    "excludePatterns": [
+      "*.min.js",
+      "*.min.css",
+      "*.woff",
+      "*.woff2",
+      "*.ttf",
+      "*.eot",
+      "*.png",
+      "*.jpg",
+      "*.jpeg",
+      "*.gif",
+      "*.ico"
+    ],
+    "minFileSizeKB": 1,
+    "cacheControl": {
+      "static": "public, max-age=31536000, immutable",
+      "dynamic": "public, max-age=0, must-revalidate",
+      "assets": "public, max-age=2592000"
+    }
+  },
+  "electronBuilder": {
+    "compression": "maximum",
+    "artifactName": "${productName}-${version}.${ext}",
+    "asar": true,
+    "asarUnpack": [
+      "**/*.node",
+      "**/node_modules/sharp/**/*"
+    ]
+  },
+  "webpack": {
+    "optimization": {
+      "minimize": true,
+      "minimizer": "terser",
+      "splitChunks": {
+        "chunks": "all",
+        "cacheGroups": {
+          "vendors": {
+            "test": "/[\\\\/]node_modules[\\\\/]/",
+            "priority": -10,
+            "name": "vendors"
+          },
+          "common": {
+            "minChunks": 2,
+            "priority": -20,
+            "reuseExistingChunk": true
+          }
+        }
+      }
+    },
+    "performance": {
+      "hints": "warning",
+      "maxEntrypointSize": 512000,
+      "maxAssetSize": 512000
+    }
+  }
+}
+

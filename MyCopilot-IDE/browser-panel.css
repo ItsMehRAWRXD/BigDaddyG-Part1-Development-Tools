@@ -1,0 +1,139 @@
+/**
+ * Browser Panel Styles
+ * Built-in Chromium browser for documentation and AI logins
+ */
+
+.browser-panel {
+    position: fixed;
+    top: 30px;
+    right: 0;
+    bottom: 22px;
+    width: 600px;
+    background: #1e1e1e;
+    border-left: 1px solid #555;
+    z-index: 900;
+    display: none;
+    flex-direction: column;
+}
+
+.browser-panel.show {
+    display: flex;
+}
+
+.browser-header {
+    height: 40px;
+    background: #2d2d30;
+    border-bottom: 1px solid #555;
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    gap: 8px;
+}
+
+.browser-nav {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    flex: 1;
+}
+
+.browser-btn {
+    width: 28px;
+    height: 28px;
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.browser-btn:hover {
+    background: #505050;
+    color: #fff;
+}
+
+.browser-btn:active {
+    background: #094771;
+}
+
+.browser-btn-primary {
+    padding: 6px 16px;
+    background: #007acc;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.browser-btn-primary:hover {
+    background: #0098ff;
+}
+
+.browser-url {
+    flex: 1;
+    height: 28px;
+    background: #3c3c3c;
+    border: 1px solid #555;
+    border-radius: 4px;
+    color: #fff;
+    padding: 0 10px;
+    font-size: 12px;
+}
+
+.browser-url:focus {
+    outline: none;
+    border-color: #007acc;
+}
+
+.browser-close {
+    width: 28px;
+    height: 28px;
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-center;
+}
+
+.browser-close:hover {
+    background: #f14c4c;
+    color: #fff;
+}
+
+.browser-content {
+    flex: 1;
+    overflow: hidden;
+    background: #fff;
+}
+
+/* Webview styles */
+webview {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Resizable browser panel */
+.browser-panel.resizable {
+    resize: horizontal;
+    overflow: auto;
+    min-width: 400px;
+    max-width: 90vw;
+}
+
+/* Loading indicator for browser */
+.browser-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #858585;
+}

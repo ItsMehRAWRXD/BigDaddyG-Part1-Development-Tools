@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyCopilot++ IDE with Automation</title>
+    <style>
+        /* Automation Panel Styles */
+        #automation-panel {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            width: 300px;
+            background: #1e1e1e;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 15px;
+            z-index: 10000;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 12px;
+            color: #fff;
+            max-height: 80vh;
+            overflow-y: auto;
+            display: none;
+        }
+        .automation-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+        .automation-header h3 {
+            margin: 0;
+            font-size: 14px;
+            color: #4fc3f7;
+        }
+        .automation-toggle {
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+        .automation-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5px;
+            margin-bottom: 10px;
+        }
+        .test-btn {
+            background: #2196f3;
+            color: white;
+            border: none;
+            padding: 6px 8px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 10px;
+        }
+        .test-btn:hover {
+            background: #1976d2;
+        }
+        .test-result {
+            padding: 5px;
+            margin: 2px 0;
+            border-radius: 3px;
+            font-size: 10px;
+        }
+        .test-result.success {
+            background: #2e7d32;
+            color: #c8e6c9;
+        }
+        .test-result.failure {
+            background: #c62828;
+            color: #ffcdd2;
+        }
+        .test-result.running {
+            background: #f57c00;
+            color: #ffe0b2;
+        }
+        #automation-toggle-btn {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: #4fc3f7;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            z-index: 10001;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Automation Toggle Button -->
+    <button id="automation-toggle-btn" onclick="toggleAutomationPanel()">
+        🤖 Automation
+    </button>
+
+    <!-- Automation Panel -->
+    <div id="automation-panel">
+        <div class="automation-header">
+            <h3>🤖 IDE Automation System</h3>
+            <button id="toggleAutomation" class="automation-toggle" onclick="toggleAutomation()">
+                Enable Automation
+            </button>
+        </div>
+        <div class="automation-controls">
+            <button class="test-btn" onclick="runAllTests()">Run All Tests</button>
+            <button class="test-btn" onclick="testFileMenu()">Test File Menu</button>
+            <button class="test-btn" onclick="testEditMenu()">Test Edit Menu</button>
+            <button class="test-btn" onclick="testViewMenu()">Test View Menu</button>
+            <button class="test-btn" onclick="testSettings()">Test Settings</button>
+            <button class="test-btn" onclick="clearResults()">Clear Results</button>
+        </div>
+        <div class="automation-results">
+            <h4>Test Results:</h4>
+            <div id="testResultsList"></div>
+        </div>
+    </div>
+
+    <!-- Load the main IDE -->
+    <iframe id="ide-frame" src="MyCopilot-Complete-IDE.html" style="width: 100%; height: 100vh; border: none;"></iframe>
+
+    <script>
+        // Automation System
+        let automationEnabled = false;
+        let testResults = [];
+
+        function toggleAutomationPanel() {
+            const panel = document.getElementById('automation-panel');
+            const btn = document.getElementById('automation-toggle-btn');
+            
+            if (panel.style.display === 'none' || panel.style.display === '') {
+                panel.style.display = 'block';
+                btn.textContent = '🤖 Hide';
+            } else {
+                panel.style.display = 'none';
+                btn.textContent = '🤖 Automation';
+            }
+        }
+
+        function toggleAutomation() {
+            automationEnabled = !automationEnabled;
+            const btn = document.getElementById('toggleAutomation');
+            btn.textContent = automationEnabled ? 'Disable Automation' : 'Enable Automation';
+            btn.style.background = automationEnabled ? '#f44336' : '#4caf50';
+            
+            logResult('Automation ' + (automationEnabled ? 'Enabled' : 'Disabled'), 'success');
+        }
+
+        async function runAllTests() {
+            logResult('Running all tests...', 'running');
+            
+            const tests = [
+                { name: 'File Menu', fn: testFileMenu },
+                { name: 'Edit Menu', fn: testEditMenu },
+                { name: 'View Menu', fn: testViewMenu },
+                { name: 'Settings', fn: testSettings }
+            ];
+
+            for (const test of tests) {
+                try {
+                    await test.fn();
+                } catch (error) {
+                    logResult(\\ failed: \\, 'failure');
+                }
+                await delay(500);
+            }
+        }
+
+        async function testFileMenu() {
+            logResult('Testing File menu...', 'running');
+            
+            const iframe = document.getElementById('ide-frame');
+            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+            
+            // Wait for IDE to load
+            await waitForIDE(iframeDoc);
+            
+            // Find File menu button
+            const fileMenuBtn = iframeDoc.querySelector('[data-menu="file"], .menu-item[data-menu="file"], #fileMenuBtn');
+            
+            if (!fileMenuBtn) {
+                throw new Error('File menu button not found');
+            }
+
+            // Click File menu
+            fileMenuBtn.click();
+            await delay(500);
+
+            // Check if dropdown opened
+            const dropdown = iframeDoc.querySelector('.dropdown-menu, .menu-dropdown, [data-menu-dropdown="file"]');
+            if (!dropdown || dropdown.style.display === 'none') {
+                throw new Error('File menu dropdown did not open');
+            }
+
+            // Close dropdown
+            iframeDoc.body.click();
+            await delay(200);
+
+            logResult('File menu test passed', 'success');
+        }
+
+        async function testEditMenu() {
+            logResult('Testing Edit menu...', 'running');
+            
+            const iframe = document.getElementById('ide-frame');
+            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+            
+            await waitForIDE(iframeDoc);
+            
+            const editMenuBtn = iframeDoc.querySelector('[data-menu="edit"], .menu-item[data-menu="edit"], #editMenuBtn');
+            
+            if (!editMenuBtn) {
+                throw new Error('Edit menu button not found');
+            }
+
+            editMenuBtn.click();
+            await delay(500);
+
+            const dropdown = iframeDoc.querySelector('.dropdown-menu, .menu-dropdown, [data-menu-dropdown="edit"]');
+            if (!dropdown || dropdown.style.display === 'none') {
+                throw new Error('Edit menu dropdown did not open');
+            }
+
+            iframeDoc.body.click();
+            await delay(200);
+
+            logResult('Edit menu test passed', 'success');
+        }
+
+        async function testViewMenu() {
+            logResult('Testing View menu...', 'running');
+            
+            const iframe = document.getElementById('ide-frame');
+            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+            
+            await waitForIDE(iframeDoc);
+            
+            const viewMenuBtn = iframeDoc.querySelector('[data-menu="view"], .menu-item[data-menu="view"], #viewMenuBtn');
+            
+            if (!viewMenuBtn) {
+                throw new Error('View menu button not found');
+            }
+
+            viewMenuBtn.click();
+            await delay(500);
+
+            const dropdown = iframeDoc.querySelector('.dropdown-menu, .menu-dropdown, [data-menu-dropdown="view"]');
+            if (!dropdown || dropdown.style.display === 'none') {
+                throw new Error('View menu dropdown did not open');
+            }
+
+            iframeDoc.body.click();
+            await delay(200);
+
+            logResult('View menu test passed', 'success');
+        }
+
+        async function testSettings() {
+            logResult('Testing Settings...', 'running');
+            
+            const iframe = document.getElementById('ide-frame');
+            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+            
+            await waitForIDE(iframeDoc);
+            
+            const settingsBtn = iframeDoc.querySelector('#openSettingsBtn, .settings-btn, [data-action="openSettings"]');
+            
+            if (!settingsBtn) {
+                throw new Error('Settings button not found');
+            }
+
+            settingsBtn.click();
+            await delay(1000);
+
+            // Check if settings panel opened
+            const settingsPanel = iframeDoc.querySelector('.settings-panel, #settingsPanel, .modal');
+            if (!settingsPanel || settingsPanel.style.display === 'none') {
+                throw new Error('Settings panel did not open');
+            }
+
+            // Close settings
+            const closeBtn = settingsPanel.querySelector('.close-btn, .modal-close, [data-action="close"]');
+            if (closeBtn) {
+                closeBtn.click();
+            } else {
+                // Press Escape key
+                iframeDoc.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+            }
+            
+            await delay(500);
+
+            logResult('Settings test passed', 'success');
+        }
+
+        async function waitForIDE(iframeDoc) {
+            return new Promise((resolve) => {
+                const check = () => {
+                    if (iframeDoc.body && iframeDoc.querySelector('.menu-item, [data-menu]')) {
+                        resolve();
+                    } else {
+                        setTimeout(check, 100);
+                    }
+                };
+                check();
+            });
+        }
+
+        function delay(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        function logResult(message, type) {
+            const timestamp = new Date().toLocaleTimeString();
+            const result = { timestamp, message, type };
+            testResults.push(result);
+
+            const resultsList = document.getElementById('testResultsList');
+            if (resultsList) {
+                const resultDiv = document.createElement('div');
+                resultDiv.className = \	est-result \\;
+                resultDiv.textContent = \[\] \\;
+                resultsList.appendChild(resultDiv);
+                resultsList.scrollTop = resultsList.scrollHeight;
+            }
+
+            console.log(\[IDE-Automation] [\] \\);
+        }
+
+        function clearResults() {
+            testResults = [];
+            const resultsList = document.getElementById('testResultsList');
+            if (resultsList) {
+                resultsList.innerHTML = '';
+            }
+        }
+
+        // Auto-start tests if requested
+        if (false) {
+            setTimeout(() => {
+                toggleAutomationPanel();
+                toggleAutomation();
+                runAllTests();
+            }, 3000);
+        }
+
+        // Show automation panel if requested
+        if (true) {
+            setTimeout(() => {
+                toggleAutomationPanel();
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

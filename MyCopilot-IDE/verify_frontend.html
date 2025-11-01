@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Frontend Verification</title>
+    <style>
+        body { font-family: monospace; padding: 20px; background: #1e1e1e; color: #d4d4d4; }
+        .test { margin: 10px 0; }
+        .pass { color: #4caf50; }
+        .fail { color: #f44336; }
+    </style>
+</head>
+<body>
+    <h2>Frontend Verification Tests</h2>
+    <div id="results"></div>
+    <script>
+        const results = document.getElementById('results');
+        const tests = [];
+
+        function test(name, fn) {
+            try {
+                fn();
+                tests.push({ name, pass: true });
+                results.innerHTML += `<div class="test pass">✓ ${name}</div>`;
+            } catch (e) {
+                tests.push({ name, pass: false, error: e.message });
+                results.innerHTML += `<div class="test fail">✗ ${name}: ${e.message}</div>`;
+            }
+        }
+
+        test('Provider select exists', () => {
+            if (!document.getElementById('provider-select')) throw new Error('Missing');
+        });
+
+        test('User input exists', () => {
+            if (!document.getElementById('user-input')) throw new Error('Missing');
+        });
+
+        test('Send button exists', () => {
+            if (!document.getElementById('send-btn')) throw new Error('Missing');
+        });
+
+        test('Chat container exists', () => {
+            if (!document.getElementById('chat-container')) throw new Error('Missing');
+        });
+
+        const passed = tests.filter(t => t.pass).length;
+        const failed = tests.filter(t => !t.pass).length;
+        results.innerHTML += `<div style="margin-top:20px">${passed} passed, ${failed} failed</div>`;
+    </script>
+</body>
+</html>
